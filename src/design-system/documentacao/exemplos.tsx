@@ -126,7 +126,8 @@ function Tipos() {
       <TokenLinha nome="--body">{(v) => <span style={{ fontFamily: 'var(--body)' }}>A máquina de Watt transformou o calor em trabalho e mudou a cidade. <small className="muted ds-mono">{v.split(',')[0]}</small></span>}</TokenLinha>
       <TokenLinha nome="--font-hand">{(v) => <span style={{ fontFamily: 'var(--font-hand)', fontSize: '1.3rem' }}>Anotação à mão no quadro <small className="muted ds-mono">{v.split(',')[0]}</small></span>}</TokenLinha>
       <TokenLinha nome="--mono">{(v) => <span style={{ fontFamily: 'var(--mono)' }}>10 / 10 · 27/07 a 31/07 <small className="muted">{v.split(',')[0]}</small></span>}</TokenLinha>
-      <div className="ds-escala">
+      {/* Amostra visual dos títulos: escondida de leitores de tela para não criar um segundo h1 na página */}
+      <div className="ds-escala" aria-hidden>
         <h1 style={{ margin: 0 }}>Título de página</h1>
         <h2 style={{ margin: 0 }}>Título de seção</h2>
         <h3 style={{ margin: 0 }}>Título de bloco</h3>
