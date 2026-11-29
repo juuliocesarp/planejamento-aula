@@ -15,7 +15,7 @@ export function Objetivos() {
     <>
       <div className="page-head">
         <h1>Objetivos</h1>
-        <p>Duas camadas: os objetivos do projeto inteiro, decididos por votação entre os 5, e os objetivos da sua disciplina, que só você edita.</p>
+        <p>Os do projeto são decididos por votação entre os 5. Os da sua disciplina, só você edita.</p>
       </div>
 
       <Votacao
@@ -26,9 +26,9 @@ export function Objetivos() {
 
       <section className="card">
         <h2>Objetivos de {disc(d).nome}</h2>
-        <p className="small muted">Lembrete: o objetivo geral diz o que a disciplina quer alcançar no projeto; os específicos dizem o que os alunos vão conseguir fazer, inclusive além do conteúdo (pesquisar, trabalhar em equipe, criticar fontes).</p>
         <label className="field">
           <span>Objetivo geral da disciplina</span>
+          <small className="muted">O que a disciplina quer alcançar no projeto.</small>
           <textarea className="textarea" value={doc.objetivoGeral.valor} onChange={(e) => set((x) => ({ ...x, objetivoGeral: { valor: e.target.value, origem: x.objetivoGeral.origem === 'ia' ? 'editado' : x.objetivoGeral.origem } }))} />
         </label>
         <div style={{ margin: '0.5rem 0 1rem' }}>
@@ -37,6 +37,7 @@ export function Objetivos() {
 
         <div className="field">
           <span>Objetivos específicos</span>
+          <small className="muted">O que os alunos vão conseguir fazer, inclusive além do conteúdo: pesquisar, trabalhar em equipe, criticar fontes.</small>
           <div className="stack">
             {doc.objetivosEspecificos.map((o, i) => (
               <div key={i} className="row" style={{ flexWrap: 'nowrap' }}>

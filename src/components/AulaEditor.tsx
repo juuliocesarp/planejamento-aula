@@ -130,9 +130,9 @@ export function AulaEditor({ d, bim, sem, n, somenteLeitura, onFechar }: { d: Di
         )}
         {trocar && (
           <div className="alerta row" role="alert">
-            <span>Trocar a metodologia substitui os momentos atuais pelo modelo de "{metodologia(trocar)?.nome}". Continuar?</span>
+            <span>Trocar a metodologia substitui os momentos atuais pelo modelo de "{metodologia(trocar)?.nome}".</span>
             <button className="btn sm primary" onClick={() => aplicarMetodologia(trocar)}>
-              Trocar
+              Trocar os momentos
             </button>
             <button className="btn sm" onClick={() => setTrocar(null)}>
               Manter os momentos
@@ -249,7 +249,7 @@ export function AulaEditor({ d, bim, sem, n, somenteLeitura, onFechar }: { d: Di
             {ro ? 'Fechar' : 'Concluir'}
           </button>
         </div>
-        {!ro && <p className="small muted" style={{ margin: 0 }}>As alterações são salvas automaticamente.</p>}
+        {!ro && <p className="small muted" style={{ margin: 0 }}>Tudo é salvo automaticamente.</p>}
       </div>
     </Modal>
   );

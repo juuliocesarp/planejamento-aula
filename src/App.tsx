@@ -107,8 +107,7 @@ export default function App() {
       </header>
       {STAGE ? (
         <p className="faixa-stage" role="note">
-          <strong>Ambiente de teste (stage).</strong> Esta é a versão com mudanças ainda não aprovadas. O que você faz aqui fica só neste navegador e não altera o site oficial
-          nem as respostas do grupo.
+          <strong>Versão de teste, ainda não aprovada.</strong> O que você fizer aqui fica só neste navegador: o site oficial e as respostas do grupo não mudam.
         </p>
       ) : s.demo && (
         <p className="alerta" style={{ maxWidth: '90rem', margin: '0.6rem auto 0', borderRadius: 0 }}>
@@ -152,7 +151,7 @@ function Login() {
     <div className="login">
       {STAGE && (
         <p className="faixa-stage" role="note">
-          <strong>Ambiente de teste (stage).</strong> Use o mesmo nome e senha; nada aqui altera o site oficial.
+          <strong>Versão de teste.</strong> Use o mesmo nome e senha; nada aqui altera o site oficial.
         </p>
       )}
       <div className="login-hero superficie-lousa">
@@ -216,7 +215,7 @@ function EscolhaFrente() {
       <div className="thermal-rule" aria-hidden />
       <h1>Olá, {perfil.nome}. Qual frente de Português é sua?</h1>
       <p className="muted">
-        Português está dividido em duas disciplinas. Quem entra primeiro escolhe, e a outra fica com a colega. Cada frente tem o próprio calendário e a própria avaliação de 10 pontos.
+        Português tem duas frentes, cada uma com calendário e avaliação de 10 pontos próprios. Quem entra primeiro escolhe; a outra fica com a colega.
       </p>
       <div className="grid2" style={{ marginTop: '1rem' }}>
         {(['red', 'gl'] as const).map((f) => (

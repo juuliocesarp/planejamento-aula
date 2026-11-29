@@ -35,7 +35,7 @@ export function Documento({ onGerar }: { onGerar: (p: PedidoDoc) => void }) {
     <>
       <div className="page-head">
         <h1>Revisar e gerar documento</h1>
-        <p>Confira o que ainda falta e exporte o documento da sua disciplina. Ele abre numa página pronta para imprimir ou salvar em PDF.</p>
+        <p>Veja o que falta e exporte o documento da sua disciplina, pronto para imprimir ou salvar em PDF.</p>
       </div>
 
       <section className="card">
@@ -50,8 +50,7 @@ export function Documento({ onGerar }: { onGerar: (p: PedidoDoc) => void }) {
           </div>
         </div>
         <p className="nota-ok small">
-          ℹ As pendências <strong>não impedem</strong> você de exportar o documento nem de continuar trabalhando. Elas só mostram o que ainda falta. No documento, o que estiver vazio aparece marcado como
-          "não preenchido".
+          ℹ Pendências <strong>não impedem</strong> exportar nem continuar trabalhando. No documento, o que estiver vazio aparece como "não preenchido".
         </p>
         <ul className="checklist">
           {itens.map((x) => (
@@ -70,7 +69,7 @@ export function Documento({ onGerar }: { onGerar: (p: PedidoDoc) => void }) {
         </ul>
         {!pend.length && <p className="small" style={{ color: 'var(--ok)', margin: 0 }}>Tudo pronto na sua disciplina. 🎉</p>}
         <p className="small muted" style={{ margin: '0.6rem 0 0' }}>
-          O documento do projeto inteiro (as 5 disciplinas juntas e o roteiro de apresentação) fica na <a href="#visao">Visão geral do projeto</a>, e é liberado quando todos completarem os planos.
+          O documento do projeto inteiro (as 5 disciplinas e o roteiro de apresentação) fica na <a href="#visao">Visão geral do projeto</a> e é liberado quando todos completarem os planos.
         </p>
       </section>
 

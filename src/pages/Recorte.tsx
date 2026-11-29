@@ -10,34 +10,34 @@ const MODOS: { id: Modo; nome: string; resumo: string; acontece: string[]; voce:
   {
     id: 'projeto',
     nome: 'Recomendação para o projeto',
-    resumo: 'O calendário já vem montado para a revista, com as aulas do 3º bimestre prontas para você revisar.',
+    resumo: 'Calendário montado para a revista, com as aulas do 3º bimestre prontas para revisar.',
     acontece: [
-      'O 3º bimestre (27/07 a 05/10) é organizado em 5 fases: problematização, teoria, escrita com revisão, fechamento e Mostra de Editoras.',
-      'Cada aula do 3º bimestre já vem com tema, metodologia, momentos, tempo, espaço e recursos, sugeridos pela IA e com fonte.',
-      'Os conteúdos que não cabem no 3º bimestre são levados para o 4º bimestre.',
+      '3º bimestre (27/07 a 05/10) em 5 fases: problematização, teoria, escrita e revisão, fechamento e Mostra de Editoras.',
+      'Cada aula vem com tema, metodologia, momentos, tempo, espaço e recursos, sugeridos pela IA com fonte.',
+      'O que não cabe no 3º bimestre vai para o 4º.',
     ],
-    voce: 'Abrir as aulas, ler, ajustar o que quiser e seguir para a avaliação.',
-    paraQuem: 'Recomendado para este trabalho: é o caminho mais rápido.',
+    voce: 'ler as aulas, ajustar o que quiser e seguir para a avaliação.',
+    paraQuem: 'Recomendado: é o caminho mais rápido.',
   },
   {
     id: 'referencia',
     nome: 'Plano de referência',
-    resumo: 'Os conteúdos já ficam distribuídos no ano, na ordem dos currículos de referência (organizadores curriculares de Pernambuco, Sergipe e IFPB, alinhados à BNCC).',
+    resumo: 'Conteúdos distribuídos no ano na ordem de currículos de referência (organizadores de Pernambuco, Sergipe e IFPB, alinhados à BNCC).',
     acontece: [
-      'Cada conteúdo (caixinha) fica na semana sugerida por esses currículos, usando as datas do calendário da SEEDF 2026.',
-      'O projeto da revista não é montado: o 3º bimestre segue a ordem desses currículos (por exemplo, Óptica em Física).',
-      'As aulas começam vazias.',
+      'Cada caixinha de conteúdo fica na semana sugerida por esses currículos, com as datas da SEEDF 2026.',
+      'Sem o projeto: o 3º bimestre segue a ordem dos currículos (ex.: Óptica em Física).',
+      'Aulas vazias.',
     ],
-    voce: 'Escolher a metodologia e preencher cada aula do zero.',
-    paraQuem: 'Para quem quer planejar o ano todo sem o projeto.',
+    voce: 'escolher a metodologia e preencher cada aula.',
+    paraQuem: 'Para planejar o ano todo sem o projeto.',
   },
   {
     id: 'vazio',
     nome: 'Começar do zero',
-    resumo: 'O calendário começa em branco e todos os conteúdos ficam guardados na estante ao lado.',
-    acontece: ['Nenhum conteúdo é colocado no calendário.', 'As aulas começam vazias.'],
-    voce: 'Arrastar cada conteúdo da estante para a semana que preferir e depois planejar as aulas.',
-    paraQuem: 'Para quem quer montar tudo com as próprias mãos.',
+    resumo: 'Calendário em branco; todos os conteúdos ficam na estante.',
+    acontece: ['Nenhum conteúdo no calendário.', 'Aulas vazias.'],
+    voce: 'arrastar cada conteúdo da estante para uma semana e planejar as aulas.',
+    paraQuem: 'Para montar tudo à mão.',
   },
 ];
 
@@ -56,7 +56,7 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
     <>
       <div className="page-head">
         <h1>Recorte do plano</h1>
-        <p>Escolha como o seu calendário começa e quais bimestres entram no plano. Você pode mudar tudo depois na etapa de conteúdos e aulas.</p>
+        <p>Escolha como o calendário começa e quais bimestres entram. Dá para mudar tudo depois.</p>
       </div>
 
       <section className="card">
@@ -83,13 +83,10 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
 
       <section className="card">
         <h2>Ponto de partida do calendário</h2>
-        <p className="small muted" style={{ maxWidth: '70ch' }}>
-          O calendário é onde você distribui os conteúdos da sua disciplina pelas semanas e planeja cada aula. Escolha como ele começa. Não se preocupe: depois você pode mover, ajustar e reescrever
-          tudo.
-        </p>
+        <p className="small muted">No calendário você distribui os conteúdos pelas semanas e planeja cada aula.</p>
         {doc.modo && (
           <p className="small muted">
-            Atual: <strong>{MODOS.find((m) => m.id === doc.modo)!.nome}</strong>. Trocar reorganiza as caixinhas e apaga as edições das aulas.
+            Atual: <strong>{MODOS.find((m) => m.id === doc.modo)!.nome}</strong>. Trocar reorganiza o calendário e apaga as aulas editadas.
           </p>
         )}
         <div className="grid3">
@@ -105,14 +102,14 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
                 {doc.modo === m.id && <span className="chip">Escolhido</span>}
               </span>
               <span>{m.resumo}</span>
-              <span className="small" style={{ fontWeight: 600 }}>O que acontece ao escolher</span>
+              <span className="small" style={{ fontWeight: 600 }}>Ao escolher</span>
               <ul className="small" style={{ margin: 0, paddingLeft: '1.1rem' }}>
                 {m.acontece.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>
               <span className="small">
-                <strong>Depois você vai:</strong> {m.voce}
+                <strong>Depois:</strong> {m.voce}
               </span>
               <span className={m.id === 'projeto' ? 'ia-badge' : 'small muted'}>{m.paraQuem}</span>
             </button>
@@ -120,12 +117,12 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
         </div>
         {confirmar && (
           <div className="alerta row" style={{ marginTop: '0.8rem' }} role="alert">
-            <span>Trocar para "{MODOS.find((m) => m.id === confirmar)!.nome}" reorganiza o calendário e apaga as aulas editadas. Continuar?</span>
-            <button className="btn sm primary" onClick={() => aplicar(confirmar)}>
-              Trocar
+            <span>Trocar para "{MODOS.find((m) => m.id === confirmar)!.nome}" reorganiza o calendário e apaga as aulas editadas.</span>
+            <button className="btn sm perigo" onClick={() => aplicar(confirmar)}>
+              Trocar e apagar aulas
             </button>
             <button className="btn sm" onClick={() => setConfirmar(null)}>
-              Cancelar
+              Manter como está
             </button>
           </div>
         )}
@@ -136,10 +133,8 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
         <div className="aviso-ia" style={{ borderStyle: 'solid', borderColor: 'var(--line)', background: 'var(--paper)' }}>
           <span aria-hidden style={{ fontSize: '1.2rem' }}>📌</span>
           <div className="small">
-            <strong style={{ color: 'var(--ink)' }}>Para o projeto de vocês, o 3º bimestre foi o escolhido</strong> por ser o que integra melhor todas as disciplinas, por isso ele fica sempre marcado. Se
-            quiser, você pode incluir e planejar aulas de outros bimestres.
-            <br />
-            <strong>Dica:</strong> para este trabalho, foque só no 3º bimestre.
+            <strong style={{ color: 'var(--ink)' }}>O 3º bimestre é o do projeto e fica sempre marcado</strong>: é o que melhor integra as disciplinas. Os outros são opcionais; para este trabalho,
+            foque no 3º.
           </div>
         </div>
         <div className="row">
@@ -181,7 +176,7 @@ export function Recorte({ ir }: { ir: (t: Tela) => void }) {
           />
         </label>
         <p className="small muted" style={{ marginTop: '0.4rem' }}>
-          Padrão: 2 aulas de 50 minutos por semana. Valor de referência do grupo; ajuste se a escola usar outro.
+          Padrão do grupo: 2 aulas de 50 min. Ajuste se a escola usar outro.
         </p>
       </section>
 

@@ -53,7 +53,7 @@ export function Avaliacao() {
     <DndContext sensors={sensores} collisionDetection={colisao} onDragStart={(e) => setArrastando(String(e.active.id).replace('cx:', ''))} onDragEnd={fim} onDragCancel={() => setArrastando(null)}>
       <div className="page-head">
         <h1>Avaliação</h1>
-        <p>Monte o processo avaliativo do bimestre até somar 10 pontos. Arraste conteúdos para uma avaliação ou marque que ela não precisa de conteúdo.</p>
+        <p>Distribua 10 pontos no bimestre. Ligue cada avaliação aos conteúdos que ela cobre, ou marque que não precisa de conteúdo.</p>
       </div>
       <div className="bim-tabs">
         {BIMESTRES.map((b) => (
@@ -81,7 +81,7 @@ export function Avaliacao() {
         <div style={{ margin: '0.9rem 0' }}>
           <Barra valor={total} max={10} rotulo="Pontos distribuídos" />
         </div>
-        {!itens.length && <p className="muted">Nenhuma avaliação ainda. Adicione a primeira forma de avaliação abaixo.</p>}
+        {!itens.length && <p className="muted">Nenhuma avaliação ainda. Use “+ Adicionar avaliação” abaixo.</p>}
         <div className="stack">
           {itens.map((it) => (
             <ItemCard key={it.id} it={it} onMudar={(m) => setItem(it.id, m)} onRemover={() => setItens((l) => l.filter((i) => i.id !== it.id))} opcoes={doBim} />
@@ -173,9 +173,15 @@ function ItemCard({ it, onMudar, onRemover, opcoes }: { it: ItemAvaliacao; onMud
         </div>
       </div>
       {f && (
-        <p className="small muted" style={{ margin: 0 }}>
-          {f.definicao} <strong>Prós:</strong> {f.pros} <strong>Contras:</strong> {f.contras}
-        </p>
+        <details className="small muted definicao">
+          <summary>{f.definicao}</summary>
+          <p>
+            <strong>Prós:</strong> {f.pros}
+          </p>
+          <p>
+            <strong>Contras:</strong> {f.contras}
+          </p>
+        </details>
       )}
       <div className="row">
         <label className="row small">

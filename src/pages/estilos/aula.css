@@ -4,10 +4,16 @@
 @layer paginas {
   .modal-cab { display: grid; gap: 0.1rem; }
   .acoes-modal { flex-wrap: wrap; }
-  .momento { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.75rem; display: grid; gap: 0.5rem; background: var(--paper); }
+  .momento { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; background: var(--paper); }
   .momento.ia { border-style: dashed; border-color: var(--ia); }
   .momento-top { display: grid; grid-template-columns: 1fr 5.5rem auto; gap: 0.4rem; align-items: center; }
   [data-theme='escolar'] .superficie-lousa .momento { background: transparent; border: 2px solid rgba(244, 241, 232, 0.4); border-radius: var(--raio-caixa); }
   [data-theme='escolar'] .superficie-lousa .momento:nth-child(even) { border-radius: var(--raio-caixa-2); }
   [data-theme='escolar'] .superficie-lousa .momento.ia { border-style: dashed; border-color: color-mix(in srgb, var(--giz-lilas) 70%, transparent); }
+
+  /* Definição de uma forma de avaliação: a primeira linha à vista, prós e contras ao abrir. */
+  .definicao { margin: 0; }
+  .definicao summary { cursor: pointer; list-style-position: outside; margin-left: 1rem; }
+  .definicao summary::marker { color: var(--ink-2); }
+  .definicao p { margin: 0.3rem 0 0 1rem; }
 }

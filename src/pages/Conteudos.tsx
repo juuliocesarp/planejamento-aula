@@ -173,7 +173,7 @@ export function Conteudos() {
     return (
       <div className="page-head">
         <h1>Conteúdos e aulas</h1>
-        <p>Antes, escolha o ponto de partida do calendário na etapa 1 (Recorte).</p>
+        <p>Primeiro escolha como o calendário começa, na etapa 1.</p>
         <a className="btn primary" href="#recorte">
           Ir para o recorte
         </a>
@@ -189,7 +189,7 @@ export function Conteudos() {
       <div className="conteudos-topo">
         <h1 style={{ marginBottom: '0.2rem' }}>Conteúdos e aulas</h1>
         <p className="muted small" style={{ margin: 0 }}>
-          Arraste os conteúdos da estante para as semanas. Clique num conteúdo para ver o que ele ensina, ou numa aula para planejá-la.
+          Arraste conteúdos da estante para as semanas. Clique numa caixinha para ver o que ela ensina, ou numa aula para planejá-la.
         </p>
       </div>
 
@@ -267,7 +267,7 @@ export function Conteudos() {
 
       {confirmarLimpar && (
         <div className="alerta row" role="alert" style={{ marginBottom: '0.8rem' }}>
-          <span>Limpar devolve os conteúdos para a estante e zera as aulas. Isso não pode ser desfeito.</span>
+          <span>Limpar devolve os conteúdos para a estante e zera as aulas. Não dá para desfazer.</span>
           <button className="btn sm" onClick={() => limparBimestre()}>
             Limpar só o {bim}º bimestre
           </button>
@@ -405,7 +405,7 @@ function Estante({ d, doc, aberta, recolhida, onFechar, onMover, onDetalhe }: { 
             <span className="so-mobile">Toque em "Colocar no calendário" ou segure e arraste até uma semana.</span>
           </>
         ) : (
-          'Todos os conteúdos estão no calendário. Arraste um de volta para cá para tirá-lo.'
+          'Tudo está no calendário. Para tirar um conteúdo, arraste-o de volta para cá.'
         )}
       </p>
       {[...grupos.entries()].map(([g, lista]) => (
@@ -443,7 +443,7 @@ function CaixinhaCard({ c, origem, doc, meta, onMover, onDetalhe }: { c: Caixinh
       <strong>{c.titulo}</strong>
       <span className="meta">{meta}</span>
       {c.revista && !c.projeto && <span className="selo-revista">Usado na revista</span>}
-      {curta && <span className="meta" style={{ color: 'var(--warn)' }}>Currículo sugere {c.semanasGuia} semanas; aqui tem {p.semanas}.</span>}
+      {curta && <span className="meta" style={{ color: 'var(--warn)' }}>O currículo sugere {c.semanasGuia} semanas</span>}
       {origem === 'estante' && (
         <span className="acoes">
           <button
@@ -577,7 +577,7 @@ function LinhaSemana({
 
       {confirmar && (
         <div className="alerta row" role="alert">
-          <span>As aulas desta semana já estão preenchidas. Substituir pela sugestão da IA?</span>
+          <span>As aulas desta semana já estão preenchidas. Trocar pela sugestão da IA?</span>
           <button className="btn sm primary" onClick={() => (onSugerirSemana?.(w.n, true), setConfirmar(false))}>
             Substituir
           </button>
@@ -593,7 +593,7 @@ function LinhaSemana({
             const c = caixinha(id)!;
             const ordem = w.n - p.sem + 1;
             if (inicio && editavel)
-              return <CaixinhaCard key={id} c={c} origem="colocada" doc={doc} meta={`${p.semanas} ${p.semanas === 1 ? 'semana' : 'semanas'} · ~${p.semanas * nAulas} aulas · clique para detalhes`} onMover={() => {}} onDetalhe={onDetalhe ?? (() => {})} />;
+              return <CaixinhaCard key={id} c={c} origem="colocada" doc={doc} meta={`${p.semanas} ${p.semanas === 1 ? 'semana' : 'semanas'} · ~${p.semanas * nAulas} aulas`} onMover={() => {}} onDetalhe={onDetalhe ?? (() => {})} />;
             return (
               <button key={id} className={'cx' + (inicio ? '' : ' continua')} style={{ ['--c' as string]: `var(${disc(c.disc).cor})` }} onClick={() => onDetalhe?.(id)}>
                 {!inicio && (

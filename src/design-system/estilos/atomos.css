@@ -45,10 +45,11 @@
   @media (hover: hover) { [data-theme='escolar'] .btn.ghost:hover:not(:disabled) { background: transparent; text-decoration-color: currentColor; transform: none; } }
 
   /* ---------- Campo ---------- */
-  .field { display: grid; gap: 0.3rem; }
+  .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
   .field > span { font-weight: 600; font-size: 0.9rem; }
   .input, .select, .textarea {
-    width: 100%; min-height: 2.6rem; padding: 0.55rem 0.7rem;
+    /* max-width: um <select> com width:auto mede a opção mais longa e estourava a tela do celular */
+    width: 100%; max-width: 100%; min-width: 0; min-height: 2.6rem; padding: 0.55rem 0.7rem;
     color: var(--ink); background: var(--campo-bg); border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
     box-shadow: var(--campo-sombra); transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
   }
@@ -57,7 +58,7 @@
   .input::placeholder, .textarea::placeholder { color: color-mix(in srgb, var(--ink-2) 80%, transparent); }
   .textarea { min-height: 7rem; resize: vertical; line-height: 1.55; }
   .select {
-    appearance: none; -webkit-appearance: none; padding-right: 2.2rem; cursor: pointer;
+    appearance: none; -webkit-appearance: none; padding-right: 2.2rem; cursor: pointer; text-overflow: ellipsis;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23889' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 0.8rem center;
   }

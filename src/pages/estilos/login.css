@@ -13,7 +13,7 @@
     border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg); padding: 1rem; cursor: pointer; box-shadow: var(--shadow);
     transition: border-color var(--dur-rapida), background-color var(--dur-rapida), box-shadow var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida);
   }
-  .perfil-card strong { font-size: 1.05rem; }
+  .perfil-card > strong, .perfil-card > .row > strong { font-size: 1.05rem; }
   .perfil-card:hover:not(:disabled) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), var(--shadow); }
   .perfil-card[aria-pressed='true'] { outline: 3px solid var(--focus); border-color: var(--focus); background: color-mix(in srgb, var(--focus) 6%, var(--surface)); }
   .senha-box { padding: 0 clamp(1.2rem, 5vw, 4rem) 3rem; max-width: 30rem; }
@@ -50,7 +50,7 @@
     background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), transparent 40%), var(--c, var(--caneta-azul));
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
   }
-  [data-theme='escolar'] .perfil-card strong { font-family: var(--font-hand); font-size: 1.3rem; }
+  [data-theme='escolar'] .perfil-card > strong, [data-theme='escolar'] .perfil-card > .row > strong { font-family: var(--font-hand); font-size: 1.3rem; }
   @media (hover: hover) { [data-theme='escolar'] .perfil-card:hover:not(:disabled) { transform: translateY(-3px) rotate(-0.8deg); box-shadow: var(--sombra-levantado); } }
   [data-theme='escolar'] .perfil-card[aria-pressed='true'] { outline: 3px solid var(--caneta-azul); outline-offset: 3px; transform: translateY(-2px); }
 }

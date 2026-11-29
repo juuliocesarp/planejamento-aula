@@ -60,8 +60,8 @@ export function Votacao({ campo, titulo, sugestao }: { campo: CampoVoto; titulo:
     <section className="card">
       <h2>{titulo}</h2>
       <p className="small muted">
-        Texto do projeto inteiro. Cada pessoa escreve uma proposta, as propostas aparecem anônimas e cada um vota em uma proposta de outra pessoa. A contagem só aparece quando os 5 votarem ou
-        depois de {PRAZO_VOTACAO.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}.
+        Cada um escreve uma proposta e vota, sem identificação, na de outra pessoa. A contagem aparece quando os 5 votarem ou em{' '}
+        {PRAZO_VOTACAO.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}.
       </p>
       <div className="tabs" role="tablist">
         {(
@@ -90,7 +90,7 @@ export function Votacao({ campo, titulo, sugestao }: { campo: CampoVoto; titulo:
 
       {aba === 'minha' && (
         <div className="stack">
-          <textarea className="textarea" style={{ minHeight: '11rem' }} value={minha} onChange={(e) => setMinha(e.target.value)} placeholder="Escreva a sua proposta. Você pode editar quando quiser, mesmo depois de enviar." />
+          <textarea className="textarea" style={{ minHeight: '11rem' }} value={minha} onChange={(e) => setMinha(e.target.value)} placeholder="Escreva a sua proposta. Dá para editar mesmo depois de enviar." />
           <div className="row">
             <button
               className="btn primary"
@@ -139,7 +139,7 @@ export function Votacao({ campo, titulo, sugestao }: { campo: CampoVoto; titulo:
               </div>
             </div>
           ))}
-          <p className="small muted">Você vê só as propostas dos outros. Pode trocar o voto enquanto quiser.</p>
+          <p className="small muted">Aqui aparecem só as propostas dos outros. Você pode trocar o voto quando quiser.</p>
         </div>
       )}
 
@@ -164,7 +164,7 @@ export function Votacao({ campo, titulo, sugestao }: { campo: CampoVoto; titulo:
                   Usar a mais votada como texto oficial
                 </button>
               )}
-              {empate && <p className="alerta">Deu empate. Alguém do grupo pode escrever a proposta unificada abaixo, com base nas propostas empatadas.</p>}
+              {empate && <p className="alerta">Empate. Alguém do grupo pode escrever abaixo uma proposta unificada, juntando as empatadas.</p>}
             </>
           )}
           <Unificada campo={campo} valor={unificada} onUsar={() => salvarOficial(unificada)} />
@@ -196,7 +196,7 @@ function Unificada({ campo, valor, onUsar }: { campo: CampoVoto; valor: string; 
           className="textarea"
           value={valor}
           onChange={(e) => s.atualizarProjeto((p) => ({ ...p, unificada: { ...p.unificada, [campo]: e.target.value } }))}
-          placeholder="Escreva aqui uma proposta que junte as ideias das propostas enviadas."
+          placeholder="Junte aqui as ideias das propostas enviadas."
         />
         <div>
           <button className="btn sm" disabled={!valor.trim()} onClick={onUsar}>

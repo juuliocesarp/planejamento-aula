@@ -13,7 +13,7 @@ export function Justificativa() {
     <>
       <div className="page-head">
         <h1>Justificativa</h1>
-        <p>Problematize o tema, apresente a questão a ser investigada e descreva a necessidade do projeto. A justificativa do projeto é votada; a da disciplina é sua.</p>
+        <p>Problematize o tema, apresente a questão investigada e mostre por que o projeto é necessário. A do projeto é votada; a da disciplina é sua.</p>
       </div>
       <Votacao campo="justificativa" titulo="Justificativa do projeto" sugestao={SUG_PROJETO.justificativa} />
       <section className="card">
