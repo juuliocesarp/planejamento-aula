@@ -673,3 +673,6 @@ input[type='checkbox']:focus-visible, input[type='radio']:focus-visible { outlin
 [data-theme='sobrio'] .fase { background: color-mix(in srgb, var(--accent) 22%, var(--surface)) !important; color: var(--ink); }
 [data-theme='sobrio'] .fase:nth-child(even) { background: color-mix(in srgb, var(--accent) 12%, var(--surface)) !important; }
 [data-theme='sobrio'] .toast, [data-theme='sobrio'] .fonte-tip { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.faixa-stage { margin: 0; padding: 0.55rem clamp(0.8rem, 3vw, 2rem); background: repeating-linear-gradient(135deg, #ffb000, #ffb000 14px, #ffc23d 14px, #ffc23d 28px); color: #1a1a1a; font-size: 0.9rem; text-align: center; }
+.faixa-stage strong { margin-right: 0.3rem; }
+.login:has(> .faixa-stage) { grid-template-rows: auto auto 1fr; }

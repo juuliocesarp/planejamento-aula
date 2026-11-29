@@ -1,3 +1,4 @@
+import { P, STAGE } from './ambiente';
 import { useEffect, useRef, useState } from 'react';
 import { PERFIS, PROJETO, disc, type PerfilId } from './data/base';
 import { useStore } from './store/store';
@@ -22,14 +23,14 @@ const ETAPAS: { id: Tela; nome: string; curto: string }[] = [
 ];
 
 function usePreferenciasVisuais() {
-  const [tema, setTema] = useState(() => localStorage.getItem('revista-tema') || 'revista');
-  const [modo, setModo] = useState(() => localStorage.getItem('revista-modo') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  const [tema, setTema] = useState(() => localStorage.getItem(P + 'revista-tema') || 'revista');
+  const [modo, setModo] = useState(() => localStorage.getItem(P + 'revista-modo') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
     document.documentElement.dataset.mode = modo;
     try {
-      localStorage.setItem('revista-tema', tema);
-      localStorage.setItem('revista-modo', modo);
+      localStorage.setItem(P + 'revista-tema', tema);
+      localStorage.setItem(P + 'revista-modo', modo);
     } catch {
       /* sem armazenamento */
     }
@@ -93,7 +94,12 @@ export default function App() {
           ))}
         </nav>
       </header>
-      {s.demo && (
+      {STAGE ? (
+        <p className="faixa-stage" role="note">
+          <strong>Ambiente de teste (stage).</strong> Esta é a versão com mudanças ainda não aprovadas. O que você faz aqui fica só neste navegador e não altera o site oficial
+          nem as respostas do grupo.
+        </p>
+      ) : s.demo && (
         <p className="alerta" style={{ maxWidth: '90rem', margin: '0.6rem auto 0', borderRadius: 0 }}>
           Modo de demonstração: o que você faz fica salvo só neste navegador.
         </p>
@@ -133,6 +139,11 @@ function Login() {
   }, [sel]);
   return (
     <div className="login">
+      {STAGE && (
+        <p className="faixa-stage" role="note">
+          <strong>Ambiente de teste (stage).</strong> Use o mesmo nome e senha; nada aqui altera o site oficial.
+        </p>
+      )}
       <div className="login-hero">
         <div className="thermal-rule" aria-hidden />
         <p className="tema">{PROJETO.tema}</p>

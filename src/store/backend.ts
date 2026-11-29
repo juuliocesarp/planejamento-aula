@@ -1,3 +1,4 @@
+import { P } from '../ambiente';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { PERFIS, SENHA, type PerfilId } from '../data/base';
 import type { CampoVoto, PropostaOutro, Resultado } from './tipos';
@@ -85,7 +86,7 @@ class DemoBackend implements Backend {
   private atual: PerfilId | null = null;
   private ler<T>(k: string, padrao: T): T {
     try {
-      const v = localStorage.getItem('revista-demo:' + k);
+      const v = localStorage.getItem(P + 'revista-demo:' + k);
       return v ? (JSON.parse(v) as T) : padrao;
     } catch {
       return padrao;
@@ -93,7 +94,7 @@ class DemoBackend implements Backend {
   }
   private gravar(k: string, v: unknown) {
     try {
-      localStorage.setItem('revista-demo:' + k, JSON.stringify(v));
+      localStorage.setItem(P + 'revista-demo:' + k, JSON.stringify(v));
     } catch {
       /* armazenamento indisponível */
     }

@@ -8,6 +8,9 @@ import '@fontsource/ibm-plex-sans/400-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import './styles.css';
 import App from './App';
+import { STAGE } from './ambiente';
+
+if (STAGE) document.title = '[TESTE] ' + document.title;
 import { StoreProvider } from './store/store';
 
 createRoot(document.getElementById('root')!).render(

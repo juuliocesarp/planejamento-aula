@@ -1,3 +1,4 @@
+import { P } from '../ambiente';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PERFIS, type PerfilId } from '../data/base';
 import type { DiscId, Placement } from '../data/tipos';
@@ -52,7 +53,7 @@ export function discDoPerfil(p: PerfilId | null, frentes: FrentesDoc): DiscId | 
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [st, setSt] = useState<Estado>(() => ({
-    perfil: (sessionStorage.getItem('revista-perfil') as PerfilId) || null,
+    perfil: (sessionStorage.getItem(P + 'revista-perfil') as PerfilId) || null,
     carregando: false,
     erro: null,
     salvando: false,
@@ -141,7 +142,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setSt((s) => ({ ...s, carregando: true, erro: null }));
       try {
         await backend.entrar(p, senha);
-        sessionStorage.setItem('revista-perfil', p);
+        sessionStorage.setItem(P + 'revista-perfil', p);
         setSt((s) => ({ ...s, perfil: p }));
         await recarregar();
       } finally {
@@ -154,7 +155,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const sair = useCallback(async () => {
     await flush();
     await backend.sair();
-    sessionStorage.removeItem('revista-perfil');
+    sessionStorage.removeItem(P + 'revista-perfil');
     setSt((s) => ({ ...s, perfil: null, discs: discsVazios(), projeto: novoProjeto(), frentes: {} }));
   }, [flush]);
 

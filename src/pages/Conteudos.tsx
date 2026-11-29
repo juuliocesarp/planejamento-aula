@@ -1,3 +1,4 @@
+import { P } from '../ambiente';
 import { useMemo, useRef, useState } from 'react';
 import { DndContext, DragOverlay, pointerWithin, rectIntersection, type CollisionDetection, MouseSensor, TouchSensor, KeyboardSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from '@dnd-kit/core';
 import { DISCIPLINAS, disc } from '../data/base';
@@ -14,7 +15,7 @@ import { AulaEditor } from '../components/AulaEditor';
 // Preferências só deste navegador (avisos fechados, estante recolhida).
 function lerLocal<T>(k: string, padrao: T): T {
   try {
-    const v = localStorage.getItem('revista-ui:' + k);
+    const v = localStorage.getItem(P + 'revista-ui:' + k);
     return v ? (JSON.parse(v) as T) : padrao;
   } catch {
     return padrao;
@@ -22,7 +23,7 @@ function lerLocal<T>(k: string, padrao: T): T {
 }
 function gravarLocal(k: string, v: unknown) {
   try {
-    localStorage.setItem('revista-ui:' + k, JSON.stringify(v));
+    localStorage.setItem(P + 'revista-ui:' + k, JSON.stringify(v));
   } catch {
     /* sem armazenamento */
   }

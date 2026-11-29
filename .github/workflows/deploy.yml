@@ -1,8 +1,11 @@
 name: Publicar no GitHub Pages
 
+# Publica dois sites num só endereço:
+#   /planejamento-aula/        → produção (branch main, banco Supabase real)
+#   /planejamento-aula/stage/  → teste (branch staging, modo demonstração, sem banco)
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   workflow_dispatch:
 
 permissions:
@@ -18,16 +21,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Código de produção (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: prod
+      - name: Código de teste (staging)
+        uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: stage
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Gerar produção
+        working-directory: prod
+        run: npm ci && npm run build
+      - name: Gerar stage (sem chaves do Supabase, só modo demonstração)
+        working-directory: stage
+        run: |
+          npm ci
+          npx tsc -b
+          npx vite build --mode stage --base /planejamento-aula/stage/ --outDir ../prod/dist/stage --emptyOutDir
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: prod/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

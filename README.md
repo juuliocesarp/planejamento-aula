@@ -10,3 +10,14 @@ Geografia, História, Redação e Gramática/Literatura.
 - Calendário: SEEDF 2026 (Portaria nº 1.300/2025). Conteúdos: guia de referência do grupo e PDF do projeto.
 
 Protótipo sem dados pessoais. O login (perfil + senha única) é só uma barreira simbólica e a votação não é à prova de fraude.
+
+
+## Stage (ambiente de teste) e produção
+
+| Ambiente | Branch | Endereço | Dados |
+|---|---|---|---|
+| Produção | `main` | https://juuliocesarp.github.io/planejamento-aula/ | Supabase (respostas reais do grupo) |
+| Stage | `staging` | https://juuliocesarp.github.io/planejamento-aula/stage/ | Modo demonstração: fica só no navegador de quem testa |
+
+Fluxo: as mudanças entram primeiro em `staging`, são testadas e aprovadas no endereço `/stage/` (UAT) e só depois são levadas para `main` com `git merge staging`.
+O stage é gerado sem as chaves do Supabase (`--mode stage`), então não consegue ler nem alterar o banco de produção, e usa chaves próprias no navegador (prefixo `stage:`).
