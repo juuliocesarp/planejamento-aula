@@ -85,8 +85,9 @@ export default function App() {
             <small className="esconde-mobile">{PROJETO.tema}</small>
           </div>
           <span className="spacer" />
+          <EstadoSalvo salvando={s.salvando} erro={!!s.erro} />
           <button className="btn sm" onClick={() => ir('visao')} aria-current={tela === 'visao' ? 'page' : undefined}>
-            Visão geral do projeto
+            Visão geral<span className="esconde-mobile">&nbsp;do projeto</span>
           </button>
           <MenuPerfil {...vis} />
         </div>
@@ -126,6 +127,21 @@ export default function App() {
         {tela === 'visao' && <VisaoGeral onGerar={setDoc} />}
       </main>
     </>
+  );
+}
+
+/**
+ * Estado do salvamento sempre à vista (heurística 1 de Nielsen: visibilidade do estado do sistema).
+ * Antes ficava só dentro do menu do perfil.
+ */
+function EstadoSalvo({ salvando, erro }: { salvando: boolean; erro: boolean }) {
+  const texto = erro ? 'Não salvo' : salvando ? 'Salvando…' : 'Salvo';
+  return (
+    <span className={'estado-salvo' + (erro ? ' erro' : salvando ? ' salvando' : '')} role="status" aria-live="polite" title={erro ? 'Vou tentar de novo em instantes' : 'O planejamento é salvo automaticamente'}>
+      <span aria-hidden>{erro ? '!' : salvando ? '…' : '✓'}</span>
+      <span className="esconde-mobile">{texto}</span>
+      <span className="sr so-mobile">{texto}</span>
+    </span>
   );
 }
 

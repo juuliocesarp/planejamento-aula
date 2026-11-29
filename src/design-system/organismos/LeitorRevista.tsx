@@ -79,10 +79,11 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
       if (sumario) return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') (e.preventDefault(), ir(pos + 1));
-      if (e.key === 'ArrowLeft' || e.key === 'PageUp') (e.preventDefault(), ir(pos - 1));
-      if (e.key === 'Home') (e.preventDefault(), ir(0, false));
-      if (e.key === 'End') (e.preventDefault(), ir(total - 1, false));
+      // Home e End saltam direto, sem a animação de virar página.
+      const destino: Record<string, [number, boolean?]> = { ArrowRight: [pos + 1], PageDown: [pos + 1], ArrowLeft: [pos - 1], PageUp: [pos - 1], Home: [0, false], End: [total - 1, false] };
+      if (!(e.key in destino)) return;
+      e.preventDefault();
+      ir(...destino[e.key]);
     };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);

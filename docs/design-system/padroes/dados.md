@@ -30,5 +30,5 @@ O que o grupo escreve é o produto do trabalho. Mudança de visual ou de código
 
 ## Limitações conhecidas
 
-- **Último a salvar vence.** Se duas pessoas editam o mesmo texto do projeto ao mesmo tempo, fica a última versão. Os textos de cada disciplina não têm esse risco, porque só a dona da disciplina edita.
+- **Último a salvar vence.** Se duas pessoas editam o mesmo texto do projeto ao mesmo tempo, fica a última versão. Os textos de cada disciplina quase não têm esse risco, porque pela interface só a dona da disciplina edita.
 - **O plano gratuito do Supabase não tem cópia de segurança para baixar.** A própria Supabase recomenda que projetos gratuitos exportem os dados regularmente ([documentação](https://supabase.com/docs/guides/database/backups)).

@@ -11,6 +11,20 @@ Geografia, História, Redação e Gramática/Literatura.
 
 Protótipo sem dados pessoais. O login (perfil + senha única) é só uma barreira simbólica e a votação não é à prova de fraude.
 
+## Documentação
+
+- **Design system**: no próprio site, em `#ds` (abre sem login e pelo menu do perfil), ou em [`docs/design-system/`](docs/design-system/README.md).
+- **Arquitetura**: [`docs/arquitetura.md`](docs/arquitetura.md).
+- **Banco de dados, cópia de segurança e cuidados**: [`docs/banco.md`](docs/banco.md).
+- **Testes**: [`docs/design-system/qualidade/testes.md`](docs/design-system/qualidade/testes.md). Em resumo:
+
+```bash
+npx vite build --mode demo --outDir /tmp/demo && npx vite preview --outDir /tmp/demo --port 4173
+python3 tests/e2e/regressao.py          # Chromium, 7 larguras de tela
+xvfb-run -a /usr/bin/python3.12 -I tests/e2e/webkit_fumaca.py   # motor do Safari
+python3 tests/e2e/contraste.py          # contraste das cores (WCAG)
+```
+
 
 ## Stage (ambiente de teste) e produção
 

@@ -43,10 +43,10 @@ export function Apresentacao({ titulo, slides, inicio = 0, onFechar }: { titulo:
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
-      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) (e.preventDefault(), ir(i + 1));
-      if (['ArrowLeft', 'PageUp'].includes(e.key)) (e.preventDefault(), ir(i - 1));
-      if (e.key === 'Home') (e.preventDefault(), ir(0));
-      if (e.key === 'End') (e.preventDefault(), ir(slides.length - 1));
+      const destino: Record<string, number> = { ArrowRight: i + 1, PageDown: i + 1, ' ': i + 1, ArrowLeft: i - 1, PageUp: i - 1, Home: 0, End: slides.length - 1 };
+      if (!(e.key in destino)) return;
+      e.preventDefault();
+      ir(destino[e.key]);
     };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
