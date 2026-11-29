@@ -15,6 +15,8 @@ export { Avatar, DiscTag, Ima } from './atomos/Identidade';
 export { Fontes, Fonte, SeloOrigem, AvisoIA, VerSugestao, Barra, fmtN } from './moleculas/Informacao';
 export { Escolha, type OpcaoEscolha } from './moleculas/Escolha';
 export { Quadro, Modal, type QuadroProps, type TamanhoQuadro } from './organismos/Quadro';
+export { LeitorRevista } from './organismos/LeitorRevista';
+export { Ilustracao } from './organismos/Ilustracao';
 export { useCamada, movimentoReduzido } from './comportamentos/camadas';
 export { useFocoPreso } from './comportamentos/foco';
 export { TEMAS, MODOS, type TemaId, type ModoId } from './temas';

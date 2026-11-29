@@ -114,7 +114,7 @@ export const METODOLOGIAS: Metodologia[] = [
     ],
   },
   {
-    id: 'experimento', nome: 'Ensino por investigação (experimento)', matriz: 'Ativa / investigativa', fonte: 'ldb',
+    id: 'experimento', nome: 'Ensino por investigação (experimento)', matriz: 'Ativa / investigativa', fonte: 'investigacao',
     resumo: 'Investigação prática: pergunta, hipótese, experimento, dados e conclusão (Art. 35-B da LDB pede metodologias investigativas).',
     momentos: [
       m('Pergunta e hipótese', 8, 'Apresentar a pergunta investigável; grupos registram hipóteses.', 'Laboratório', ['Caderno de bordo']),

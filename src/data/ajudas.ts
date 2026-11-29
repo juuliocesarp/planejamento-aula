@@ -80,7 +80,7 @@ export const AJUDA_METODOLOGIA: Record<string, Ajuda> = {
     comoFunciona: 'Os alunos partem de uma pergunta, levantam hipóteses, fazem um experimento simples, registram os dados e concluem comparando com as hipóteses.',
     quandoUsar: 'Para conteúdos de ciências em que dá para observar o fenômeno com material simples.',
     exemplo: 'Física pergunta "qual cor de garrafa esquenta mais ao sol?". Os grupos medem a temperatura de garrafas pretas e brancas a cada 5 minutos e explicam o resultado com absorção de radiação.',
-    fontes: ['ldb'],
+    fontes: ['investigacao'],
   },
   oficina: {
     comoFunciona: 'A aula é dedicada a escrever: o professor apresenta o gênero com exemplos reais, os alunos produzem, trocam com colegas e reescrevem a partir do retorno.',

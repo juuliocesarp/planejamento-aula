@@ -161,6 +161,12 @@ export const FONTES: Record<string, Fonte> = {
     detalhe: 'Gamificação como estratégia de aprendizagem ativa no ensino de Física. Revista Brasileira de Ensino de Física.',
     url: 'https://www.scielo.br/j/rbef/a/Tx3KQcf5G9PvcgQB4vswPbq/?lang=pt',
   },
+  investigacao: {
+    id: 'investigacao',
+    titulo: 'RBPEC: Fundamentos do ensino por investigação',
+    detalhe: 'CARVALHO, Anna Maria Pessoa de. Fundamentos teóricos e metodológicos do ensino por investigação. Revista Brasileira de Pesquisa em Educação em Ciências, v. 18, n. 3, p. 765–794, 2018.',
+    url: 'https://doi.org/10.28976/1984-2686rbpec2018183765',
+  },
   // ----- Avaliação -----
   avaliacao: {
     id: 'avaliacao',

@@ -1,0 +1,138 @@
+/*
+ * ORGANISMO: Leitor em revista.
+ *
+ * A revista tem identidade editorial própria em qualquer tema (papel, Fraunces,
+ * Plex e a paleta térmica), porque é uma "publicação" dentro do sistema.
+ * Os controles em volta (barra, setas, sumário) seguem o vidro do tema.
+ * O texto das páginas usa unidades de contêiner (cqw), então a página inteira
+ * escala junto, como uma revista impressa vista de perto ou de longe.
+ */
+@layer organismos {
+  .leitor-fundo {
+    position: fixed; inset: 0; z-index: var(--z-revista);
+    background: radial-gradient(ellipse at 50% 40%, rgba(20, 26, 40, 0.55), rgba(10, 12, 20, 0.82));
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    animation: aparece var(--dur-media) ease-out;
+  }
+  .leitor { height: 100%; display: grid; grid-template-rows: auto 1fr auto; outline: none; }
+  .leitor__barra {
+    display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem auto 0; width: min(100% - 1.2rem, 70rem);
+    padding: 0.45rem 0.5rem 0.45rem 1rem; border-radius: 999px; position: relative; z-index: 3;
+  }
+  .leitor__titulo { display: grid; line-height: 1.15; min-width: 0; }
+  .leitor__titulo strong { font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.05rem; }
+  .leitor__titulo span { font-size: 0.8rem; color: var(--ink-2); white-space: nowrap; }
+  .leitor__sumario { position: relative; }
+  .leitor__lista {
+    position: absolute; right: 0; top: calc(100% + 8px); width: min(22rem, 86vw); max-height: 60vh; overflow: auto;
+    list-style: none; margin: 0; padding: 0.35rem; border-radius: 14px; animation: surge var(--dur-rapida) var(--ease-saida);
+  }
+  .leitor__lista button { width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit; font-size: 0.92rem; padding: 0.5rem 0.6rem; border-radius: 8px; cursor: pointer; }
+  .leitor__lista button:hover, .leitor__lista button:focus-visible { background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  .leitor__lista button[aria-current] { background: color-mix(in srgb, var(--focus) 20%, transparent); font-weight: 600; }
+  .leitor__lista .num { color: var(--ink-2); margin-right: 0.3rem; }
+
+  .leitor__palco { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.6rem; padding: 0.6rem; min-height: 0; touch-action: pan-y; user-select: none; }
+  .leitor__seta {
+    width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 1.9rem; line-height: 1;
+    color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: transform var(--dur-rapida) var(--ease-mola), background-color var(--dur-rapida);
+  }
+  @media (hover: hover) { .leitor__seta:hover:not(:disabled) { transform: scale(1.08); background: rgba(255, 255, 255, 0.24); } }
+  .leitor__seta:active:not(:disabled) { transform: scale(0.94); }
+  .leitor__seta:disabled { opacity: 0.3; cursor: default; }
+  .leitor__dica { margin: 0 0 0.6rem; text-align: center; color: rgba(255, 255, 255, 0.7); font-size: 0.8rem; }
+
+  /* ---------- Livro ---------- */
+  .livro { position: relative; justify-self: center; perspective: 4200px; }
+  .livro--dupla {
+    display: grid; grid-template-columns: 1fr 1fr;
+    height: min(calc(100dvh - 8.2rem), calc((100vw - 10rem) / 1.42)); aspect-ratio: 1.42;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  }
+  .livro--dupla::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; margin-left: -30px; pointer-events: none; z-index: 2;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.26) 50%, rgba(0, 0, 0, 0.12) 55%, transparent);
+  }
+  .livro--simples { width: min(100%, 34rem); height: calc(100dvh - 8.6rem); }
+  .livro__slot { position: relative; height: 100%; min-width: 0; }
+  .livro--simples .livro__slot { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.7); }
+
+  /* Folha que vira (página dupla) */
+  .folha { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; transform-style: preserve-3d; }
+  .folha--prox { left: 50%; transform-origin: left center; animation: virar-prox var(--dur-pagina) cubic-bezier(0.45, 0.05, 0.25, 1) forwards; }
+  .folha--ant { left: 0; transform-origin: right center; animation: virar-ant var(--dur-pagina) cubic-bezier(0.45, 0.05, 0.25, 1) forwards; }
+  .folha__face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .folha__verso { transform: rotateY(180deg); }
+  .folha__face::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 60%); animation: sombra-folha var(--dur-pagina) ease-in-out forwards; }
+  @keyframes virar-prox { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+  @keyframes virar-ant { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+  @keyframes sombra-folha { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* Folha que vira (uma página por vez) */
+  .folha--simples-prox, .folha--simples-ant { left: 0; width: 100%; transform-origin: left center; }
+  .folha--simples-prox { animation: virar-simples-prox 520ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards; }
+  .folha--simples-ant { animation: virar-simples-ant 520ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards; }
+  @keyframes virar-simples-prox { from { transform: rotateY(0); opacity: 1; } to { transform: rotateY(-100deg); opacity: 0.2; } }
+  @keyframes virar-simples-ant { from { transform: rotateY(-100deg); opacity: 0.2; } to { transform: rotateY(0); opacity: 1; } }
+
+  /* ---------- Página ---------- */
+  .pg {
+    --tinta: #14213a; --tinta-2: #4a5568; --quente: #e8452c; --frio: #2b3fbf; --papel: #fbfaf7;
+    container-type: size; position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+    background: var(--tx-grao) 0 0 / 160px 160px, var(--papel); color: var(--tinta);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif; text-shadow: none; -webkit-mask-image: none; mask-image: none;
+    padding: 5.5cqw 6.5cqw 4cqw;
+  }
+  .pg--esq { box-shadow: inset -18px 0 24px -20px rgba(0, 0, 0, 0.35); }
+  .pg--dir { box-shadow: inset 18px 0 24px -20px rgba(0, 0, 0, 0.35); }
+  .pg__cab { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1.6cqw; border-bottom: 1.5px solid var(--tinta); font-size: clamp(0.6rem, 2.3cqw, 0.78rem); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+  .pg__marca { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinta); font-size: 1.15em; }
+  .pg__corpo { min-height: 0; overflow: auto; padding: 3cqw 0 1cqw; scrollbar-width: thin; }
+  .pg__rodape { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.4cqw; border-top: 1px solid rgba(20, 33, 58, 0.2); font-size: clamp(0.62rem, 2.3cqw, 0.8rem); color: var(--tinta-2); }
+  .pg__rodape .num { margin-left: auto; font-weight: 600; }
+  .pg__rodape .fonte > button { color: #6c3fc9; font-size: inherit; }
+  .pg__figura { margin: 0 0 3cqw; aspect-ratio: 400 / 230; overflow: hidden; border-radius: 2px; }
+  .pg__figura .ilustracao { width: 100%; height: 100%; display: block; }
+  .pg__chapeu { margin: 0 0 1cqw; font-size: clamp(0.66rem, 2.5cqw, 0.86rem); font-weight: 600; color: var(--quente); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pg__numero { font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.6em; letter-spacing: 0; color: var(--tinta); margin-right: 0.35em; }
+  .pg__titulo { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 600; font-variation-settings: 'opsz' 96, 'SOFT' 50; color: var(--tinta); font-size: clamp(1.15rem, 7cqw, 2.6rem); line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 2cqw; }
+  .pg__linha-fina { font-family: 'Fraunces Variable', Georgia, serif; font-style: italic; font-size: clamp(0.82rem, 3.3cqw, 1.12rem); line-height: 1.35; color: var(--tinta-2); margin: 0 0 3cqw; }
+  .pg__entretitulo { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: clamp(0.66rem, 2.4cqw, 0.82rem); letter-spacing: 0.08em; text-transform: uppercase; color: var(--frio); margin: 0 0 1cqw; -webkit-mask-image: none; mask-image: none; }
+  .pg__texto { font-size: clamp(0.78rem, 3cqw, 1.02rem); line-height: 1.5; margin: 0 0 2.5cqw; }
+  .pg__capitular::first-letter { float: left; font-family: 'Fraunces Variable', Georgia, serif; font-weight: 700; font-size: 3.3em; line-height: 0.82; margin: 0.06em 0.08em 0 0; color: var(--quente); }
+  .pg__destaque {
+    margin: 0 0 4cqw; padding: 0 0 0 4cqw; border-left: 5px solid; border-image: linear-gradient(180deg, #2b3fbf, #6c3fc9, #e8452c, #ffb000) 1;
+    font-family: 'Fraunces Variable', Georgia, serif; font-size: clamp(0.95rem, 4cqw, 1.4rem); line-height: 1.28; font-weight: 500;
+  }
+  .pg__destaque span { display: block; font-family: 'IBM Plex Sans', sans-serif; font-size: clamp(0.62rem, 2.3cqw, 0.78rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quente); margin-bottom: 0.6cqw; }
+  .pg__passos { margin-bottom: 3.5cqw; }
+  .pg__tempo { display: flex; gap: 3px; height: 1.6cqw; min-height: 6px; margin: 1.2cqw 0 2.2cqw; }
+  .pg__tempo i { border-radius: 2px; }
+  .pg__passos ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6cqw; font-size: clamp(0.74rem, 2.8cqw, 0.96rem); line-height: 1.4; }
+  .pg__passos b { display: flex; justify-content: space-between; gap: 0.5rem; border-top: 3px solid var(--c); padding-top: 0.6cqw; }
+  .pg__passos b .num { color: var(--tinta-2); font-weight: 500; }
+  .pg__balanca { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; margin-bottom: 3.5cqw; }
+  .pg__balanca > div:last-child .pg__entretitulo { color: var(--quente); }
+  .pg__exemplo { background: #f1ecfb; border: 1.5px dashed #6c3fc9; border-radius: 2px; padding: 3.2cqw 3.6cqw; }
+  .pg__exemplo h3 { font-family: 'Fraunces Variable', Georgia, serif; font-size: clamp(0.9rem, 3.6cqw, 1.2rem); margin: 0.4cqw 0 1cqw; color: var(--tinta); -webkit-mask-image: none; mask-image: none; }
+  .pg__exemplo p { margin: 0; font-size: clamp(0.76rem, 2.9cqw, 0.98rem); line-height: 1.45; }
+  .pg__ia { font-size: clamp(0.62rem, 2.3cqw, 0.78rem); font-weight: 600; color: #6c3fc9; letter-spacing: 0.04em; }
+
+  /* Celular: página única ocupando a tela; o texto rola dentro da página. */
+  @media (max-width: 899px), (max-height: 539px) {
+    /* As setas ficam numa faixa abaixo da página, sem cobrir o texto. */
+    .leitor__palco { grid-template-columns: 1fr; padding: 0.5rem 0.6rem 3.6rem; }
+    .leitor__seta { position: absolute; bottom: 0.2rem; z-index: 4; width: 3rem; height: 3rem; }
+    .leitor__seta--ant { left: 0.8rem; }
+    .leitor__seta--prox { right: 0.8rem; }
+    .leitor__dica { position: absolute; left: 4.5rem; right: 4.5rem; bottom: 1.3rem; margin: 0; }
+    .livro--simples { width: 100%; height: calc(100dvh - 9.4rem); }
+    .pg { padding: 5cqw 6cqw 4cqw; }
+    .pg__titulo { font-size: clamp(1.5rem, 9cqw, 2.4rem); }
+    .pg__texto { font-size: clamp(0.95rem, 4.3cqw, 1.05rem); }
+    .pg__passos ol, .pg__exemplo p { font-size: clamp(0.92rem, 4cqw, 1rem); }
+    .pg__balanca { grid-template-columns: 1fr; }
+    .leitor__barra { border-radius: 16px; }
+  }
+}

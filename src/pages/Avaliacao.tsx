@@ -154,7 +154,7 @@ function ItemCard({ it, onMudar, onRemover, opcoes }: { it: ItemAvaliacao; onMud
           <span className="small">Forma de avaliação</span>
           <Escolha
             rotulo="Forma de avaliação"
-            tipoAjuda="Forma de avaliação"
+            revista="avaliacao"
             valor={it.forma}
             opcoes={FORMAS_AVALIACAO.map((x) => ({ id: x.id, nome: x.nome }))}
             ajudas={AJUDA_AVALIACAO}

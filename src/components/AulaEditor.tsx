@@ -102,7 +102,7 @@ export function AulaEditor({ d, bim, sem, n, somenteLeitura, onFechar }: { d: Di
             <span>Metodologia</span>
             <Escolha
               rotulo="Metodologia"
-              tipoAjuda="Metodologia"
+              revista="metodologias"
               placeholder="Escolha uma metodologia"
               disabled={ro}
               valor={a.metodologia}

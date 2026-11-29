@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { DiscId } from '../../data/tipos';
 import type { Ajuda } from '../../data/ajudas';
-import { Fontes } from './Informacao';
-import { Modal } from '../organismos/Quadro';
+import { LeitorRevista } from '../organismos/LeitorRevista';
+import type { EdicaoId } from '../../data/revistaPedagogica';
 import { useCamada } from '../comportamentos/camadas';
 
 export interface OpcaoEscolha {
@@ -25,8 +25,8 @@ export function Escolha({
   onEscolher,
   placeholder = 'Escolha uma opção',
   disabled,
-  disc,
-  tipoAjuda,
+
+  revista,
 }: {
   rotulo: string;
   valor: string;
@@ -36,7 +36,8 @@ export function Escolha({
   placeholder?: string;
   disabled?: boolean;
   disc?: DiscId;
-  tipoAjuda: string;
+  /** Edição da revista aberta pelo botão "?" (metodologias ou avaliação). */
+  revista: EdicaoId;
 }) {
   const [aberta, setAberta] = useState(false);
   const [ajuda, setAjuda] = useState<string | null>(null);
@@ -173,8 +174,6 @@ export function Escolha({
     </ul>
   );
 
-  const opAjuda = ajuda ? opcoes.find((o) => o.id === ajuda) : null;
-  const dadosAjuda = ajuda ? ajudas[ajuda] : null;
 
   return (
     <>
@@ -200,7 +199,7 @@ export function Escolha({
               <div className="escolha-folha" ref={popRef} role="dialog" aria-label={rotulo}>
                 <div className="escolha-folha-cab">
                   <strong>{rotulo}</strong>
-                  <span className="small muted">Toque em ? para ver a explicação</span>
+                  <button type="button" className="btn sm ghost escolha-folhear" onClick={() => setAjuda('__inicio')}>📖 Folhear a revista</button>
                   <button type="button" className="btn sm ghost" aria-label="Fechar lista" onClick={() => setAberta(false)}>
                     ✕
                   </button>
@@ -220,7 +219,11 @@ export function Escolha({
                   ...(pos.acima ? { bottom: window.innerHeight - pos.top } : { top: pos.top }),
                 }}
               >
-                <div className="escolha-dica small muted">Clique em ? para ver a explicação sem escolher</div>
+                <div className="escolha-dica small muted row">
+                  <span>? abre a explicação sem escolher</span>
+                  <span className="spacer" />
+                  <button type="button" className="btn sm ghost escolha-folhear" onClick={() => setAjuda('__inicio')}>📖 Folhear a revista</button>
+                </div>
                 {lista}
               </div>
             )
@@ -228,36 +231,7 @@ export function Escolha({
           document.body,
         )}
 
-      {opAjuda && dadosAjuda && (
-        <Modal titulo={opAjuda.nome} onFechar={fecharAjuda} classe="modal-ajuda">
-          <div className="row" style={{ alignItems: 'flex-start' }}>
-            <div>
-              <span className="small muted">{tipoAjuda}</span>
-              <h2 style={{ margin: '0.1rem 0 0' }}>{opAjuda.nome}</h2>
-            </div>
-          </div>
-          <div className="ajuda-bloco">
-            <h3>Como funciona</h3>
-            <p>{dadosAjuda.comoFunciona}</p>
-          </div>
-          <div className="ajuda-bloco">
-            <h3>Quando usar</h3>
-            <p>{dadosAjuda.quandoUsar}</p>
-          </div>
-          <div className="ajuda-bloco ajuda-exemplo">
-            <h3>Exemplo no projeto da revista</h3>
-            <p>{dadosAjuda.exemplo}</p>
-            <p className="small ajuda-ia"><span aria-hidden="true">✦</span> Exemplo sugerido pela IA para o tema do projeto. Adapte à sua turma.</p>
-          </div>
-          <Fontes ids={dadosAjuda.fontes} disc={disc} />
-          <div className="row" style={{ marginTop: '0.4rem' }}>
-            <span className="spacer" />
-            <button type="button" className="btn" onClick={fecharAjuda}>
-              Voltar à lista
-            </button>
-          </div>
-        </Modal>
-      )}
+      {ajuda && <LeitorRevista edicao={revista} inicio={ajuda === '__inicio' ? undefined : ajuda} onFechar={fecharAjuda} />}
     </>
   );
 }
