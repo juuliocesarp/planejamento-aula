@@ -5,7 +5,7 @@ name: Publicar no GitHub Pages
 #   /planejamento-aula/stage/  → teste (branch staging, modo demonstração, sem banco)
 on:
   push:
-    branches: [main, staging]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

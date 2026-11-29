@@ -1,0 +1,19 @@
+name: Atualizar stage
+
+# O GitHub Pages só aceita publicação a partir da branch main. Quando a branch
+# staging muda, este fluxo pede uma nova publicação pela main, que gera os dois
+# sites (produção e /stage/). A produção não muda: ela continua vindo da main.
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  actions: write
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
