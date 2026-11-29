@@ -54,7 +54,7 @@
   .por-semana__sem small { font-size: 0.7rem; }
   .por-semana__sem:not([class*=' f']) { color: var(--ink); }
   .por-semana__sem.f1 { background: #9cc3ff; } .por-semana__sem.f2 { background: #cdb4ff; } .por-semana__sem.f3 { background: #ffb3cf; } .por-semana__sem.f4 { background: #ffb59a; } .por-semana__sem.f5 { background: #ffe36e; }
-  .por-semana__sem:hover { transform: translateY(-2px); }
+  @media (hover: hover) { .por-semana__sem:hover { transform: translateY(-2px); } }
   .por-semana__sem[aria-pressed='true'] { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--sombra-2); }
   .por-semana__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9rem; }
   .por-semana__disc { border-top: 5px solid var(--c) !important; display: grid; gap: 0.45rem; align-content: start; }

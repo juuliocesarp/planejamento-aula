@@ -112,7 +112,8 @@
     border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 700 0.9rem/1 var(--display); cursor: pointer;
     transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida), color var(--dur-rapida);
   }
-  .escolha-ajuda:hover, .escolha-ajuda:focus-visible { border-color: var(--focus); color: var(--focus); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent); transform: scale(1.08); }
+  .escolha-ajuda:focus-visible { border-color: var(--focus); color: var(--focus); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent); transform: scale(1.08); }
+  @media (hover: hover) { .escolha-ajuda:hover { border-color: var(--focus); color: var(--focus); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent); transform: scale(1.08); } }
   .escolha-folha-fundo { position: fixed; inset: 0; z-index: var(--z-janela); background: rgba(10, 15, 30, 0.35); display: flex; align-items: flex-end; animation: aparece var(--dur-rapida) ease-out; }
   .escolha-folha { width: 100%; max-height: 78vh; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: sobe var(--dur-media) var(--ease-saida); }
   .escolha-folha-cab { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0.7rem 0.8rem 0.5rem 1rem; border-bottom: 1px solid var(--glass-brd); }

@@ -51,6 +51,6 @@
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
   }
   [data-theme='escolar'] .perfil-card strong { font-family: var(--font-hand); font-size: 1.3rem; }
-  [data-theme='escolar'] .perfil-card:hover:not(:disabled) { transform: translateY(-3px) rotate(-0.8deg); box-shadow: var(--sombra-levantado); }
+  @media (hover: hover) { [data-theme='escolar'] .perfil-card:hover:not(:disabled) { transform: translateY(-3px) rotate(-0.8deg); box-shadow: var(--sombra-levantado); } }
   [data-theme='escolar'] .perfil-card[aria-pressed='true'] { outline: 3px solid var(--caneta-azul); outline-offset: 3px; transform: translateY(-2px); }
 }

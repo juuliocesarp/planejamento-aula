@@ -40,7 +40,7 @@
     border: 1px solid var(--glass-brd); box-shadow: inset 0 1px 0 var(--glass-hl), 0 4px 14px -6px rgba(0, 0, 0, 0.35);
     transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida);
   }
-  .janela__botao:hover { transform: scale(1.08); border-color: var(--focus); }
+  @media (hover: hover) { .janela__botao:hover { transform: scale(1.08); border-color: var(--focus); } }
   .janela__botao[aria-pressed='true'] { background: var(--focus); color: var(--paper); }
   .janela__bandeja { display: none; }
 

@@ -33,7 +33,7 @@
 
   /* Escolar: canetão. A borda muda levemente de forma ao passar o mouse,
      como um traço redesenhado; o botão principal tem textura de tinta. */
-  [data-theme='escolar'] .btn:hover:not(:disabled) { border-radius: var(--raio-mao-2); transform: translate(-1px, -1px) rotate(-0.4deg); }
+  @media (hover: hover) { [data-theme='escolar'] .btn:hover:not(:disabled) { border-radius: var(--raio-mao-2); transform: translate(-1px, -1px) rotate(-0.4deg); } }
   [data-theme='escolar'] .btn:active:not(:disabled) { transform: translate(1px, 1px); }
   [data-theme='escolar'] .btn:not(.primary):not(.ia):not(.ghost):not(.perigo-forte) { background: color-mix(in srgb, var(--surface) 80%, transparent); }
   [data-theme='escolar'] .btn.primary,
@@ -42,7 +42,7 @@
     background-image: repeating-linear-gradient(-62deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 7px);
   }
   [data-theme='escolar'] .btn.ghost { text-decoration: underline transparent 2px; text-underline-offset: 4px; }
-  [data-theme='escolar'] .btn.ghost:hover:not(:disabled) { background: transparent; text-decoration-color: currentColor; transform: none; }
+  @media (hover: hover) { [data-theme='escolar'] .btn.ghost:hover:not(:disabled) { background: transparent; text-decoration-color: currentColor; transform: none; } }
 
   /* ---------- Campo ---------- */
   .field { display: grid; gap: 0.3rem; }
