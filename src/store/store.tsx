@@ -32,6 +32,9 @@ interface Ctx extends Estado {
   recarregar(): Promise<void>;
 }
 
+/** Tudo o que o planejamento expõe (dados e ações). */
+export type Store = Ctx;
+
 const Contexto = createContext<Ctx | null>(null);
 
 export function useStore() {

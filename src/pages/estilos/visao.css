@@ -32,3 +32,36 @@
     .progresso-barra { grid-column: 1 / -1; }
   }
 }
+
+/* Tabela: cabeçalho e coluna das disciplinas ficam fixos ao rolar. */
+@layer paginas {
+  .visao-cab { margin: 1.6rem 0 0.8rem; }
+  .grade { max-height: 78vh; overflow: auto; padding: 0; }
+  .grade thead th { position: sticky; top: 0; z-index: 2; background: var(--cartao-bg); }
+  .grade thead tr.fases-linha + tr th { top: 1.9rem; }
+  .grade th:first-child, .grade .grade__disc { position: sticky; left: 0; z-index: 1; background: var(--cartao-bg); }
+  .grade thead th:first-child { z-index: 3; }
+  .grade__disc { display: grid; gap: 0.25rem; justify-items: start; min-width: 9rem; vertical-align: top; }
+  .grade__data { display: block; font-weight: 400; color: var(--ink-2); }
+  .grade .cx { margin: 0 0 0.25rem; }
+  .grade .cx strong { font-size: 0.8rem; }
+  [data-theme='escolar'] .grade .cx { margin-top: 10px; }
+
+  /* Semana a semana */
+  .por-semana__trilha { display: flex; gap: 0.35rem; overflow-x: auto; padding: 0.3rem 0.1rem 0.5rem; scrollbar-width: thin; }
+  .por-semana__sem { flex: none; display: grid; justify-items: center; min-width: 3.4rem; padding: 0.4rem 0.5rem; border-radius: var(--r-sm); border: 2px solid transparent; background: var(--surface-2); color: #1d1d1d; cursor: pointer; transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida); }
+  .por-semana__sem b { font-family: var(--display); font-size: 1.2rem; line-height: 1; }
+  .por-semana__sem small { font-size: 0.7rem; }
+  .por-semana__sem:not([class*=' f']) { color: var(--ink); }
+  .por-semana__sem.f1 { background: #9cc3ff; } .por-semana__sem.f2 { background: #cdb4ff; } .por-semana__sem.f3 { background: #ffb3cf; } .por-semana__sem.f4 { background: #ffb59a; } .por-semana__sem.f5 { background: #ffe36e; }
+  .por-semana__sem:hover { transform: translateY(-2px); }
+  .por-semana__sem[aria-pressed='true'] { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--sombra-2); }
+  .por-semana__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9rem; }
+  .por-semana__disc { border-top: 5px solid var(--c) !important; display: grid; gap: 0.45rem; align-content: start; }
+  .por-semana__disc + .por-semana__disc { margin-top: 0; }
+  .por-semana__cx { font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 0; }
+  .por-semana__aulas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .por-semana__aulas .mini-aula { -webkit-line-clamp: 4; font-size: 0.88rem; padding: 0.45rem 0.55rem; display: block; }
+  .por-semana__aulas .num { display: block; font-size: 0.72rem; }
+  .por-semana__met { display: block; font-size: 0.75rem; color: var(--ink-2); margin-top: 0.15rem; }
+}

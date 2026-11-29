@@ -17,6 +17,7 @@ export { Escolha, type OpcaoEscolha } from './moleculas/Escolha';
 export { Quadro, Modal, type QuadroProps, type TamanhoQuadro } from './organismos/Quadro';
 export { LeitorRevista } from './organismos/LeitorRevista';
 export { Ilustracao } from './organismos/Ilustracao';
+export { Apresentacao, type Slide } from './organismos/Apresentacao';
 export { useCamada, movimentoReduzido } from './comportamentos/camadas';
 export { useFocoPreso } from './comportamentos/foco';
 export { TEMAS, MODOS, type TemaId, type ModoId } from './temas';

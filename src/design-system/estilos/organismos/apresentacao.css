@@ -1,0 +1,59 @@
+/*
+ * ORGANISMO: Apresentação (slides em tela cheia para projetar).
+ * Letra grande, alto contraste e uma ideia por slide.
+ */
+@layer organismos {
+  .apresentacao { position: fixed; inset: 0; z-index: var(--z-apresentacao); display: flex; background: #0e1210; outline: none; animation: aparece var(--dur-media) ease-out; }
+  .apresentacao__moldura { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
+  .apresentacao__lousa { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(0.8rem, 2vw, 1.6rem) clamp(1rem, 4vw, 4rem); color: var(--ink); touch-action: pan-y; }
+  .apresentacao__topo { display: flex; align-items: center; gap: 0.5rem; }
+  .apresentacao__titulo { font-family: var(--font-hand); font-size: clamp(1rem, 1.6vw, 1.4rem); color: var(--ink-2); }
+  .apresentacao__slide { min-height: 0; overflow: auto; display: grid; align-content: center; font-size: clamp(1.05rem, 1.55vw, 1.75rem); line-height: 1.4; padding: 1rem 0; }
+  .apresentacao__slide--prox { animation: slide-prox var(--dur-lenta) var(--ease-saida); }
+  .apresentacao__slide--ant { animation: slide-ant var(--dur-lenta) var(--ease-saida); }
+  @keyframes slide-prox { from { opacity: 0; transform: translateX(40px); } }
+  @keyframes slide-ant { from { opacity: 0; transform: translateX(-40px); } }
+  .apresentacao__slide h2 { font-size: clamp(2rem, 4.4vw, 4.4rem); line-height: 1.05; margin: 0 0 0.4em; }
+  .apresentacao__nav { display: flex; align-items: center; gap: 1rem; }
+  .apresentacao__pontos { flex: 1; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+  .apresentacao__pontos button { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--ink-2); background: transparent; cursor: pointer; padding: 0; transition: transform var(--dur-rapida) var(--ease-mola), background-color var(--dur-rapida); }
+  .apresentacao__pontos button:hover { transform: scale(1.3); }
+  .apresentacao__pontos button[aria-current] { background: var(--ink); border-color: var(--ink); transform: scale(1.25); }
+  .apresentacao__contador { display: none; flex: 1; text-align: center; font-family: var(--mono); color: var(--ink-2); }
+  @media (max-width: 600px) {
+    .apresentacao__nav .btn { padding-inline: 0.6rem; }
+    .apresentacao__pontos { display: none; }
+    .apresentacao__contador { display: block; }
+  }
+
+  /* Escolar: um grande quadro negro com moldura de madeira e bandeja. */
+  [data-theme='escolar'] .apresentacao__moldura {
+    padding: clamp(8px, 1.4vw, 18px) clamp(8px, 1.4vw, 18px) 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.2)), var(--tx-madeira) 0 0 / 420px 140px, var(--madeira-clara);
+  }
+  [data-theme='escolar'] .apresentacao__lousa {
+    border-radius: 3px;
+    background: var(--tx-po-giz) 0 0 / 180px 180px, radial-gradient(ellipse 40% 22% at 26% 30%, rgba(255, 255, 255, 0.05), transparent 70%), radial-gradient(ellipse 36% 18% at 72% 70%, rgba(255, 255, 255, 0.04), transparent 70%), linear-gradient(160deg, var(--lousa), var(--lousa-2));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 8px 22px -8px rgba(0, 0, 0, 0.6);
+  }
+  [data-theme='escolar'] .apresentacao .janela__bandeja { margin: 0; border-radius: 0; height: clamp(24px, 3vh, 34px); }
+  [data-theme='escolar'] .apresentacao__titulo { color: var(--giz-amarelo); }
+
+  /* ---------- Conteúdo dos slides ---------- */
+  .slide-chapeu { font-family: var(--font-hand); color: var(--focus); font-size: 0.95em; margin: 0 0 0.3em; }
+  .slide-capa h2 { max-width: 20ch; font-size: clamp(2.4rem, 5.6vw, 5.4rem); }
+  .slide-fatos { list-style: none; padding: 0; margin: 1em 0 0; display: flex; flex-wrap: wrap; gap: 0.6em 2.2em; font-size: 1.1em; }
+  .slide-fatos b { font-family: var(--display); font-size: 1.6em; color: var(--focus); margin-right: 0.1em; }
+  .slide-fases ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6em; }
+  .slide-fases li { flex: var(--n) 1 9.5em; display: grid; align-content: start; gap: 0.3em; padding: 0.7em 0.8em; border-radius: 10px; color: #1d1d1d; font-size: 0.82em; }
+  .slide-fases li b { font-family: var(--font-hand); font-size: 1.35em; }
+  .slide-fases .slide-semanas { font-weight: 700; }
+  .slide-fases .f1 { background: #9cc3ff; } .slide-fases .f2 { background: #cdb4ff; } .slide-fases .f3 { background: #ffb3cf; } .slide-fases .f4 { background: #ffb59a; } .slide-fases .f5 { background: #ffe36e; }
+  
+  .slide-semana__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1em; }
+  .slide-semana__grade section { border-top: 6px solid var(--c); padding-top: 0.5em; }
+  .slide-semana__grade .disc-tag { font-size: 1.05em; }
+  .slide-semana__cx { font-family: var(--display); font-size: 1.15em; line-height: 1.2; margin: 0.25em 0 0.4em; }
+  .slide-semana__grade ol { margin: 0; padding-left: 1.2em; font-size: 0.9em; display: grid; gap: 0.2em; }
+  .slide-nota { margin-top: 1.2em; color: var(--ink-2); font-size: 0.85em; }
+}
