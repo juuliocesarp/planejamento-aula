@@ -76,7 +76,7 @@
     position: sticky; top: -1rem; z-index: 1; display: flex; align-items: center; justify-content: space-between;
     margin: -1rem -0.6rem 0.6rem; padding: 0.9rem 0.6rem 0.6rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--line);
   }
-  .ds-veu { position: fixed; inset: 0; z-index: calc(var(--z-gaveta) - 1); background: rgba(10, 14, 20, 0.38); animation: aparece var(--dur-rapida) var(--ease-saida); }
+  .ds-veu { position: fixed; inset: 0; z-index: calc(var(--z-gaveta) - 1); background: transparent; }
 
   /* ---------- Conteúdo ---------- */
   .ds-conteudo { min-width: 0; }
@@ -217,8 +217,8 @@
     .ds-lateral {
       position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-gaveta); width: min(86vw, 21rem); max-height: none;
       padding: 1rem 0.6rem 2rem; border-radius: 0 18px 18px 0;
-      background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-      border-right: 1px solid var(--glass-brd); box-shadow: var(--glass-shadow);
+      background: var(--glass-reflexo), color-mix(in srgb, var(--surface) 80%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border-right: 1px solid var(--glass-brd); box-shadow: var(--glass-brilho), var(--glass-shadow);
       transform: translateX(-105%); visibility: hidden; transition: transform var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-media);
     }
     .ds-lateral.aberta { transform: none; visibility: visible; transition: transform var(--dur-media) var(--ease-saida); }

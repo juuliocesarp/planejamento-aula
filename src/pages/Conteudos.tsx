@@ -9,7 +9,7 @@ import { EXPLICACOES } from '../data/explicacoes';
 import type { Caixinha, DiscId, Placement } from '../data/tipos';
 import { aulaAtual, aulaChave, aulaSugerida, aulaVazia, caixinhasNaSemana, placementsDoModo, useStore } from '../store/store';
 import type { DiscDoc } from '../store/tipos';
-import { AvisoIA, DiscTag, Fontes, Modal, useCamada } from '../design-system';
+import { limparSelecao, AvisoIA, DiscTag, Fontes, Modal, useCamada } from '../design-system';
 import { AulaEditor } from '../components/AulaEditor';
 
 // Preferências só deste navegador (avisos fechados, estante recolhida).
@@ -142,6 +142,7 @@ export function Conteudos() {
   };
 
   const inicioArraste = (e: DragStartEvent) => {
+    limparSelecao();
     ultimoArraste.current = Date.now();
     setArrastando(String(e.active.id).replace(/^(estante|colocada):/, ''));
     // No celular a estante cobre as semanas: fecha para dar lugar ao destino.

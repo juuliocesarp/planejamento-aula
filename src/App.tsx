@@ -87,7 +87,8 @@ export default function App() {
           <span className="spacer" />
           <EstadoSalvo salvando={s.salvando} erro={!!s.erro} />
           <button className="btn sm" onClick={() => ir('visao')} aria-current={tela === 'visao' ? 'page' : undefined}>
-            Visão geral<span className="esconde-mobile">&nbsp;do projeto</span>
+            <span className="so-mobile">Visão geral</span>
+            <span className="esconde-mobile">Visão geral do projeto</span>
           </button>
           <MenuPerfil {...vis} />
         </div>

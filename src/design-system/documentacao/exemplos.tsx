@@ -18,6 +18,7 @@ import { METODOLOGIAS, FORMAS_AVALIACAO } from '../../data/metodologias';
 import { AJUDA_METODOLOGIA, AJUDA_AVALIACAO } from '../../data/ajudas';
 import type { DiscId } from '../../data/tipos';
 import { DSContexto } from './contexto';
+import { limparSelecao } from '../comportamentos/selecao';
 
 const DISCS: DiscId[] = ['fis', 'geo', 'his', 'red', 'gl'];
 
@@ -670,7 +671,7 @@ function Arrastar() {
   };
   const em = (lugar: string) => Object.keys(onde).filter((k) => onde[k] === lugar);
   return (
-    <DndContext sensors={sensores} collisionDetection={pointerWithin} onDragStart={(e) => setAtivo(String(e.active.id))} onDragEnd={fim} onDragCancel={() => setAtivo(null)}>
+    <DndContext sensors={sensores} collisionDetection={pointerWithin} onDragStart={(e) => (limparSelecao(), setAtivo(String(e.active.id)))} onDragEnd={fim} onDragCancel={() => setAtivo(null)}>
       <div className="ds-arrastar">
         <Alvo id="estante" nome="Estante" itens={em('estante')} />
         <Alvo id="s1" nome="Semana 1" itens={em('s1')} />

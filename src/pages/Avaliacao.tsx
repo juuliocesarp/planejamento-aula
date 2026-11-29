@@ -4,7 +4,7 @@ import { disc } from '../data/base';
 import { BIMESTRES } from '../data/calendario';
 import { caixinha } from '../data/caixinhas';
 import { FORMAS_AVALIACAO, formaAvaliacao } from '../data/metodologias';
-import { Escolha } from '../design-system';
+import { limparSelecao, Escolha } from '../design-system';
 import { AJUDA_AVALIACAO } from '../data/ajudas';
 import { SUG_AVALIACAO } from '../data/sugestoes';
 import { useStore } from '../store/store';
@@ -50,7 +50,7 @@ export function Avaliacao() {
     );
 
   return (
-    <DndContext sensors={sensores} collisionDetection={colisao} onDragStart={(e) => setArrastando(String(e.active.id).replace('cx:', ''))} onDragEnd={fim} onDragCancel={() => setArrastando(null)}>
+    <DndContext sensors={sensores} collisionDetection={colisao} onDragStart={(e) => (limparSelecao(), setArrastando(String(e.active.id).replace('cx:', '')))} onDragEnd={fim} onDragCancel={() => setArrastando(null)}>
       <div className="page-head">
         <h1>Avaliação</h1>
         <p>Distribua 10 pontos no bimestre. Ligue cada avaliação aos conteúdos que ela cobre, ou marque que não precisa de conteúdo.</p>

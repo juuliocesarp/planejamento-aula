@@ -19,6 +19,11 @@ import { StoreProvider } from './store/store';
 
 if (STAGE) document.title = '[TESTE] ' + document.title;
 
+// Refração do vidro: só o Chromium aplica filtro SVG em backdrop-filter.
+// Nos outros navegadores o vidro continua com desfoque, reflexo e brilho.
+const marcas = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData?.brands ?? [];
+if (marcas.some((m) => /Chromium/.test(m.brand)) && !matchMedia('(prefers-reduced-transparency: reduce)').matches) document.documentElement.classList.add('vidro-refrata');
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>

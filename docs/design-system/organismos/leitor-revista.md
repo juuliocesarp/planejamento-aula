@@ -6,7 +6,16 @@ resumo: As explicações de metodologias e de formas de avaliação, como uma re
 
 # Leitor em revista
 
-O projeto é uma revista, e as explicações pedagógicas também são. O leitor abre por cima da tela e mostra uma matéria por vez: a página da esquerda apresenta, a da direita explica e exemplifica.
+O projeto é uma revista, e as explicações pedagógicas também são. O leitor abre por cima da tela e cada matéria ocupa quatro páginas (duas páginas duplas):
+
+| Página | Conteúdo |
+|---|---|
+| 1. Abertura | Ilustração, chapéu, título, linha fina e o parágrafo de entrada |
+| 2. Como funciona | Texto com capitular, frase em destaque entre fios, quando usar e, nas avaliações, prós e contras |
+| 3. Na prática | A aula minuto a minuto e as dicas (metodologias), ou como aplicar e um modelo de instrumento “para recortar” (avaliações) |
+| 4. Na sala de aula | Uma cena de diálogo, o exemplo no projeto da revista e, nas avaliações, dicas e armadilhas |
+
+Cenas, modelos e exemplos são ilustrações escritas pela IA e aparecem marcados com ✦. A base teórica de cada matéria está nas fontes do rodapé. Se o texto não couber, a letra diminui até 80% para a página caber sem rolar; abaixo disso, a página rola por dentro.
 
 <!-- exemplo: revista -->
 
@@ -21,7 +30,7 @@ O texto usa unidades do contêiner (`cqw`): a página sempre cabe inteira, do ce
 
 ## Cada matéria tem
 
-Chapéu, título, linha fina, como funciona, quando usar, um exemplo de aula, passos (quando houver), prós e contras e as fontes. As matérias vêm de `src/data/revistaPedagogica.ts`.
+Os textos vêm de `src/data/metodologias.ts`, `src/data/ajudas.ts` e `src/data/revistaConteudo.ts` (abertura, destaque, cena, dicas, armadilhas e instrumento), organizados em `src/data/revistaPedagogica.ts`.
 
 ## Navegação
 
@@ -31,6 +40,8 @@ Chapéu, título, linha fina, como funciona, quando usar, um exemplo de aula, pa
 | Primeira / última | Home, End |
 | Ir direto a uma matéria | **Sumário** |
 | Fechar | ✕, Esc ou voltar do celular. Se aberto pelo “?” de uma Escolha, a lista continua aberta |
+
+Atrás da revista não há véu escuro: a página fica só desfocada.
 
 A troca de página é anunciada para leitores de tela.
 

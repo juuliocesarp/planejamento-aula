@@ -16,7 +16,7 @@
 @layer organismos {
   .janela-fundo {
     position: fixed; inset: 0; z-index: var(--z-janela); display: grid; place-items: center; padding: 1rem;
-    background: var(--janela-fundo); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    background: var(--janela-fundo);
     animation: aparece var(--dur-media) ease-out;
   }
   .janela-fundo[data-saindo] { animation: some 170ms ease-in forwards; }
@@ -26,9 +26,9 @@
   .janela--m { width: min(46rem, 100%); }
   .janela__moldura {
     flex: 1; min-width: 0; display: flex; flex-direction: column; max-height: inherit;
-    background: var(--janela-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    background: var(--glass-reflexo), var(--janela-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
     border: var(--janela-borda); border-radius: var(--janela-raio);
-    box-shadow: inset 0 1px 0 var(--glass-hl), var(--glass-shadow);
+    box-shadow: var(--glass-brilho), var(--glass-shadow);
   }
   .janela__lousa { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--ink); border-radius: inherit; }
   .janela__rolagem { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1.25rem 1.35rem 1.5rem; scrollbar-width: thin; }
@@ -36,8 +36,8 @@
   .janela__acoes { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; display: flex; gap: 0.4rem; }
   .janela__botao {
     width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 1rem; line-height: 1;
-    color: var(--ink); background: var(--glass-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-brd); box-shadow: inset 0 1px 0 var(--glass-hl), 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+    color: var(--ink); background: var(--glass-reflexo), var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-brd); box-shadow: var(--glass-brilho), 0 4px 14px -6px rgb(0 0 0 / 0.3);
     transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida);
   }
   @media (hover: hover) { .janela__botao:hover { transform: scale(1.08); border-color: var(--focus); } }

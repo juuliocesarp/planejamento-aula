@@ -2,9 +2,11 @@
  * Leitor em revista.
  *
  * Mostra uma edição da "Revista do Professor" (metodologias ou formas de
- * avaliação). Cada matéria ocupa sempre duas páginas: a da esquerda apresenta
- * (ilustração, título, como funciona) e a da direita aplica (quando usar,
- * passo a passo ou prós e contras, exemplo no projeto e fontes).
+ * avaliação). Cada matéria ocupa quatro páginas (duas páginas duplas):
+ *   1. Abertura: ilustração, título e o parágrafo de entrada.
+ *   2. Como funciona, quando usar, a frase em destaque e (avaliações) prós e contras.
+ *   3. Na prática: a aula minuto a minuto (e dicas) ou como aplicar e o instrumento pronto.
+ *   4. Na sala de aula: a cena, o exemplo no projeto (e, nas avaliações, dicas).
  *
  * Interação:
  *  - Telas largas: página dupla, a folha vira em 3D ao avançar ou voltar.
@@ -14,15 +16,18 @@
  *  - Fecha por ✕, Esc, botão voltar do celular ou clique fora. Ler não escolhe nada.
  */
 import { createPortal } from 'react-dom';
-import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { EDICOES, type Edicao, type EdicaoId, type Materia } from '../../data/revistaPedagogica';
 import { useCamada } from '../comportamentos/camadas';
 import { useFocoPreso } from '../comportamentos/foco';
+import { limparSelecao } from '../comportamentos/selecao';
 import { Fontes } from '../moleculas/Informacao';
 import { Ilustracao } from './Ilustracao';
 
 type Virada = { dir: 'prox' | 'ant'; alvo: number } | null;
 const DURACAO = 680;
+/** Páginas por matéria (duas páginas duplas). */
+const PPM = 4;
 const doisDigitos = (n: number) => String(n).padStart(2, '0');
 
 export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: EdicaoId; inicio?: string; onFechar: () => void }) {
@@ -30,13 +35,13 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
   const n = edicao.materias.length;
   const idxInicial = Math.max(0, edicao.materias.findIndex((m) => m.id === inicio));
   const dupla = useTelaLarga();
-  // Na página dupla a posição é a matéria; na simples, a página (2 por matéria).
-  const [pos, setPos] = useState(() => (dupla ? idxInicial : idxInicial * 2));
+  // Na página dupla a posição é a página dupla; na simples, a página.
+  const [pos, setPos] = useState(() => (dupla ? (idxInicial * PPM) / 2 : idxInicial * PPM));
   const [virada, setVirada] = useState<Virada>(null);
   const [sumario, setSumario] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const toque = useRef<{ x: number; y: number } | null>(null);
-  const total = dupla ? n : n * 2;
+  const total = dupla ? (n * PPM) / 2 : n * PPM;
 
   // Ao trocar entre página dupla e simples, mantém a mesma matéria aberta.
   const anterior = useRef(dupla);
@@ -51,6 +56,7 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
   useCamada(sumario, () => setSumario(false));
   useFocoPreso(ref);
   useEffect(() => {
+    limparSelecao();
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
@@ -102,12 +108,14 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) ir(dx < 0 ? pos + 1 : pos - 1);
   };
 
-  const materiaAtual = dupla ? pos : Math.floor(pos / 2);
+  const paginaAtual = dupla ? pos * 2 : pos;
+  const materiaAtual = Math.floor(paginaAtual / PPM);
   const pagina = (idxPagina: number) => {
-    const m = edicao.materias[Math.floor(idxPagina / 2)];
-    return idxPagina % 2 === 0 ? <PaginaEsquerda edicao={edicao} m={m} i={Math.floor(idxPagina / 2)} /> : <PaginaDireita edicao={edicao} m={m} i={Math.floor(idxPagina / 2)} />;
+    const i = Math.floor(idxPagina / PPM);
+    const props = { edicao, m: edicao.materias[i], i, numero: idxPagina + 2 };
+    return [<PaginaAbertura key="a" {...props} />, <PaginaExplica key="b" {...props} />, <PaginaPratica key="c" {...props} />, <PaginaSala key="d" {...props} />][idxPagina % PPM];
   };
-  const anuncio = `${edicao.materias[materiaAtual].titulo}. Matéria ${materiaAtual + 1} de ${n}.`;
+  const anuncio = `${edicao.materias[materiaAtual].titulo}. Matéria ${materiaAtual + 1} de ${n}, ${dupla ? `páginas ${paginaAtual + 2} e ${paginaAtual + 3}` : `página ${paginaAtual + 2}`}.`;
 
   return createPortal(
     <div className="leitor-fundo" onMouseDown={(e) => e.target === e.currentTarget && onFechar()}>
@@ -133,7 +141,7 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
                       aria-current={i === materiaAtual || undefined}
                       onClick={() => {
                         setSumario(false);
-                        ir(dupla ? i : i * 2, false);
+                        ir(dupla ? (i * PPM) / 2 : i * PPM, false);
                       }}
                     >
                       <span className="num">{doisDigitos(i + 1)}</span> {m.titulo}
@@ -193,93 +201,209 @@ export function LeitorRevista({ edicao: edicaoId, inicio, onFechar }: { edicao: 
   );
 }
 
-function PaginaEsquerda({ edicao, m, i }: { edicao: Edicao; m: Materia; i: number }) {
+type PropsPagina = { edicao: Edicao; m: Materia; i: number; numero: number };
+const CORES = ['#2b3fbf', '#6c3fc9', '#e8452c', '#d98e00', '#14213a'];
+
+/**
+ * Ajusta o corpo do texto para a página caber sem rolagem: reduz o fator --k
+ * (multiplica os tamanhos de letra em revista.css) até o texto caber, sem
+ * passar de 80% do tamanho normal. Abaixo disso, a página rola por dentro.
+ */
+function useCaberNaPagina() {
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const pg = ref.current;
+    const corpo = pg?.querySelector<HTMLElement>('.pg__corpo');
+    if (!pg || !corpo) return;
+    const ajustar = () => {
+      let k = 1;
+      pg.style.setProperty('--k', '1');
+      while (corpo.scrollHeight > corpo.clientHeight + 1 && k > 0.8) {
+        k = Math.round((k - 0.04) * 100) / 100;
+        pg.style.setProperty('--k', String(k));
+      }
+    };
+    ajustar();
+    const obs = new ResizeObserver(ajustar);
+    obs.observe(pg);
+    return () => obs.disconnect();
+  }, []);
+  return ref;
+}
+
+function Pagina({ lado, cab, numero, rodape, children }: { lado: 'esq' | 'dir'; cab: [string, string]; numero: number; rodape?: ReactNode; children: ReactNode }) {
+  const ref = useCaberNaPagina();
   return (
-    <article className="pg pg--esq">
+    <article ref={ref} className={`pg pg--${lado}`}>
       <header className="pg__cab">
-        <span className="pg__marca">Revista do Professor</span>
-        <span>{edicao.nome}</span>
+        <span className={lado === 'esq' ? 'pg__marca' : undefined}>{cab[0]}</span>
+        <span className={lado === 'dir' ? 'pg__marca' : undefined}>{cab[1]}</span>
       </header>
-      <div className="pg__corpo">
-        <figure className="pg__figura">
-          <Ilustracao motivo={m.motivo} rotulo={`Ilustração: ${m.titulo}`} />
-        </figure>
-        <p className="pg__chapeu">
-          <span className="pg__numero">{doisDigitos(i + 1)}</span> {m.chapeu}
-        </p>
-        <h2 className="pg__titulo">{m.titulo}</h2>
-        <p className="pg__linha-fina">{m.linhaFina}</p>
-        <h3 className="pg__entretitulo">Como funciona</h3>
-        <p className="pg__texto pg__capitular">{m.comoFunciona}</p>
-      </div>
+      <div className="pg__corpo">{children}</div>
       <footer className="pg__rodape">
-        <span className="num">{i * 2 + 2}</span>
+        {rodape}
+        <span className="num">{numero}</span>
       </footer>
     </article>
   );
 }
 
-function PaginaDireita({ edicao, m, i }: { edicao: Edicao; m: Materia; i: number }) {
-  const totalMin = useMemo(() => (m.passos ?? []).reduce((t, p) => t + p.min, 0) || 1, [m.passos]);
-  const cores = ['#2b3fbf', '#6c3fc9', '#e8452c', '#ffb000', '#14213a'];
+/** 1. Abertura: ilustração, chapéu, título, linha fina e o parágrafo de entrada. */
+function PaginaAbertura({ edicao, m, i, numero }: PropsPagina) {
   return (
-    <article className="pg pg--dir">
-      <header className="pg__cab">
-        <span>{edicao.secao}</span>
-        <span className="pg__marca">{m.titulo}</span>
-      </header>
-      <div className="pg__corpo">
-        {m.quandoUsar && (
-          <blockquote className="pg__destaque">
-            <span>Quando usar</span>
-            {m.quandoUsar}
-          </blockquote>
-        )}
-        {m.passos && m.passos.length > 0 && (
-          <section className="pg__passos">
-            <h3 className="pg__entretitulo">Uma aula de {totalMin} minutos</h3>
-            <div className="pg__tempo" aria-hidden>
-              {m.passos.map((p, k) => (
-                <i key={k} style={{ flex: p.min, background: cores[k % cores.length] }} />
-              ))}
-            </div>
-            <ol>
-              {m.passos.map((p, k) => (
-                <li key={k}>
-                  <b style={{ ['--c' as string]: cores[k % cores.length] }}>
-                    {p.titulo} <span className="num">{p.min} min</span>
-                  </b>
-                  {p.desc}
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {(m.pros || m.contras) && (
-          <section className="pg__balanca">
-            <div>
-              <h3 className="pg__entretitulo">A favor</h3>
-              <p className="pg__texto">{m.pros}</p>
-            </div>
-            <div>
-              <h3 className="pg__entretitulo">Cuidado</h3>
-              <p className="pg__texto">{m.contras}</p>
-            </div>
-          </section>
-        )}
-        {m.exemplo && (
-          <aside className="pg__exemplo">
-            <span className="pg__ia">✦ Exemplo criado pela IA</span>
-            <h3>No projeto da revista</h3>
-            <p>{m.exemplo}</p>
-          </aside>
-        )}
+    <Pagina lado="esq" cab={['Revista do Professor', edicao.nome]} numero={numero}>
+      <figure className="pg__figura">
+        <Ilustracao motivo={m.motivo} rotulo={`Ilustração: ${m.titulo}`} />
+      </figure>
+      <p className="pg__chapeu">
+        <span className="pg__numero">{doisDigitos(i + 1)}</span> {m.chapeu}
+      </p>
+      <h2 className="pg__titulo">{m.titulo}</h2>
+      <p className="pg__linha-fina">{m.linhaFina}</p>
+      <p className="pg__abertura">{m.abertura}</p>
+    </Pagina>
+  );
+}
+
+/** 2. Como funciona, quando usar, olho e (avaliações) a balança de prós e contras. */
+function PaginaExplica({ edicao, m, numero }: PropsPagina) {
+  return (
+    <Pagina lado="dir" cab={[edicao.secao, m.titulo]} numero={numero}>
+      <h3 className="pg__entretitulo">Como funciona</h3>
+      <p className="pg__texto pg__capitular">{m.comoFunciona}</p>
+      {m.destaque && (
+        <p className="pg__olho">
+          <span aria-hidden>“</span>
+          {m.destaque}
+        </p>
+      )}
+      {m.quandoUsar && (
+        <blockquote className="pg__destaque">
+          <span>Quando usar</span>
+          {m.quandoUsar}
+        </blockquote>
+      )}
+      {(m.pros || m.contras) && (
+        <section className="pg__balanca">
+          <div>
+            <h3 className="pg__entretitulo">A favor</h3>
+            <p className="pg__texto">{m.pros}</p>
+          </div>
+          <div>
+            <h3 className="pg__entretitulo">Cuidado</h3>
+            <p className="pg__texto">{m.contras}</p>
+          </div>
+        </section>
+      )}
+    </Pagina>
+  );
+}
+
+/** 3. Na prática: a aula minuto a minuto (metodologias) ou como aplicar e o instrumento (avaliações). */
+function PaginaPratica({ edicao, m, numero }: PropsPagina) {
+  const totalMin = useMemo(() => (m.passos ?? []).reduce((t, p) => t + p.min, 0) || 1, [m.passos]);
+  return (
+    <Pagina lado="esq" cab={['Revista do Professor', 'Na prática']} numero={numero}>
+      <p className="pg__chapeu">{edicao.secao}</p>
+      {m.passos && m.passos.length > 0 && (
+        <section className="pg__passos">
+          <h3 className="pg__subtitulo">Uma aula de {totalMin} minutos</h3>
+          <div className="pg__tempo" aria-hidden>
+            {m.passos.map((p, k) => (
+              <i key={k} style={{ flex: p.min, background: CORES[k % CORES.length] }} />
+            ))}
+          </div>
+          <ol>
+            {m.passos.map((p, k) => (
+              <li key={k}>
+                <b style={{ ['--c' as string]: CORES[k % CORES.length] }}>
+                  {p.titulo} <span className="num">{p.min} min</span>
+                </b>
+                {p.desc}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {m.etapas && (
+        <section className="pg__passos">
+          <h3 className="pg__subtitulo">Como aplicar</h3>
+          <ol className="pg__etapas">
+            {m.etapas.map((p, k) => (
+              <li key={k}>
+                <b style={{ ['--c' as string]: CORES[k % CORES.length] }}>
+                  <span className="num">{k + 1}</span> {p.titulo}
+                </b>
+                {p.desc}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {m.passos && <DicasArmadilhas m={m} />}
+      {m.instrumento && (
+        <aside className="pg__ficha">
+          <span className="pg__ia">✦ Modelo criado pela IA · recorte e use</span>
+          <h3>{m.instrumento.titulo}</h3>
+          <ul>
+            {m.instrumento.itens.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </Pagina>
+  );
+}
+
+/** 4. Na sala de aula: a cena e o exemplo no projeto (nas avaliações, também dicas e armadilhas). */
+function PaginaSala({ m, numero }: PropsPagina) {
+  return (
+    <Pagina lado="dir" cab={['Na sala de aula', m.titulo]} numero={numero} rodape={<Fontes ids={m.fontes} />}>
+      {m.cena && m.cena.length > 0 && (
+        <section className="pg__cena">
+          <span className="pg__ia">✦ Cena ilustrativa criada pela IA</span>
+          {m.cena.map((f, k) => (
+            <p key={k}>
+              <b>{f.quem}</b> {f.fala}
+            </p>
+          ))}
+        </section>
+      )}
+      {m.exemplo && (
+        <aside className="pg__exemplo">
+          <span className="pg__ia">✦ Exemplo criado pela IA</span>
+          <h3>No projeto da revista</h3>
+          <p>{m.exemplo}</p>
+        </aside>
+      )}
+      {!m.passos && <DicasArmadilhas m={m} />}
+    </Pagina>
+  );
+}
+
+/** Dicas e armadilhas, lado a lado. Ficam na página 3 nas metodologias e na 4 nas avaliações (equilíbrio de texto). */
+function DicasArmadilhas({ m }: { m: Materia }) {
+  if (!m.dicas.length && !m.armadilhas.length) return null;
+  return (
+    <section className="pg__dicas">
+      <div>
+        <h3 className="pg__entretitulo">Dicas</h3>
+        <ul>
+          {m.dicas.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </div>
-      <footer className="pg__rodape">
-        <Fontes ids={m.fontes} />
-        <span className="num">{i * 2 + 3}</span>
-      </footer>
-    </article>
+      <div>
+        <h3 className="pg__entretitulo pg__entretitulo--quente">Armadilhas</h3>
+        <ul>
+          {m.armadilhas.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

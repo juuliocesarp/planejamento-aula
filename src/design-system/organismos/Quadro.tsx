@@ -15,6 +15,7 @@ import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { movimentoReduzido, useCamada } from '../comportamentos/camadas';
 import { useFocoPreso } from '../comportamentos/foco';
+import { limparSelecao } from '../comportamentos/selecao';
 
 export type TamanhoQuadro = 'p' | 'm' | 'g';
 
@@ -50,6 +51,7 @@ export function Quadro({ titulo, onFechar, children, tamanho = 'g', classe, ampl
   useCamada(true, fechar);
   useFocoPreso(ref);
   useEffect(() => {
+    limparSelecao();
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {

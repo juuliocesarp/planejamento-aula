@@ -1,13 +1,15 @@
 /**
  * Conteúdo da "Revista do Professor": cada metodologia e cada forma de avaliação
- * vira uma matéria de duas páginas no leitor em revista.
+ * vira uma matéria de quatro páginas (duas páginas duplas) no leitor em revista.
  *
  * Fonte única: os textos vêm de metodologias.ts (nome, matriz, resumo, momentos)
- * e de ajudas.ts (como funciona, quando usar, exemplo, fontes). Para corrigir um
+ * de ajudas.ts (como funciona, quando usar, exemplo, fontes) e de revistaConteudo.ts
+ * (abertura, destaque, cena, dicas, armadilhas, instrumento). Para corrigir um
  * texto, corrija lá; esta camada só organiza a matéria.
  */
 import { AJUDA_AVALIACAO, AJUDA_METODOLOGIA } from './ajudas';
 import { FORMAS_AVALIACAO, METODOLOGIAS } from './metodologias';
+import { EXTRA_AVALIACAO, EXTRA_METODOLOGIA, type Fala } from './revistaConteudo';
 
 export type EdicaoId = 'metodologias' | 'avaliacao';
 
@@ -36,6 +38,18 @@ export interface Materia {
   contras?: string;
   fontes: string[];
   motivo: Motivo;
+  /** Abertura em tom de revista (1–2 frases). */
+  abertura: string;
+  /** Frase em destaque (olho), tirada da própria matéria. */
+  destaque: string;
+  /** Cena de sala de aula (só metodologias), escrita pela IA como ilustração. */
+  cena?: Fala[];
+  /** Como aplicar (só avaliações). */
+  etapas?: { titulo: string; desc: string }[];
+  /** Pedaço do instrumento pronto para usar (só avaliações). */
+  instrumento?: { titulo: string; itens: string[] };
+  dicas: string[];
+  armadilhas: string[];
 }
 
 export interface Edicao {
@@ -77,6 +91,11 @@ export const EDICOES: Record<EdicaoId, Edicao> = {
         passos: m.momentos.map((x) => ({ titulo: x.titulo, min: x.min, desc: x.desc })),
         fontes: a?.fontes ?? [m.fonte],
         motivo: MOTIVO_METODOLOGIA[m.id] ?? 'quadro',
+        abertura: EXTRA_METODOLOGIA[m.id]?.abertura ?? m.resumo,
+        destaque: EXTRA_METODOLOGIA[m.id]?.destaque ?? '',
+        cena: EXTRA_METODOLOGIA[m.id]?.cena,
+        dicas: EXTRA_METODOLOGIA[m.id]?.dicas ?? [],
+        armadilhas: EXTRA_METODOLOGIA[m.id]?.armadilhas ?? [],
       };
     }),
   },
@@ -99,6 +118,12 @@ export const EDICOES: Record<EdicaoId, Edicao> = {
         contras: f.contras,
         fontes: a?.fontes ?? ['avaliacao'],
         motivo: MOTIVO_AVALIACAO[f.id] ?? 'linhas',
+        abertura: EXTRA_AVALIACAO[f.id]?.abertura ?? f.definicao,
+        destaque: EXTRA_AVALIACAO[f.id]?.destaque ?? '',
+        etapas: EXTRA_AVALIACAO[f.id]?.passos,
+        instrumento: EXTRA_AVALIACAO[f.id]?.instrumento,
+        dicas: EXTRA_AVALIACAO[f.id]?.dicas ?? [],
+        armadilhas: EXTRA_AVALIACAO[f.id]?.armadilhas ?? [],
       };
     }),
   },

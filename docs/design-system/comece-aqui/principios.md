@@ -32,7 +32,7 @@ Canetão é botão. Ficha com ímã é algo que se pode pegar. Ao pegar, a ficha
 
 Navegação, menus, listas flutuantes e a busca são de vidro fosco. O que é da aula (fichas, folhas, quadros) é de papel, madeira e giz. Assim fica claro o que é “ferramenta” e o que é “conteúdo”.
 
-**Na prática:** componente novo de navegação usa as variáveis `--glass-*`, nunca uma cor sólida inventada.
+**Na prática:** componente novo de navegação usa as variáveis `--glass-*`, nunca uma cor sólida inventada. Atrás de janelas e listas não há véu escuro nem vidro: no máximo um desfoque. Um véu escuro deixava o vidro cinza. Veja [Texturas](../fundamentos/texturas.md#vidro).
 
 ## 5. Nada se perde sem aviso
 

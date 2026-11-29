@@ -20,5 +20,6 @@ export { LeitorRevista, Apresentacao } from './organismos/sobDemanda';
 export type { Slide } from './organismos/Apresentacao';
 export { useCamada, movimentoReduzido } from './comportamentos/camadas';
 export { useFocoPreso } from './comportamentos/foco';
+export { limparSelecao } from './comportamentos/selecao';
 export { usePreferenciasVisuais, type PreferenciasVisuais } from './comportamentos/preferencias';
 export { TEMAS, MODOS, type TemaId, type ModoId } from './temas';

@@ -40,6 +40,11 @@
   .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
   /* minmax(0, 1fr): sem isso a coluna da grade cresce até a largura natural de um <select> longo */
+  /* Pegar e soltar: fichas não selecionam texto (nem abrem o menu de toque longo do iPhone),
+     e enquanto algo é arrastado nada na página é selecionado. Ver comportamentos/selecao.ts. */
+  .cx, .ds-pegavel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body:has(.arraste-sombra) { -webkit-user-select: none; user-select: none; cursor: grabbing; }
+
   /* Enquanto uma parte carregada sob demanda chega */
   .carregando { padding: 2rem var(--margem-pagina); color: var(--ink-2); }
   .abrindo-camada { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: var(--z-apresentacao); padding: 0.7rem 1.2rem; border-radius: 14px; animation: aparece var(--dur-media) var(--ease-saida) 120ms both; }

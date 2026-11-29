@@ -12,11 +12,21 @@
     --font-hand: var(--display);        /* letra de mão (títulos informais) */
 
     /* Vidro (glassmorphism) para elementos de sistema: navegação, menus, listas flutuantes */
-    --glass-bg: color-mix(in srgb, var(--surface) 72%, transparent);
-    --glass-brd: color-mix(in srgb, var(--ink) 14%, transparent);
-    --glass-hl: color-mix(in srgb, #fff 55%, transparent);
-    --glass-shadow: 0 18px 50px -18px rgba(10, 15, 30, 0.45), 0 2px 6px -2px rgba(10, 15, 30, 0.18);
-    --glass-blur: blur(18px) saturate(160%);
+    /* Inspirado no "vidro líquido" da Apple, só com CSS:
+       - filtro: desfoque forte + saturação + leve brilho (a cor de trás atravessa o vidro);
+       - reflexo: um gradiente de luz em diagonal, como a luz batendo na superfície;
+       - brilho: bordas internas claras (a quina do vidro pega luz em cima e à esquerda);
+       - sombra: em camadas, curta e difusa, para o vidro flutuar sem "manchar" o fundo;
+       - refração: no Chromium, a classe .vidro-refrata no <html> soma uma leve
+         distorção do fundo (filtro SVG #vidro-refracao, em index.html). */
+    --glass-bg: color-mix(in srgb, var(--surface) 55%, transparent);
+    --glass-brd: color-mix(in srgb, #fff 45%, transparent);
+    --glass-hl: color-mix(in srgb, #fff 70%, transparent);
+    --glass-filtro: blur(16px) saturate(190%) brightness(1.05);
+    --glass-blur: var(--glass-filtro);
+    --glass-reflexo: linear-gradient(150deg, rgb(255 255 255 / 0.42) 0%, rgb(255 255 255 / 0.1) 30%, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.12) 100%);
+    --glass-brilho: inset 0 1px 0 rgb(255 255 255 / 0.8), inset 1px 0 0 rgb(255 255 255 / 0.32), inset -1px 0 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.2), inset 0 0 20px -8px rgb(255 255 255 / 0.6);
+    --glass-shadow: 0 0.5px 1px rgb(0 0 0 / 0.06), 0 4px 10px -4px rgb(16 24 40 / 0.14), 0 24px 48px -22px rgb(16 24 40 / 0.34);
 
     /* Botão */
     --btn-font: var(--body);
@@ -56,6 +66,9 @@
     --janela-bg: var(--glass-bg);
     --janela-borda: 1px solid var(--glass-brd);
     --janela-raio: var(--r-lg);
-    --janela-fundo: rgba(10, 15, 30, 0.28);
+    /* Sem véu escuro: o vidro precisa ver a página colorida atrás dele (um véu deixava tudo cinza) */
+    --janela-fundo: transparent;
   }
+
+  :root.vidro-refrata { --glass-blur: url(#vidro-refracao) var(--glass-filtro); }
 }

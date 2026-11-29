@@ -72,7 +72,7 @@
     --etapa-atual-fg: var(--paper);
 
     /* Janela = quadro negro */
-    --janela-fundo: rgba(18, 22, 20, 0.42);
+    --janela-fundo: transparent;
   }
 
   [data-theme='escolar'][data-mode='light'] {
@@ -99,11 +99,11 @@
     --c-red: #1f4e9c;
     --c-gl: #8e2459;
     --shadow: var(--sombra-1);
-    --glass-bg: rgba(255, 255, 255, 0.58);
-    --glass-brd: rgba(255, 255, 255, 0.7);
-    --glass-hl: rgba(255, 255, 255, 0.85);
-    --glass-shadow: 0 14px 40px -16px rgba(30, 40, 36, 0.38), 0 2px 6px -2px rgba(30, 40, 36, 0.14);
-    --glass-blur: blur(18px) saturate(180%);
+    --glass-bg: rgb(255 255 255 / 0.48);
+    --glass-brd: rgb(255 255 255 / 0.75);
+    --glass-hl: rgb(255 255 255 / 0.9);
+    --glass-shadow: 0 0.5px 1px rgb(30 40 36 / 0.08), 0 4px 10px -4px rgb(30 40 36 / 0.14), 0 24px 48px -22px rgb(30 40 36 / 0.36);
+    --glass-filtro: blur(16px) saturate(190%) brightness(1.06);
     --moldura-quadro: linear-gradient(180deg, var(--aluminio-1), var(--aluminio-2) 55%, var(--aluminio-3));
     color-scheme: light;
   }
@@ -137,11 +137,11 @@
     --btn-primario-hover: #a3bfff;
     --marcado-bg: #86aaff;
     --shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.7);
-    --glass-bg: rgba(34, 40, 46, 0.6);
-    --glass-brd: rgba(255, 255, 255, 0.12);
-    --glass-hl: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.8);
-    --glass-blur: blur(18px) saturate(150%);
+    --glass-bg: rgb(34 40 46 / 0.5);
+    --glass-brd: rgb(255 255 255 / 0.16);
+    --glass-hl: rgb(255 255 255 / 0.14);
+    --glass-shadow: 0 0.5px 1px rgb(0 0 0 / 0.3), 0 6px 14px -6px rgb(0 0 0 / 0.4), 0 28px 56px -24px rgb(0 0 0 / 0.7);
+    --glass-filtro: blur(18px) saturate(160%) brightness(0.92);
     --moldura-quadro: linear-gradient(180deg, #5a636c, #3a4148 55%, #2a3036);
     color-scheme: dark;
   }

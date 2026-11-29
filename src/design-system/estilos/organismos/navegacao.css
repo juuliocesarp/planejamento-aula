@@ -43,8 +43,8 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: var(--z-topo); margin: 0;
       padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom));
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
-      background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-      border-top: 1px solid var(--glass-brd); box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.35);
+      background: var(--glass-reflexo), var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border-top: 1px solid var(--glass-brd); box-shadow: var(--glass-brilho), 0 -10px 30px -18px rgb(0 0 0 / 0.3);
     }
     .etapa { flex-direction: column; gap: 0.1rem; padding: 0.35rem 0.1rem; font-size: 0.7rem; border-radius: 12px; white-space: normal; text-align: center; line-height: 1.1; }
     [data-theme='escolar'] .etapa { font-size: 0.82rem; border-radius: 12px; }
