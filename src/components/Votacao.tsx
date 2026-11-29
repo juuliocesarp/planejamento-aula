@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { backend, PRAZO_VOTACAO } from '../store/backend';
 import { useStore } from '../store/store';
 import type { CampoVoto, PropostaOutro, Resultado } from '../store/tipos';
-import { VerSugestao } from './ui';
+import { VerSugestao } from '../design-system';
 import { PERFIS } from '../data/base';
 
 type Aba = 'minha' | 'outras' | 'resultado' | 'oficial';

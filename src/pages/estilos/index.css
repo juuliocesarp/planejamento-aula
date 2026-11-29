@@ -1,0 +1,7 @@
+/* Estilos específicos de cada tela (camada "paginas"). */
+@import './login.css';
+@import './conteudos.css';
+@import './aula.css';
+@import './visao.css';
+@import './votacao.css';
+@import './documento.css';

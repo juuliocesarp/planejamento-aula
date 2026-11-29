@@ -1,0 +1,15 @@
+/*
+ * Ponto de entrada dos estilos. A ordem dos imports não decide a prioridade:
+ * quem decide é a ordem das camadas declarada em camadas.css.
+ */
+@import './camadas.css';
+@import './tokens.css';
+@import './temas/padrao.css';
+@import './temas/revista.css';
+@import './temas/sobrio.css';
+@import './temas/escolar.css';
+@import './base.css';
+@import './atomos.css';
+@import './moleculas.css';
+@import './organismos/navegacao.css';
+@import './organismos/quadro.css';

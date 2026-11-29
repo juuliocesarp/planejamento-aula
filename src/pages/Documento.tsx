@@ -7,7 +7,7 @@ import { formaAvaliacao, metodologia } from '../data/metodologias';
 import type { DiscId } from '../data/tipos';
 import { aulaAtual, caixinhasNaSemana, useStore } from '../store/store';
 import type { DiscDoc, ProjetoDoc } from '../store/tipos';
-import { DiscTag } from '../components/ui';
+import { DiscTag } from '../design-system';
 import { itensDisciplina, percentual } from '../store/progresso';
 
 export interface PedidoDoc {

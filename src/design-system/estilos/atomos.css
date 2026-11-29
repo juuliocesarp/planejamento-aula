@@ -1,0 +1,151 @@
+/*
+ * ÁTOMOS: as menores peças da interface. Não dependem de outros componentes.
+ * Botão · Campo · Marcador · Selo · Avatar · Etiqueta de disciplina · Alerta · Cartão · Imã
+ */
+@layer atomos {
+  /* ---------- Botão ----------
+     Variantes: .primary (ação principal) · .ghost (discreta) · .ia (sugestão da IA)
+                .ia.forte · .perigo · .perigo-forte · tamanho .sm */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    min-height: 2.5rem; padding: 0.5rem 0.95rem;
+    font-family: var(--btn-font); font-weight: var(--btn-weight); font-size: var(--btn-size); line-height: 1.15;
+    color: var(--btn-fg); background: var(--btn-bg);
+    border: var(--btn-borda-w) solid var(--btn-borda); border-radius: var(--btn-radius);
+    box-shadow: var(--btn-sombra); cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: transform var(--dur-rapida) var(--ease-saida), background-color var(--dur-rapida), border-color var(--dur-rapida), box-shadow var(--dur-rapida), border-radius var(--dur-media);
+  }
+  .btn:hover:not(:disabled) { border-color: var(--btn-borda-hover); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.sm { min-height: 2.1rem; padding: 0.3rem 0.7rem; font-size: calc(var(--btn-size) * 0.9); }
+  .btn.primary { background: var(--btn-primario-bg); color: var(--btn-primario-fg); border-color: var(--btn-primario-bg); box-shadow: var(--btn-primario-sombra); }
+  .btn.primary:hover:not(:disabled) { background: var(--btn-primario-hover); border-color: var(--btn-primario-hover); }
+  .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
+  .btn.ghost:hover:not(:disabled) { background: var(--surface-2); border-color: transparent; }
+  .btn.ia { border-style: dashed; border-color: var(--ia); color: var(--ia); background: var(--ia-bg); }
+  .btn.ia:hover:not(:disabled) { background: color-mix(in srgb, var(--ia) 16%, var(--ia-bg)); border-color: var(--ia); }
+  .btn.ia.forte { border-style: solid; background: var(--ia); color: var(--paper); }
+  .btn.ia.forte:hover:not(:disabled) { background: color-mix(in srgb, var(--ia) 88%, var(--ink)); }
+  .btn.perigo { color: var(--hot); }
+  .btn.perigo:hover:not(:disabled) { border-color: var(--hot); background: color-mix(in srgb, var(--hot) 8%, var(--surface)); }
+  .btn.perigo-forte { background: var(--hot); border-color: var(--hot); color: #fff; }
+
+  /* Escolar: canetão. A borda muda levemente de forma ao passar o mouse,
+     como um traço redesenhado; o botão principal tem textura de tinta. */
+  [data-theme='escolar'] .btn:hover:not(:disabled) { border-radius: var(--raio-mao-2); transform: translate(-1px, -1px) rotate(-0.4deg); }
+  [data-theme='escolar'] .btn:active:not(:disabled) { transform: translate(1px, 1px); }
+  [data-theme='escolar'] .btn:not(.primary):not(.ia):not(.ghost):not(.perigo-forte) { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+  [data-theme='escolar'] .btn.primary,
+  [data-theme='escolar'] .btn.ia.forte,
+  [data-theme='escolar'] .btn.perigo-forte {
+    background-image: repeating-linear-gradient(-62deg, rgba(255, 255, 255, 0.07) 0 3px, transparent 3px 7px);
+  }
+  [data-theme='escolar'] .btn.ghost { text-decoration: underline transparent 2px; text-underline-offset: 4px; }
+  [data-theme='escolar'] .btn.ghost:hover:not(:disabled) { background: transparent; text-decoration-color: currentColor; transform: none; }
+
+  /* ---------- Campo ---------- */
+  .field { display: grid; gap: 0.3rem; }
+  .field > span { font-weight: 600; font-size: 0.9rem; }
+  .input, .select, .textarea {
+    width: 100%; min-height: 2.6rem; padding: 0.55rem 0.7rem;
+    color: var(--ink); background: var(--campo-bg); border: 1px solid var(--campo-borda); border-radius: var(--campo-raio);
+    box-shadow: var(--campo-sombra); transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
+  }
+  .input:hover, .select:hover, .textarea:hover { border-color: var(--ink-2); }
+  .input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+  .input::placeholder, .textarea::placeholder { color: color-mix(in srgb, var(--ink-2) 80%, transparent); }
+  .textarea { min-height: 7rem; resize: vertical; line-height: 1.55; }
+  .select {
+    appearance: none; -webkit-appearance: none; padding-right: 2.2rem; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23889' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.8rem center;
+  }
+  .select option { background: var(--surface); color: var(--ink); }
+
+  /* Escolar: o texto longo é escrito em folha pautada de caderno. */
+  [data-theme='escolar'] .textarea {
+    --linha: 1.6rem;
+    line-height: var(--linha); padding: 0.25rem 0.75rem 0.25rem 2.5rem;
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(90deg, transparent 1.85rem, color-mix(in srgb, var(--hot) 45%, transparent) 1.85rem, color-mix(in srgb, var(--hot) 45%, transparent) calc(1.85rem + 1.5px), transparent calc(1.85rem + 1.5px)),
+      linear-gradient(transparent calc(var(--linha) - 1px), color-mix(in srgb, var(--cold) 22%, transparent) calc(var(--linha) - 1px));
+    background-size: 100% 100%, 100% var(--linha);
+    background-position: 0 0, 0 0.25rem;
+    background-attachment: local;
+  }
+
+  /* ---------- Marcador (caixa de marcar e opção) ---------- */
+  input[type='checkbox'], input[type='radio'] {
+    appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+    width: 1.2rem; height: 1.2rem; border: 1.5px solid var(--ink-2); background: var(--campo-bg);
+    display: inline-grid; place-content: center; cursor: pointer;
+    transition: background-color var(--dur-rapida), border-color var(--dur-rapida), box-shadow var(--dur-rapida);
+  }
+  input[type='checkbox'] { border-radius: 5px; }
+  input[type='radio'] { border-radius: 50%; }
+  input[type='checkbox']::after {
+    content: ''; width: 0.64rem; height: 0.64rem; transform: scale(0); transition: transform var(--dur-rapida) var(--ease-mola);
+    background: var(--paper); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+  input[type='radio']::after { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--paper); transform: scale(0); transition: transform var(--dur-rapida) var(--ease-mola); }
+  input[type='checkbox']:checked, input[type='radio']:checked { background: var(--marcado-bg); border-color: var(--marcado-bg); }
+  input[type='checkbox']:checked::after, input[type='radio']:checked::after { transform: scale(1); }
+  input[type='checkbox']:hover:not(:disabled), input[type='radio']:hover:not(:disabled) { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 18%, transparent); }
+  input[type='checkbox']:disabled, input[type='radio']:disabled { opacity: 0.75; cursor: default; }
+  [data-theme='escolar'] input[type='checkbox'] { border-width: 2px; border-color: var(--ink); border-radius: 4px 6px 3px 7px; }
+  [data-theme='escolar'] input[type='checkbox']:checked::after { background: #fff; }
+
+  /* ---------- Selos ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem;
+    padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--surface-2);
+  }
+  .chip button { border: 0; background: none; cursor: pointer; padding: 0; line-height: 1; }
+  .chip:has(input) { cursor: pointer; transition: background-color var(--dur-rapida); }
+  .chip:has(input):hover { background: color-mix(in srgb, var(--focus) 12%, var(--surface-2)); }
+  .aviso-chip { background: var(--warn-bg); color: var(--warn); }
+  .ia-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 600;
+    color: var(--ia); background: var(--ia-bg); border: 1px dashed var(--ia); border-radius: 999px; padding: 0.1rem 0.5rem;
+  }
+  .ia-badge::before { content: '✦'; }
+  .edit-badge { font-size: 0.75rem; color: var(--ink-2); }
+  .selo-bim { font-size: 0.7rem; font-weight: 700; background: var(--hot); color: #fff; border-radius: 999px; padding: 0.05rem 0.45rem; }
+  .selo-revista { font-size: 0.72rem; font-weight: 700; color: var(--hot); }
+  [data-theme='sobrio'] .selo-bim { background: var(--accent); color: var(--on-accent); }
+  /* Escolar: o selo do projeto é um destaque de marca-texto. */
+  [data-theme='escolar'] .selo-bim { background: var(--marca-texto); color: #1a1a1a; border-radius: 3px 8px 4px 9px; font-family: var(--font-hand); font-size: 0.78rem; padding: 0 0.4rem; }
+
+  /* ---------- Avatar e etiqueta de disciplina ---------- */
+  .avatar {
+    --c: var(--ink);
+    width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-family: var(--display); font-weight: 700; letter-spacing: 0.02em; background: var(--c); color: var(--surface);
+  }
+  .avatar.lg { width: 4.5rem; height: 4.5rem; font-size: 1.5rem; }
+  [data-theme='escolar'] .avatar { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.2); color: #fff; }
+  .disc-tag { --c: var(--ink); display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--c); }
+  .disc-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--c); flex: none; }
+
+  /* ---------- Alerta ---------- */
+  .alerta { background: var(--warn-bg); color: var(--warn); border-radius: var(--r-sm); padding: 0.45rem 0.7rem; font-size: 0.9rem; }
+  [data-theme='escolar'] .alerta { border-radius: 2px 10px 3px 12px; }
+
+  /* ---------- Cartão (folha) ---------- */
+  .card { background: var(--cartao-bg); border: var(--cartao-borda); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra); padding: 1.1rem 1.2rem; }
+  .card + .card { margin-top: 1rem; }
+
+  /* Faixa com o gradiente térmico do projeto */
+  .thermal-rule { height: 6px; border-radius: 3px; background: var(--thermal); max-width: 22rem; margin: 0 0 1rem; }
+  [data-theme='escolar'] .thermal-rule { height: 8px; border-radius: 6px 2px 7px 3px; transform: rotate(-0.6deg); -webkit-mask-image: var(--tx-mascara-giz); mask-image: var(--tx-mascara-giz); }
+
+  /* ---------- Imã (só aparece no tema Escolar) ---------- */
+  .ima { display: none; }
+  [data-theme='escolar'] .ima {
+    display: block; position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75), transparent 38%), var(--c, var(--caneta-azul));
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), inset 0 -2px 2px rgba(0, 0, 0, 0.25);
+  }
+}

@@ -1,0 +1,128 @@
+/*
+ * MOLÉCULAS: combinações de átomos com uma função só.
+ * Segmentado · Abas · Fonte com dica · Barra de progresso · Aviso da IA · Caixa de sugestão
+ * Menu flutuante · Aviso rápido (toast) · Lista com ajuda (Escolha) · Lista de verificação
+ */
+@layer moleculas {
+  /* ---------- Vidro: aparência comum dos elementos de sistema ---------- */
+  .vidro, .menu-pop, .fonte-tip, .toast, .escolha-pop, .escolha-folha {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-brd);
+    box-shadow: inset 0 1px 0 var(--glass-hl), var(--glass-shadow);
+    color: var(--ink);
+  }
+
+  /* ---------- Segmentado (escolha entre poucas opções) ---------- */
+  .seg {
+    display: inline-flex; width: fit-content; padding: 2px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 var(--glass-hl);
+  }
+  .seg button { border: 0; background: none; min-height: 2.1rem; padding: 0.3rem 0.75rem; border-radius: 999px; cursor: pointer; font-size: 0.88rem; transition: background-color var(--dur-rapida); }
+  .seg button:hover:not([aria-pressed='true']):not(:disabled) { background: var(--surface-2); }
+  .seg button[aria-pressed='true'] { background: var(--etapa-atual-bg); color: var(--etapa-atual-fg); }
+  [data-theme='escolar'] .seg button { font-family: var(--font-hand); font-weight: 700; font-size: 0.95rem; }
+
+  /* ---------- Abas ---------- */
+  .tabs { display: flex; gap: 0.3rem; border-bottom: 1px solid var(--line); margin-bottom: 0.8rem; overflow-x: auto; }
+  .tab { border: 0; background: none; padding: 0.55rem 0.75rem; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: background-color var(--dur-rapida); }
+  .tab:hover { background: var(--surface-2); }
+  .tab[aria-selected='true'] { border-color: var(--ink); font-weight: 600; }
+  [data-theme='escolar'] .tab { font-family: var(--font-hand); font-size: 1.05rem; }
+  [data-theme='escolar'] .tab[aria-selected='true'] { border-image: var(--thermal) 1; }
+
+  /* ---------- Fonte com dica ---------- */
+  .fonte { position: relative; display: inline-block; }
+  .fonte > button { border: 0; background: none; padding: 0.2rem 0; cursor: pointer; font-size: 0.8rem; color: var(--ia); text-decoration: underline dotted; text-underline-offset: 3px; text-align: left; }
+  .fonte-tip { position: absolute; z-index: 50; bottom: calc(100% + 8px); left: 0; width: min(20rem, 80vw); border-radius: var(--r-sm); padding: 0.65rem 0.75rem; font-size: 0.84rem; line-height: 1.45; animation: surge var(--dur-rapida) var(--ease-saida); }
+  .fonte-tip::before { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; }
+  .fonte-tip a { color: var(--focus); }
+
+  /* ---------- Barra de progresso ---------- */
+  .barra { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; position: relative; }
+  .barra > i { display: block; height: 100%; background: var(--thermal); border-radius: 6px; transition: width var(--dur-lenta) var(--ease-saida); }
+  .barra.estourou > i { background: var(--hot); }
+  .barra-legenda { display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.3rem; }
+  /* Escolar: contorno de canetão e preenchimento hachurado, como pintado à mão. */
+  [data-theme='escolar'] .barra { height: 14px; background: transparent; border: 2px solid var(--ink); border-radius: 9px 4px 10px 5px; }
+  [data-theme='escolar'] .barra > i { border-radius: 0; background-image: repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 6px), var(--thermal); }
+
+  /* ---------- Sugestão da IA ---------- */
+  .ia-box { border: 1.5px dashed var(--ia); background: var(--ia-bg); border-radius: var(--r-lg); padding: 0.9rem 1rem; }
+  .aviso-ia {
+    display: flex; gap: 0.8rem; align-items: flex-start; border-radius: var(--r-lg); padding: 0.85rem 1rem;
+    border: 1.5px dashed var(--ia); background: var(--ia-bg); margin-bottom: 1rem;
+  }
+  .aviso-ia strong { color: var(--ia); }
+
+  /* ---------- Notas ---------- */
+  .nota-ok { background: color-mix(in srgb, var(--focus) 8%, var(--paper)); border: 1px solid color-mix(in srgb, var(--focus) 25%, transparent); border-radius: var(--r-sm); padding: 0.55rem 0.8rem; }
+  .lembrete { display: flex; gap: 0.6rem; align-items: center; justify-content: space-between; background: var(--warn-bg); color: var(--warn); border-radius: var(--r-sm); padding: 0.35rem 0.4rem 0.35rem 0.7rem; font-size: 0.88rem; }
+  .lembrete strong { color: inherit; }
+  [data-theme='escolar'] .lembrete { border-radius: 2px 10px 3px 12px; }
+
+  /* ---------- Menu flutuante ---------- */
+  .menu-pop {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: 19rem; padding: 0.8rem;
+    display: grid; gap: 0.65rem; border-radius: var(--r-lg); animation: surge var(--dur-rapida) var(--ease-saida);
+  }
+  .menu-pop label.row { flex-wrap: nowrap; }
+  label.row:has(input[type='checkbox']), label.row:has(input[type='radio']) { cursor: pointer; border-radius: var(--r-sm); padding: 0.15rem 0.35rem; }
+  label.row:has(input[type='checkbox']):hover { background: var(--surface-2); }
+
+  /* ---------- Aviso rápido (toast) ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: var(--z-toast);
+    padding: 0.65rem 1rem; border-radius: 14px; font-size: 0.92rem; width: max-content; max-width: min(92vw, 26rem); text-align: center;
+    animation: toast-entra var(--dur-media) var(--ease-mola);
+  }
+  @keyframes toast-entra { from { opacity: 0; transform: translate(-50%, 10px) scale(0.97); } to { opacity: 1; transform: translateX(-50%); } }
+
+  /* ---------- Lista de verificação ---------- */
+  .checklist { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.35rem; }
+  .checklist li { display: flex; gap: 0.55rem; align-items: center; font-size: 0.93rem; }
+  .checklist li a { margin-left: auto; }
+  .check-ico { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; flex: none; border: 1.5px solid var(--line); color: var(--ink-2); }
+  .checklist li.ok .check-ico { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .checklist li.ok > span:nth-child(2) { color: var(--ink-2); }
+  /* Escolar: o que está feito fica riscado à mão. */
+  [data-theme='escolar'] .checklist li.ok > span:nth-child(2) { position: relative; }
+  [data-theme='escolar'] .checklist li.ok > span:nth-child(2)::after {
+    content: ''; position: absolute; left: -2px; right: -2px; top: 50%; height: 10px; margin-top: -5px; background: var(--ink-2);
+    -webkit-mask: var(--tx-risco) repeat-x 0 50% / 60px 10px; mask: var(--tx-risco) repeat-x 0 50% / 60px 10px; opacity: 0.85; pointer-events: none;
+  }
+
+  /* ---------- Lista com ajuda (Escolha) ---------- */
+  .escolha-botao { width: 100%; text-align: left; font: inherit; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 2.6rem; }
+  .escolha-botao[aria-expanded='true'] { border-color: var(--focus); }
+  .escolha-pop { position: fixed; z-index: var(--z-janela); border-radius: var(--r-lg); display: flex; flex-direction: column; overflow: hidden; animation: surge var(--dur-rapida) var(--ease-saida); }
+  .escolha-dica { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--glass-brd); }
+  .escolha-lista { list-style: none; margin: 0; padding: 0.25rem; overflow-y: auto; overscroll-behavior: contain; }
+  .escolha-item { display: flex; align-items: stretch; gap: 0.2rem; border-radius: 8px; }
+  .escolha-item:hover, .escolha-item:focus-within { background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  .escolha-item.atual { background: color-mix(in srgb, var(--focus) 18%, transparent); }
+  .escolha-opcao { flex: 1; min-width: 0; display: grid; grid-template-columns: 1.1rem 1fr; column-gap: 0.35rem; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 0.5rem 0.4rem; cursor: pointer; border-radius: 8px; }
+  .escolha-opcao:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .escolha-check { color: var(--focus); font-weight: 700; }
+  .escolha-detalhe { grid-column: 2; font-size: 0.75rem; color: var(--ink-2); }
+  .escolha-ajuda {
+    flex: none; align-self: center; width: 2rem; height: 2rem; margin-right: 0.25rem; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 700 0.9rem/1 var(--display); cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida), color var(--dur-rapida);
+  }
+  .escolha-ajuda:hover, .escolha-ajuda:focus-visible { border-color: var(--focus); color: var(--focus); outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent); transform: scale(1.08); }
+  .escolha-folha-fundo { position: fixed; inset: 0; z-index: var(--z-janela); background: rgba(10, 15, 30, 0.35); display: flex; align-items: flex-end; animation: aparece var(--dur-rapida) ease-out; }
+  .escolha-folha { width: 100%; max-height: 78vh; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: sobe var(--dur-media) var(--ease-saida); }
+  .escolha-folha-cab { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0.7rem 0.8rem 0.5rem 1rem; border-bottom: 1px solid var(--glass-brd); }
+  .escolha-folha-cab .small { grid-column: 1; grid-row: 2; }
+  .escolha-folha-cab .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .escolha-folha .escolha-opcao { padding: 0.75rem 0.5rem; }
+  .escolha-folha .escolha-ajuda { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+
+  /* ---------- Animações compartilhadas ---------- */
+  @keyframes surge { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
+  @keyframes sobe { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+}

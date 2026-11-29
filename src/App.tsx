@@ -2,7 +2,7 @@ import { P, STAGE } from './ambiente';
 import { useEffect, useRef, useState } from 'react';
 import { PERFIS, PROJETO, disc, type PerfilId } from './data/base';
 import { useStore } from './store/store';
-import { Avatar, DiscTag, useCamada } from './components/ui';
+import { Avatar, DiscTag, MODOS, TEMAS, useCamada, type ModoId, type TemaId } from './design-system';
 import { Recorte } from './pages/Recorte';
 import { Objetivos } from './pages/Objetivos';
 import { Conteudos } from './pages/Conteudos';
@@ -22,14 +22,25 @@ const ETAPAS: { id: Tela; nome: string; curto: string }[] = [
   { id: 'documento', nome: 'Revisar e gerar documento', curto: 'Documento' },
 ];
 
+/**
+ * Tema e modo escolhidos neste navegador.
+ * O tema Escolar passou a ser o padrão. Antes dele, o padrão era Revista e ficava
+ * salvo mesmo sem escolha; por isso só "Sóbrio" é tratado como escolha explícita.
+ */
+function temaInicial(): TemaId {
+  const salvo = localStorage.getItem(P + 'tema-v2');
+  if (salvo && TEMAS.some((t) => t.id === salvo)) return salvo as TemaId;
+  return localStorage.getItem(P + 'revista-tema') === 'sobrio' ? 'sobrio' : 'escolar';
+}
+
 function usePreferenciasVisuais() {
-  const [tema, setTema] = useState(() => localStorage.getItem(P + 'revista-tema') || 'revista');
-  const [modo, setModo] = useState(() => localStorage.getItem(P + 'revista-modo') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  const [tema, setTema] = useState<TemaId>(temaInicial);
+  const [modo, setModo] = useState<ModoId>(() => (localStorage.getItem(P + 'revista-modo') as ModoId) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   useEffect(() => {
     document.documentElement.dataset.theme = tema;
     document.documentElement.dataset.mode = modo;
     try {
-      localStorage.setItem(P + 'revista-tema', tema);
+      localStorage.setItem(P + 'tema-v2', tema);
       localStorage.setItem(P + 'revista-modo', modo);
     } catch {
       /* sem armazenamento */
@@ -144,7 +155,7 @@ function Login() {
           <strong>Ambiente de teste (stage).</strong> Use o mesmo nome e senha; nada aqui altera o site oficial.
         </p>
       )}
-      <div className="login-hero">
+      <div className="login-hero superficie-lousa">
         <div className="thermal-rule" aria-hidden />
         <p className="tema">{PROJETO.tema}</p>
         <p className="muted" style={{ maxWidth: '55ch' }}>
@@ -155,7 +166,7 @@ function Login() {
       <div>
         <div className="perfis" role="group" aria-label="Perfis">
           {PERFIS.map((p) => (
-            <button key={p.id} className="perfil-card" aria-pressed={sel === p.id} onClick={() => setSel(p.id)}>
+            <button key={p.id} className="perfil-card" aria-pressed={sel === p.id} onClick={() => setSel(p.id)} style={{ ['--c' as string]: corDoPerfil(p.id, s.frentes) }}>
               <Avatar perfil={p} cor={corDoPerfil(p.id, s.frentes)} grande />
               <strong>{p.nome}</strong>
               <span className="small muted">{p.disc === 'port' ? 'Português' : disc(p.disc).nome}</span>
@@ -258,23 +269,21 @@ function MenuPerfil({ tema, setTema, modo, setModo }: ReturnType<typeof usePrefe
           <div className="field">
             <span>Tema</span>
             <div className="seg">
-              <button aria-pressed={tema === 'revista'} onClick={() => setTema('revista')}>
-                Revista
-              </button>
-              <button aria-pressed={tema === 'sobrio'} onClick={() => setTema('sobrio')}>
-                Sóbrio
-              </button>
+              {TEMAS.map((t) => (
+                <button key={t.id} aria-pressed={tema === t.id} onClick={() => setTema(t.id)} title={t.descricao}>
+                  {t.nome}
+                </button>
+              ))}
             </div>
           </div>
           <div className="field">
             <span>Modo</span>
             <div className="seg">
-              <button aria-pressed={modo === 'light'} onClick={() => setModo('light')}>
-                Claro
-              </button>
-              <button aria-pressed={modo === 'dark'} onClick={() => setModo('dark')}>
-                Escuro
-              </button>
+              {MODOS.map((m) => (
+                <button key={m.id} aria-pressed={modo === m.id} onClick={() => setModo(m.id)}>
+                  {m.nome}
+                </button>
+              ))}
             </div>
           </div>
           <button className="btn sm" onClick={() => s.sair()}>

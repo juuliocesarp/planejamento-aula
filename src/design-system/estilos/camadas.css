@@ -1,0 +1,19 @@
+/*
+ * Ordem das camadas de estilo (cascade layers).
+ *
+ * Cada arquivo do design system declara a própria camada. Uma regra numa camada
+ * mais abaixo da lista vence uma regra de camada mais acima, sem depender de
+ * especificidade nem de !important. Assim, uma página nunca precisa "brigar"
+ * com um componente para ajustar algo: ela está numa camada posterior.
+ *
+ *   reset        → normalização e preferências do sistema (movimento reduzido)
+ *   tokens       → valores primitivos (paleta, escalas, durações)
+ *   temas        → valores semânticos de cada tema (Escolar, Revista, Sóbrio)
+ *   base         → tipografia, links, foco, utilitários de layout
+ *   atomos       → botão, campo, marcador, selo, avatar…
+ *   moleculas    → lista com ajuda, abas, barra de progresso, aviso…
+ *   organismos   → navegação, quadro (janela), leitor em revista, apresentação…
+ *   paginas      → ajustes específicos de cada tela
+ *   utilitarios  → classes de exceção (mostrar/esconder por tamanho de tela)
+ */
+@layer reset, tokens, temas, base, atomos, moleculas, organismos, paginas, utilitarios;

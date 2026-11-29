@@ -1,0 +1,148 @@
+/*
+ * Tema Escolar (padrão).
+ *
+ * Metáfora: uma sala de aula.
+ *   - A página é a parede da sala; o planejamento fica num QUADRO BRANCO.
+ *   - Botões e marcações parecem feitos de CANETÃO; destaques, de MARCA-TEXTO.
+ *   - Caixinhas de conteúdo são fichas presas por IMÃ; ao arrastar, levantam com sombra.
+ *   - Janelas são QUADROS NEGROS com moldura de madeira, giz e apagador.
+ *   - Elementos de sistema (navegação, menus, listas flutuantes) são de VIDRO.
+ *
+ * Os tokens de giz (--giz-*) valem dentro de qualquer superfície de lousa
+ * (.superficie-lousa); ver organismos/quadro.css.
+ */
+@layer temas {
+  [data-theme='escolar'] {
+    --display: 'Kalam', 'Comic Sans MS', cursive;
+    --font-hand: 'Kalam', 'Comic Sans MS', cursive;
+    --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --r-lg: 12px;
+    --r-sm: 8px;
+
+    /* Canetões */
+    --caneta-azul: #1d4fb8;
+    --caneta-preta: #24272e;
+    --caneta-vermelha: #c8342b;
+    --caneta-verde: #1b7a43;
+    --caneta-roxa: #6a3fc4;
+    --marca-texto: #ffe36e;
+
+    /* Giz (usado dentro das lousas) */
+    --giz-branco: #f4f1e8;
+    --giz-amarelo: #f6e27a;
+    --giz-rosa: #f3a9bd;
+    --giz-azul: #a8d4f2;
+    --giz-lilas: #cdb8ff;
+    --lousa: #24372f;
+    --lousa-2: #1c2b25;
+
+    /* Madeira e alumínio */
+    --madeira-clara: #b07a46;
+    --madeira-escura: #6e4423;
+    --aluminio-1: #eef1f3;
+    --aluminio-2: #b9c0c7;
+    --aluminio-3: #8b939b;
+
+    /* Botões de canetão */
+    --btn-font: var(--font-hand);
+    --btn-weight: 700;
+    --btn-size: 1.02rem;
+    --btn-radius: var(--raio-mao);
+    --btn-borda-w: 2px;
+    --btn-borda: currentColor;
+    --btn-borda-hover: currentColor;
+    --btn-sombra: none;
+    --btn-primario-bg: var(--caneta-azul);
+    --btn-primario-fg: #fff;
+    --btn-primario-hover: #1a459f;
+    --btn-primario-sombra: 0 2px 0 rgba(0, 0, 0, 0.18);
+
+    /* Campos */
+    --campo-raio: 8px;
+    --campo-sombra: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    --marcado-bg: var(--caneta-azul);
+
+    /* Cartões = folhas de papel presas no quadro */
+    --cartao-borda: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    --cartao-raio: 6px;
+    --cartao-sombra: var(--sombra-1);
+
+    --etapa-atual-bg: var(--ink);
+    --etapa-atual-fg: var(--paper);
+
+    /* Janela = quadro negro */
+    --janela-fundo: rgba(18, 22, 20, 0.42);
+  }
+
+  [data-theme='escolar'][data-mode='light'] {
+    --room: #dde2dc;                    /* parede da sala, verde-acinzentada */
+    --paper: #f5f6f4;                   /* fundo de áreas internas */
+    --surface: #ffffff;                 /* papel */
+    --surface-2: #eceeeb;
+    --board: #fbfcfc;                   /* quadro branco */
+    --ink: var(--caneta-preta);
+    --ink-2: #59606a;
+    --line: #cfd4d7;
+    --focus: var(--caneta-azul);
+    --thermal: linear-gradient(90deg, #1d4fb8 0%, #6a3fc4 32%, #d33a2c 68%, #f0a500 100%);
+    --cold: var(--caneta-azul);
+    --hot: #d33a2c;
+    --ia: var(--caneta-roxa);
+    --ia-bg: #f3eefc;
+    --ok: var(--caneta-verde);
+    --warn: #7a4f00;
+    --warn-bg: #fff3b8;
+    --c-fis: #d2601a;
+    --c-geo: #2f7d32;
+    --c-his: #9c4527;
+    --c-red: #1f4e9c;
+    --c-gl: #8e2459;
+    --shadow: var(--sombra-1);
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-brd: rgba(255, 255, 255, 0.7);
+    --glass-hl: rgba(255, 255, 255, 0.85);
+    --glass-shadow: 0 14px 40px -16px rgba(30, 40, 36, 0.38), 0 2px 6px -2px rgba(30, 40, 36, 0.14);
+    --glass-blur: blur(18px) saturate(180%);
+    --moldura-quadro: linear-gradient(180deg, var(--aluminio-1), var(--aluminio-2) 55%, var(--aluminio-3));
+    color-scheme: light;
+  }
+
+  [data-theme='escolar'][data-mode='dark'] {
+    --room: #121513;
+    --paper: #20252a;
+    --surface: #262c32;
+    --surface-2: #2f363d;
+    --board: #1a1f23;                   /* quadro de vidro escuro (sala à noite) */
+    --ink: #eef0f2;
+    --ink-2: #a9b1ba;
+    --line: #3b434c;
+    --focus: #86aaff;
+    --thermal: linear-gradient(90deg, #86aaff 0%, #c3a6ff 32%, #ff8a73 68%, #ffc857 100%);
+    --cold: #86aaff;
+    --hot: #ff8a73;
+    --ia: #c3a6ff;
+    --ia-bg: #2a2340;
+    --ok: #6fd39a;
+    --warn: #ffd27a;
+    --warn-bg: #3a3115;
+    --c-fis: #ff9a5c;
+    --c-geo: #86c96d;
+    --c-his: #e58f6c;
+    --c-red: #8db0ff;
+    --c-gl: #ee8fbc;
+    --caneta-azul: #86aaff;
+    --btn-primario-bg: #86aaff;
+    --btn-primario-fg: #0f1420;
+    --btn-primario-hover: #a3bfff;
+    --marcado-bg: #86aaff;
+    --shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.7);
+    --glass-bg: rgba(34, 40, 46, 0.6);
+    --glass-brd: rgba(255, 255, 255, 0.12);
+    --glass-hl: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.8);
+    --glass-blur: blur(18px) saturate(150%);
+    --moldura-quadro: linear-gradient(180deg, #5a636c, #3a4148 55%, #2a3036);
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,68 @@
+/*
+ * Tema Revista: identidade editorial do projeto (gradiente térmico, Fraunces e Plex).
+ * Também é a base de leitura do leitor em revista em qualquer tema.
+ */
+@layer temas {
+  :root,
+  [data-theme='revista'][data-mode='light'] {
+    --paper: #eceef0;
+    --surface: #f9fafb;
+    --surface-2: #e2e5e9;
+    --ink: #14213a;
+    --ink-2: #4a5568;
+    --line: #c9ced6;
+    --focus: #2b3fbf;
+    --thermal: linear-gradient(90deg, #2b3fbf 0%, #6c3fc9 30%, #e8452c 70%, #ffb000 100%);
+    --cold: #2b3fbf;
+    --hot: #e8452c;
+    --ia: #6c3fc9;
+    --ia-bg: #f1ecfb;
+    --ok: #2e7d4f;
+    --warn: #b45309;
+    --warn-bg: #fdf2e3;
+    --c-fis: #d9541a;
+    --c-geo: #3f7a2e;
+    --c-his: #9c4527;
+    --c-red: #1f4e9c;
+    --c-gl: #7a2048;
+    --display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    --body: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --r-lg: 14px;
+    --r-sm: 6px;
+    --shadow: 0 1px 0 rgba(20, 33, 58, 0.06), 0 8px 24px -12px rgba(20, 33, 58, 0.25);
+    color-scheme: light;
+  }
+  [data-theme='revista'][data-mode='dark'] {
+    --paper: #0d1424;
+    --surface: #151e33;
+    --surface-2: #1e2942;
+    --ink: #e7ebf3;
+    --ink-2: #a3aec4;
+    --line: #2c3954;
+    --focus: #8ea2ff;
+    --cold: #7f8fff;
+    --hot: #ff7a5c;
+    --ia: #b69cff;
+    --ia-bg: #231c3d;
+    --ok: #5fc48b;
+    --warn: #f5a524;
+    --warn-bg: #33250d;
+    --c-fis: #ff8a4c;
+    --c-geo: #7fbf63;
+    --c-his: #e0805c;
+    --c-red: #7aa5ff;
+    --c-gl: #e07aa5;
+    --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+  [data-theme='revista'] {
+    --marcado-bg: var(--focus);
+  }
+  [data-mode='dark'] {
+    --glass-bg: color-mix(in srgb, var(--surface) 62%, transparent);
+    --glass-brd: color-mix(in srgb, #fff 14%, transparent);
+    --glass-hl: color-mix(in srgb, #fff 10%, transparent);
+    --glass-shadow: 0 22px 60px -20px rgba(0, 0, 0, 0.75);
+  }
+}

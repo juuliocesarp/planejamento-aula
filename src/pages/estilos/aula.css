@@ -1,0 +1,13 @@
+/*
+ * PÁGINA: editor de aula (aberto num Quadro) e cartões de momento.
+ */
+@layer paginas {
+  .modal-cab { display: grid; gap: 0.1rem; }
+  .acoes-modal { flex-wrap: wrap; }
+  .momento { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0.75rem; display: grid; gap: 0.5rem; background: var(--paper); }
+  .momento.ia { border-style: dashed; border-color: var(--ia); }
+  .momento-top { display: grid; grid-template-columns: 1fr 5.5rem auto; gap: 0.4rem; align-items: center; }
+  [data-theme='escolar'] .superficie-lousa .momento { background: transparent; border: 2px solid rgba(244, 241, 232, 0.4); border-radius: var(--raio-caixa); }
+  [data-theme='escolar'] .superficie-lousa .momento:nth-child(even) { border-radius: var(--raio-caixa-2); }
+  [data-theme='escolar'] .superficie-lousa .momento.ia { border-style: dashed; border-color: color-mix(in srgb, var(--giz-lilas) 70%, transparent); }
+}

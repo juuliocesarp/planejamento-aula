@@ -1,0 +1,78 @@
+/*
+ * Tema Sóbrio: cinzas neutros de baixo contraste. A cor aparece só nos pontos
+ * de contato (botões, seleção, foco, progresso), na cor da disciplina de quem
+ * usa. A disciplina vem do atributo data-disc no <html>.
+ */
+@layer temas {
+  [data-theme='sobrio'][data-mode='light'] {
+    --paper: #f1f2f4;
+    --surface: #fbfbfc;
+    --surface-2: #e7e8eb;
+    --ink: #2e3035;
+    --ink-2: #6b6e76;
+    --line: #dcdee2;
+    --c-fis: #c4612f;
+    --c-geo: #4d7a3c;
+    --c-his: #96573c;
+    --c-red: #3b64a8;
+    --c-gl: #8b3f6c;
+    --accent: #5b6170;
+    --on-accent: #ffffff;
+    --ia: #6a6c86;
+    --ia-bg: #f0f0f4;
+    --ok: #3f7d58;
+    --warn: #9a5a1e;
+    --warn-bg: #f6efe6;
+    --shadow: 0 1px 2px rgba(30, 32, 38, 0.06), 0 4px 14px -8px rgba(30, 32, 38, 0.14);
+    color-scheme: light;
+  }
+  [data-theme='sobrio'][data-mode='dark'] {
+    --paper: #141518;
+    --surface: #1c1d21;
+    --surface-2: #26282d;
+    --ink: #e2e3e6;
+    --ink-2: #9a9da5;
+    --line: #33353b;
+    --c-fis: #e3925f;
+    --c-geo: #8fbd74;
+    --c-his: #d6957a;
+    --c-red: #8aa9e6;
+    --c-gl: #d88cb6;
+    --accent: #a6abb7;
+    --on-accent: #141518;
+    --ia: #a9abc6;
+    --ia-bg: #22232b;
+    --ok: #73b98d;
+    --warn: #e0a15e;
+    --warn-bg: #2a2219;
+    --shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+  [data-theme='sobrio'] {
+    --focus: var(--accent);
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    --thermal: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--surface)));
+    --cold: var(--accent);
+    --hot: var(--accent);
+    --display: 'IBM Plex Sans', system-ui, sans-serif;
+    --body: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --r-lg: 10px;
+    --r-sm: 6px;
+    --btn-primario-bg: var(--accent);
+    --btn-primario-fg: var(--on-accent);
+    --btn-primario-hover: color-mix(in srgb, var(--accent) 88%, var(--ink));
+    --btn-primario-sombra: 0 4px 12px -8px var(--accent);
+    --marcado-bg: var(--accent);
+    --etapa-atual-bg: var(--accent);
+    --etapa-atual-fg: var(--on-accent);
+  }
+  [data-theme='sobrio'][data-mode='dark'] {
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  }
+  [data-theme='sobrio'][data-disc='fis'] { --accent: var(--c-fis); }
+  [data-theme='sobrio'][data-disc='geo'] { --accent: var(--c-geo); }
+  [data-theme='sobrio'][data-disc='his'] { --accent: var(--c-his); }
+  [data-theme='sobrio'][data-disc='red'] { --accent: var(--c-red); }
+  [data-theme='sobrio'][data-disc='gl'] { --accent: var(--c-gl); }
+}

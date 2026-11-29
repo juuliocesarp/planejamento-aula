@@ -1,0 +1,73 @@
+/*
+ * Tokens primitivos: valores crus que não mudam de tema.
+ * Componentes não devem usar estes valores diretamente quando existir um token
+ * semântico equivalente (ver temas/*.css). Ex.: use var(--ink), não uma cor fixa.
+ */
+@layer tokens {
+  :root {
+    /* Espaçamento (escala de 4 px) */
+    --esp-1: 0.25rem;
+    --esp-2: 0.5rem;
+    --esp-3: 0.75rem;
+    --esp-4: 1rem;
+    --esp-5: 1.5rem;
+    --esp-6: 2rem;
+    --esp-7: 3rem;
+    --margem-pagina: clamp(0.8rem, 3vw, 2rem);
+
+    /* Larguras de leitura e de layout */
+    --largura-texto: 65ch;
+    --largura-max: 112rem;
+
+    /* Camadas de empilhamento (z-index) */
+    --z-barra: 20;
+    --z-topo: 30;
+    --z-gaveta: 46;
+    --z-toast: 55;
+    --z-janela: 60;
+    --z-revista: 70;
+    --z-apresentacao: 80;
+
+    /* Movimento */
+    --dur-rapida: 140ms;
+    --dur-media: 240ms;
+    --dur-lenta: 420ms;
+    --dur-pagina: 680ms;
+    --ease-saida: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-mola: cubic-bezier(0.2, 1.35, 0.35, 1);
+    --ease-entrada: cubic-bezier(0.5, 0, 0.75, 0);
+
+    /* Sombras de elevação (o objeto "levanta" do quadro) */
+    --sombra-1: 0 1px 2px rgba(20, 24, 32, 0.08), 0 2px 6px -2px rgba(20, 24, 32, 0.12);
+    --sombra-2: 0 2px 4px rgba(20, 24, 32, 0.08), 0 10px 22px -10px rgba(20, 24, 32, 0.3);
+    --sombra-levantado: 0 4px 8px rgba(20, 24, 32, 0.12), 0 26px 44px -14px rgba(20, 24, 32, 0.5);
+
+    /* Raio "desenhado à mão" (bordas levemente irregulares, como traço de canetão) */
+    --raio-mao: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    --raio-mao-2: 18px 225px 18px 255px / 255px 18px 225px 18px;
+    /* Versão sutil para caixas grandes (semanas, momentos) */
+    --raio-caixa: 16px 26px 14px 30px / 26px 14px 30px 16px;
+    --raio-caixa-2: 26px 14px 30px 16px / 14px 30px 16px 26px;
+
+    /* ---------- Texturas geradas por código (SVG) ----------
+       Leves, nítidas em qualquer tela e sem imagens externas. */
+
+    /* Grão claro: pó de giz sobre o quadro negro */
+    --tx-po-giz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.1 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Grão escuro: papel, parede, quadro branco */
+    --tx-grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Máscara de giz: deixa traços e títulos com falhas, como giz de verdade */
+    --tx-mascara-giz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Veio de madeira na horizontal e na vertical (moldura do quadro negro) */
+    --tx-madeira: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .42' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.55 0 0 0 .28 .36 0 0 0 .15 .2 0 0 0 .06 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+    --tx-madeira-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='420'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42 .008' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.55 0 0 0 .28 .36 0 0 0 .15 .2 0 0 0 .06 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+    /* Cortiça (estante de conteúdos) */
+    --tx-cortica: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.5 0 0 0 .5 .38 0 0 0 .33 .22 0 0 0 .18 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+    /* Bandeja do quadro branco: dois canetões e um apagador */
+    --tx-bandeja-caneta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='30' viewBox='0 0 300 30'%3E%3Cg transform='rotate(-2 60 15)'%3E%3Crect x='8' y='9' width='92' height='12' rx='6' fill='%231d4fb8'/%3E%3Crect x='90' y='8' width='26' height='14' rx='5' fill='%23143a87'/%3E%3Crect x='30' y='9' width='34' height='12' fill='%23fff' opacity='.85'/%3E%3C/g%3E%3Cg transform='rotate(1.5 170 15)'%3E%3Crect x='124' y='10' width='92' height='12' rx='6' fill='%23c62f2f'/%3E%3Crect x='206' y='9' width='26' height='14' rx='5' fill='%238f1f1f'/%3E%3Crect x='146' y='10' width='34' height='12' fill='%23fff' opacity='.85'/%3E%3C/g%3E%3Crect x='242' y='5' width='54' height='13' rx='3' fill='%232c3440'/%3E%3Crect x='244' y='17' width='50' height='8' rx='2' fill='%239aa3ad'/%3E%3C/svg%3E");
+    /* Bandeja do quadro negro: três gizes e um apagador */
+    --tx-bandeja-giz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='26' viewBox='0 0 260 26'%3E%3Crect x='6' y='12' width='44' height='8' rx='3.5' fill='%23f4f1e8'/%3E%3Crect x='60' y='13' width='30' height='7' rx='3' fill='%23f5e27a' transform='rotate(-6 75 16)'/%3E%3Crect x='98' y='12' width='22' height='8' rx='3.5' fill='%23f3a9bd'/%3E%3Cellipse cx='60' cy='22' rx='40' ry='2' fill='%23fff' opacity='.18'/%3E%3Crect x='176' y='2' width='78' height='14' rx='3' fill='%23b98552'/%3E%3Crect x='178' y='15' width='74' height='9' rx='2' fill='%234a4f57'/%3E%3C/svg%3E");
+    /* Traço de canetão ondulado (riscado) */
+    --tx-risco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 6 C 10 3, 18 8, 30 5 S 50 3, 60 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}

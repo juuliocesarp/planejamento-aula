@@ -5,7 +5,7 @@ import { caixinha } from '../data/caixinhas';
 import { FASES } from '../data/aulas3bim';
 import type { DiscId } from '../data/tipos';
 import { aulaAtual, caixinhasNaSemana, useStore } from '../store/store';
-import { DiscTag, Modal } from '../components/ui';
+import { DiscTag, Modal } from '../design-system';
 import { metodologia } from '../data/metodologias';
 import { AulaEditor } from '../components/AulaEditor';
 import { ListaSemanas } from './Conteudos';

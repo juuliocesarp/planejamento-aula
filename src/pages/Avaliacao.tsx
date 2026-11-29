@@ -1,17 +1,23 @@
 import { useState } from 'react';
-import { DndContext, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { DndContext, DragOverlay, MouseSensor, TouchSensor, pointerWithin, rectIntersection, useDraggable, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent } from '@dnd-kit/core';
 import { disc } from '../data/base';
 import { BIMESTRES } from '../data/calendario';
 import { caixinha } from '../data/caixinhas';
 import { FORMAS_AVALIACAO, formaAvaliacao } from '../data/metodologias';
-import { Escolha } from '../components/Escolha';
+import { Escolha } from '../design-system';
 import { AJUDA_AVALIACAO } from '../data/ajudas';
 import { SUG_AVALIACAO } from '../data/sugestoes';
 import { useStore } from '../store/store';
 import type { ItemAvaliacao } from '../store/tipos';
-import { Barra, DiscTag, Fontes, SeloOrigem, fmtN } from '../components/ui';
+import { Barra, DiscTag, Fontes, SeloOrigem, fmtN } from '../design-system';
 
 const uid = () => Math.random().toString(36).slice(2, 9);
+
+// Solta onde o ponteiro está; se não estiver sobre nada, usa a maior sobreposição.
+const colisao: CollisionDetection = (args) => {
+  const sob = pointerWithin(args);
+  return sob.length ? sob : rectIntersection(args);
+};
 
 export function Avaliacao() {
   const s = useStore();
@@ -29,7 +35,9 @@ export function Avaliacao() {
     .sort((a, b) => a[1].sem - b[1].sem)
     .map(([id]) => id);
 
+  const [arrastando, setArrastando] = useState<string | null>(null);
   const fim = (e: DragEndEvent) => {
+    setArrastando(null);
     if (!e.over) return;
     const cx = String(e.active.id).replace('cx:', '');
     const item = String(e.over.id).replace('item:', '');
@@ -42,7 +50,7 @@ export function Avaliacao() {
     );
 
   return (
-    <DndContext sensors={sensores} onDragEnd={fim}>
+    <DndContext sensors={sensores} collisionDetection={colisao} onDragStart={(e) => setArrastando(String(e.active.id).replace('cx:', ''))} onDragEnd={fim} onDragCancel={() => setArrastando(null)}>
       <div className="page-head">
         <h1>Avaliação</h1>
         <p>Monte o processo avaliativo do bimestre até somar 10 pontos. Arraste conteúdos para uma avaliação ou marque que ela não precisa de conteúdo.</p>
@@ -101,18 +109,26 @@ export function Avaliacao() {
         </div>
       </section>
 
+      {/* O conteúdo arrastado "levanta" do quadro e segue o ponteiro. */}
+      <DragOverlay dropAnimation={null}>
+        {arrastando ? (
+          <div className="cx arraste-sombra" style={{ ['--c' as string]: `var(${disc(caixinha(arrastando)!.disc).cor})`, width: 'auto' }}>
+            <strong>{caixinha(arrastando)!.titulo}</strong>
+          </div>
+        ) : null}
+      </DragOverlay>
     </DndContext>
   );
 }
 
 function CxArrastavel({ id }: { id: string }) {
   const c = caixinha(id)!;
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: 'cx:' + id });
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: 'cx:' + id });
   return (
     <div
       ref={setNodeRef}
       className={'cx' + (isDragging ? ' arrastando' : '')}
-      style={{ ['--c' as string]: `var(${disc(c.disc).cor})`, width: 'auto', transform: transform ? `translate(${transform.x}px, ${transform.y}px)` : undefined, position: 'relative', zIndex: isDragging ? 70 : undefined }}
+      style={{ ['--c' as string]: `var(${disc(c.disc).cor})`, width: 'auto' }}
       {...listeners}
       {...attributes}
     >

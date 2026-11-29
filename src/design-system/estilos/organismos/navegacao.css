@@ -1,0 +1,106 @@
+/*
+ * ORGANISMO: navegação e área de trabalho.
+ * Barra do topo (vidro) · Etapas do plano · Área principal (quadro branco no tema Escolar)
+ */
+@layer organismos {
+  /* ---------- Barra do topo ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: var(--z-topo);
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-brd); box-shadow: inset 0 -1px 0 var(--glass-hl);
+  }
+  .topbar-in { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem var(--margem-pagina); max-width: var(--largura-max); margin: 0 auto; }
+  .marca { font-family: var(--display); font-weight: 600; font-size: 1.15rem; white-space: nowrap; line-height: 1.1; min-width: 0; }
+  .marca small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.75rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+  [data-theme='escolar'] .marca { font-weight: 700; font-size: 1.4rem; }
+
+  /* ---------- Etapas do plano ---------- */
+  .etapas { display: flex; gap: 0.25rem; overflow-x: auto; padding: 0 var(--margem-pagina) 0.5rem; max-width: var(--largura-max); margin: 0 auto; scrollbar-width: none; }
+  .etapas::-webkit-scrollbar { display: none; }
+  .etapa {
+    border: 0; background: none; cursor: pointer; min-height: 2.3rem; padding: 0.4rem 0.85rem; border-radius: 999px;
+    white-space: nowrap; color: var(--ink-2); font-weight: 500; display: inline-flex; gap: 0.45rem; align-items: center;
+    transition: background-color var(--dur-rapida), color var(--dur-rapida);
+  }
+  .etapa .n { font-family: var(--mono); font-size: 0.8rem; opacity: 0.8; }
+  .etapa .curto { display: none; }
+  .etapa:hover:not([aria-current='step']) { background: var(--surface-2); color: var(--ink); }
+  .etapa[aria-current='step'] { background: var(--etapa-atual-bg); color: var(--etapa-atual-fg); }
+  [data-theme='escolar'] .etapa { font-family: var(--font-hand); font-size: 1.05rem; font-weight: 700; border-radius: var(--raio-mao); }
+  [data-theme='escolar'] .etapa:hover:not([aria-current='step']) { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+
+  /* Celular: as etapas viram uma barra fixa de vidro na parte de baixo.
+     Atenção: um backdrop-filter na barra do topo prenderia essa barra fixa dentro
+     dela (o filtro cria um novo bloco de contenção). Por isso, no celular, a barra
+     do topo usa um fundo quase opaco sem desfoque. */
+  @media (max-width: 760px) {
+    .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface) 94%, transparent); }
+    .etapa .curto { display: inline; }
+    .etapas {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: var(--z-topo); margin: 0;
+      padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+      background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border-top: 1px solid var(--glass-brd); box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.35);
+    }
+    .etapa { flex-direction: column; gap: 0.1rem; padding: 0.35rem 0.1rem; font-size: 0.7rem; border-radius: 12px; white-space: normal; text-align: center; line-height: 1.1; }
+    [data-theme='escolar'] .etapa { font-size: 0.82rem; border-radius: 12px; }
+    .etapa .n { font-size: 0.85rem; }
+  }
+
+  /* ---------- Área principal ---------- */
+  .main { max-width: var(--largura-max); margin: 0 auto; padding: 1.5rem var(--margem-pagina) 6rem; }
+  @media (max-width: 760px) { .main { padding-bottom: 7rem; } }
+  @media (min-width: 2000px) { :root { --largura-max: 150rem; } }
+  .page-head { max-width: 62rem; margin-bottom: 1.25rem; }
+  .page-head p { color: var(--ink-2); max-width: var(--largura-texto); }
+
+  /* Escolar: a área principal é um quadro branco com moldura de alumínio
+     e uma bandeja com dois canetões e um apagador. */
+  @media (min-width: 761px) {
+    [data-theme='escolar'] .main {
+      position: relative;
+      max-width: min(var(--largura-max), calc(100% - 2 * var(--margem-pagina)));
+      margin: 1.4rem auto 4rem;
+      padding: clamp(1.3rem, 2.4vw, 2.4rem);
+      border: 12px solid transparent;
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse 28% 16% at 18% 24%, rgba(110, 120, 130, 0.055), transparent 70%),
+        radial-gradient(ellipse 22% 12% at 74% 68%, rgba(110, 120, 130, 0.045), transparent 70%),
+        linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.55) 46%, transparent 60%),
+        linear-gradient(var(--board), var(--board)),
+        var(--moldura-quadro);
+      background-clip: padding-box, padding-box, padding-box, padding-box, border-box;
+      background-origin: padding-box, padding-box, padding-box, padding-box, border-box;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 0 1px rgba(255, 255, 255, 0.5), 0 28px 50px -30px rgba(20, 30, 26, 0.55), 0 3px 6px -2px rgba(20, 30, 26, 0.18);
+    }
+    [data-theme='escolar'][data-mode='dark'] .main {
+      background:
+        radial-gradient(ellipse 28% 16% at 18% 24%, rgba(255, 255, 255, 0.025), transparent 70%),
+        linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.04) 46%, transparent 60%),
+        linear-gradient(var(--board), var(--board)),
+        var(--moldura-quadro);
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      background-origin: padding-box, padding-box, padding-box, border-box;
+    }
+    /* Bandeja (o apoio de alumínio) e, em cima dela, os canetões. */
+    [data-theme='escolar'] .main::before {
+      content: ''; position: absolute; left: 4%; right: 4%; bottom: -26px; height: 14px; border-radius: 2px 2px 8px 8px;
+      background: linear-gradient(180deg, var(--aluminio-1), var(--aluminio-2) 60%, var(--aluminio-3));
+      box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme='escolar'] .main::after {
+      content: ''; position: absolute; left: calc(4% + 22px); bottom: -17px; width: 300px; height: 30px; pointer-events: none;
+      background: var(--tx-bandeja-caneta) no-repeat 0 0 / 300px 30px;
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.25));
+    }
+  }
+  @media (max-width: 760px) {
+    [data-theme='escolar'] .main { background: var(--board); min-height: 100vh; }
+  }
+
+  /* ---------- Faixa do ambiente de teste ---------- */
+  .faixa-stage { margin: 0; padding: 0.5rem var(--margem-pagina); background: repeating-linear-gradient(135deg, #ffb000, #ffb000 14px, #ffc23d 14px, #ffc23d 28px); color: #1a1a1a; font-size: 0.88rem; text-align: center; }
+  .faixa-stage strong { margin-right: 0.3rem; }
+}

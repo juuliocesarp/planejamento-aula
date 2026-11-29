@@ -1,0 +1,32 @@
+/*
+ * PÁGINA: documento para imprimir (A4). Usa cores fixas de propósito:
+ * o papel impresso não muda de tema.
+ */
+@layer paginas {
+  .resolver { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.4rem; }
+  .doc-tela { background: #d9dce1; min-height: 100vh; padding: 1.5rem 0.5rem 4rem; color: #14213a; }
+  .doc-acoes { position: sticky; top: 0; z-index: 5; display: flex; gap: 0.5rem; justify-content: center; padding: 0.6rem; flex-wrap: wrap; background: rgba(217, 220, 225, 0.75); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .folha { background: #fff; color: #14213a; width: min(210mm, 100%); margin: 0 auto 1.5rem; padding: 18mm 18mm 20mm; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); font: 11pt/1.55 'IBM Plex Sans', sans-serif; }
+  .folha h1, .folha h2, .folha h3 { font-family: 'Fraunces Variable', Georgia, serif; color: #14213a; font-weight: 600; -webkit-mask-image: none; mask-image: none; }
+  .folha h2 { font-size: 18pt; border-bottom: 3px solid; border-image: linear-gradient(90deg, #2b3fbf, #e8452c, #ffb000) 1; padding-bottom: 4pt; margin-top: 0; }
+  .folha h3 { font-size: 13pt; margin-top: 12pt; }
+  .folha table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6pt 0 10pt; }
+  .folha th, .folha td { border: 1px solid #c9ced6; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  .folha th { background: #eef0f3; }
+  .capa { display: grid; align-content: space-between; min-height: 250mm; }
+  .capa .tema { font-family: 'Fraunces Variable', serif; font-size: 34pt; line-height: 1.05; font-weight: 500; }
+  .capa .faixa { height: 10px; background: linear-gradient(90deg, #2b3fbf, #6c3fc9, #e8452c, #ffb000); border-radius: 5px; }
+  .nao-preenchido { background: #fff3cd; color: #8a5a00; padding: 1pt 5pt; border-radius: 3px; font-weight: 600; }
+  .sumario a { color: inherit; text-decoration: none; }
+  .sumario li { padding: 2pt 0; border-bottom: 1px dotted #c9ced6; }
+  .aula-doc { border: 1px solid #c9ced6; border-radius: 4px; padding: 6pt 8pt; margin: 6pt 0; break-inside: avoid; }
+  .slide-doc { border-left: 4px solid #6c3fc9; padding: 4pt 10pt; margin: 6pt 0; break-inside: avoid; }
+  .pagina { break-before: page; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff !important; }
+    .doc-tela { background: #fff; padding: 0; }
+    .doc-acoes { display: none; }
+    .folha { box-shadow: none; margin: 0; width: auto; }
+  }
+}

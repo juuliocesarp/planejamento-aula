@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { DiscId } from '../data/tipos';
-import type { Ajuda } from '../data/ajudas';
-import { Fontes, Modal, useCamada } from './ui';
+import type { DiscId } from '../../data/tipos';
+import type { Ajuda } from '../../data/ajudas';
+import { Fontes } from './Informacao';
+import { Modal } from '../organismos/Quadro';
+import { useCamada } from '../comportamentos/camadas';
 
 export interface OpcaoEscolha {
   id: string;

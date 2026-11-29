@@ -1,0 +1,170 @@
+/*
+ * ORGANISMO: Quadro (janela).
+ *
+ * Estrutura:
+ *   .janela-fundo          véu sobre a página
+ *     .janela              tamanho (--p, --m, --g) e estado ampliado
+ *       .janela__moldura   moldura (madeira no Escolar; vidro nos outros temas)
+ *         .janela__lousa   superfície onde o conteúdo é escrito
+ *           .janela__acoes ampliar e fechar (vidro)
+ *           .janela__rolagem   conteúdo; a rolagem acontece aqui dentro
+ *         .janela__bandeja giz e apagador (só no Escolar)
+ *
+ * .superficie-lousa redefine os tokens para "giz": qualquer componente colocado
+ * dentro dela (botão, campo, selo) passa a parecer escrito a giz sem código extra.
+ */
+@layer organismos {
+  .janela-fundo {
+    position: fixed; inset: 0; z-index: var(--z-janela); display: grid; place-items: center; padding: 1rem;
+    background: var(--janela-fundo); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    animation: aparece var(--dur-media) ease-out;
+  }
+  .janela-fundo[data-saindo] { animation: some 170ms ease-in forwards; }
+  .janela-fundo[data-saindo] .janela { animation: janela-sai 170ms var(--ease-entrada) forwards; }
+  .janela { width: min(56rem, 100%); max-height: 92vh; max-height: 92dvh; display: flex; outline: none; animation: janela-entra var(--dur-lenta) var(--ease-mola); }
+  .janela--p { width: min(30rem, 100%); }
+  .janela--m { width: min(46rem, 100%); }
+  .janela__moldura {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; max-height: inherit;
+    background: var(--janela-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+    border: var(--janela-borda); border-radius: var(--janela-raio);
+    box-shadow: inset 0 1px 0 var(--glass-hl), var(--glass-shadow);
+  }
+  .janela__lousa { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; color: var(--ink); border-radius: inherit; }
+  .janela__rolagem { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1.25rem 1.35rem 1.5rem; scrollbar-width: thin; }
+  .janela__rolagem > :first-child { padding-right: 5.6rem; }
+  .janela__acoes { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; display: flex; gap: 0.4rem; }
+  .janela__botao {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-size: 1rem; line-height: 1;
+    color: var(--ink); background: var(--glass-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-brd); box-shadow: inset 0 1px 0 var(--glass-hl), 0 4px 14px -6px rgba(0, 0, 0, 0.35);
+    transition: transform var(--dur-rapida) var(--ease-mola), border-color var(--dur-rapida);
+  }
+  .janela__botao:hover { transform: scale(1.08); border-color: var(--focus); }
+  .janela__botao[aria-pressed='true'] { background: var(--focus); color: var(--paper); }
+  .janela__bandeja { display: none; }
+
+  /* Ampliado: ocupa a tela para projetar, com letra maior. */
+  .janela--ampliada { width: 100%; max-width: none; height: 100%; max-height: none; }
+  .janela-fundo:has(.janela--ampliada) { padding: 0; }
+  .janela--ampliada .janela__rolagem { font-size: 1.22rem; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.5rem, 6vw, 6rem); }
+  .janela--ampliada .janela__rolagem :is(h2) { font-size: 2.4rem; }
+  .janela--ampliada .janela__rolagem :is(h3) { font-size: 1.6rem; }
+
+  /* Celular: a janela sobe da parte de baixo da tela. */
+  @media (max-width: 600px) {
+    .janela-fundo { padding: 0; place-items: end stretch; }
+    .janela { max-height: 94vh; max-height: 94dvh; animation-name: janela-sobe; }
+    .janela__moldura { border-radius: 18px 18px 0 0; }
+    .janela__rolagem { padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  }
+
+  @keyframes janela-entra { from { opacity: 0; transform: translateY(-18px) rotate(-0.6deg) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes janela-sobe { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes janela-sai { to { opacity: 0; transform: translateY(14px) scale(0.985); } }
+  @keyframes some { to { opacity: 0; } }
+
+  /* ================= Tema Escolar: quadro negro ================= */
+  [data-theme='escolar'] .janela__moldura {
+    padding: 14px 14px 0; border: 0; border-radius: 12px; -webkit-backdrop-filter: none; backdrop-filter: none;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.22)),
+      var(--tx-madeira) 0 0 / 420px 140px,
+      var(--madeira-clara);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 34px 70px -26px rgba(0, 0, 0, 0.65), 0 4px 10px -3px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme='escolar'] .janela__lousa {
+    border-radius: 3px;
+    background:
+      var(--tx-po-giz) 0 0 / 180px 180px,
+      radial-gradient(ellipse 40% 22% at 26% 30%, rgba(255, 255, 255, 0.055), transparent 70%),
+      radial-gradient(ellipse 36% 18% at 72% 70%, rgba(255, 255, 255, 0.045), transparent 70%),
+      linear-gradient(160deg, var(--lousa), var(--lousa-2));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), inset 0 6px 18px -6px rgba(0, 0, 0, 0.6), inset 0 -4px 12px -6px rgba(0, 0, 0, 0.45);
+  }
+  /* A rolagem esmaece nas bordas, como se o conteúdo passasse por trás da moldura. */
+  [data-theme='escolar'] .janela__rolagem {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent);
+    scrollbar-color: rgba(244, 241, 232, 0.45) transparent;
+  }
+  [data-theme='escolar'] .janela__bandeja {
+    display: block; height: 30px; margin: 0 -6px; border-radius: 0 0 8px 8px; position: relative;
+    background:
+      var(--tx-bandeja-giz) no-repeat 22px 3px / 260px 26px,
+      linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%, rgba(0, 0, 0, 0.25)),
+      var(--tx-madeira) 0 0 / 420px 140px,
+      var(--madeira-escura);
+    box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  [data-theme='escolar'] .janela__botao { background: rgba(28, 43, 37, 0.55); color: var(--giz-branco); border-color: rgba(244, 241, 232, 0.35); }
+  [data-theme='escolar'] .janela__botao[aria-pressed='true'] { background: var(--giz-amarelo); color: var(--lousa); }
+  [data-theme='escolar'] .janela--ampliada .janela__moldura { border-radius: 0; }
+  @media (max-width: 600px) {
+    [data-theme='escolar'] .janela__moldura { padding: 9px 9px 0; border-radius: 14px 14px 0 0; }
+    [data-theme='escolar'] .janela__bandeja { height: 24px; background-size: 210px 21px, auto, 420px 140px, auto; padding-bottom: env(safe-area-inset-bottom); }
+  }
+
+  /* ---------- Superfície de lousa: tokens de giz ---------- */
+  [data-theme='escolar'] .superficie-lousa {
+    --ink: var(--giz-branco);
+    --ink-2: rgba(244, 241, 232, 0.72);
+    --line: rgba(244, 241, 232, 0.26);
+    --paper: rgba(0, 0, 0, 0.14);
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-2: rgba(255, 255, 255, 0.11);
+    --focus: var(--giz-amarelo);
+    --ia: var(--giz-lilas);
+    --ia-bg: rgba(205, 184, 255, 0.1);
+    --ok: #9fe0b5;
+    --warn: var(--giz-amarelo);
+    --warn-bg: rgba(246, 226, 122, 0.12);
+    --hot: var(--giz-rosa);
+    --cold: var(--giz-azul);
+    --thermal: linear-gradient(90deg, var(--giz-azul), var(--giz-lilas), var(--giz-rosa), var(--giz-amarelo));
+    --c-fis: #ffb98f;
+    --c-geo: #b4e69c;
+    --c-his: #f2b39a;
+    --c-red: #a9c7ff;
+    --c-gl: #f5b3d2;
+    --campo-bg: rgba(255, 255, 255, 0.05);
+    --campo-borda: rgba(244, 241, 232, 0.5);
+    --campo-sombra: none;
+    --btn-fg: var(--giz-branco);
+    --btn-primario-bg: var(--giz-branco);
+    --btn-primario-fg: var(--lousa-2);
+    --btn-primario-hover: #fffdf6;
+    --btn-primario-sombra: none;
+    --marcado-bg: var(--giz-amarelo);
+    --etapa-atual-bg: var(--giz-branco);
+    --etapa-atual-fg: var(--lousa-2);
+    --cartao-bg: rgba(255, 255, 255, 0.04);
+    --cartao-borda: 2px solid rgba(244, 241, 232, 0.32);
+    --cartao-sombra: none;
+    --glass-bg: rgba(24, 38, 32, 0.78);
+    --glass-brd: rgba(244, 241, 232, 0.2);
+    --glass-hl: rgba(255, 255, 255, 0.06);
+    --shadow: none;
+    color: var(--ink);
+    text-shadow: 0 0 0.6px rgba(244, 241, 232, 0.45);
+  }
+  /* Títulos e traços com falhas de giz. */
+  [data-theme='escolar'] .superficie-lousa :is(h1, h2, h3) {
+    -webkit-mask-image: var(--tx-mascara-giz); mask-image: var(--tx-mascara-giz);
+    -webkit-mask-size: 120px; mask-size: 120px;
+  }
+  [data-theme='escolar'] .superficie-lousa hr {
+    border: 0; height: 3px; margin: 1rem 0; background: rgba(244, 241, 232, 0.6); border-radius: 2px; transform: rotate(-0.3deg);
+    -webkit-mask-image: var(--tx-mascara-giz); mask-image: var(--tx-mascara-giz);
+  }
+  [data-theme='escolar'] .superficie-lousa .btn { -webkit-mask-image: var(--tx-mascara-giz); mask-image: var(--tx-mascara-giz); -webkit-mask-size: 140px; mask-size: 140px; }
+  [data-theme='escolar'] .superficie-lousa .btn.primary { -webkit-mask-size: 220px; mask-size: 220px; }
+  [data-theme='escolar'] .superficie-lousa .input,
+  [data-theme='escolar'] .superficie-lousa .select,
+  [data-theme='escolar'] .superficie-lousa .textarea { border-width: 2px; border-radius: 6px 12px 5px 10px; color: var(--giz-branco); }
+  [data-theme='escolar'] .superficie-lousa .textarea { background-image: linear-gradient(transparent calc(var(--linha) - 1px), rgba(244, 241, 232, 0.12) calc(var(--linha) - 1px)); background-size: 100% var(--linha); padding-left: 0.75rem; }
+  [data-theme='escolar'] .superficie-lousa .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f4f1e8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  [data-theme='escolar'] .superficie-lousa input[type='checkbox'] { border-color: var(--giz-branco); }
+  [data-theme='escolar'] .superficie-lousa input[type='checkbox']:checked::after { background: var(--lousa-2); }
+  [data-theme='escolar'] .superficie-lousa .checklist li.ok > span:nth-child(2)::after { background: var(--giz-branco); }
+}

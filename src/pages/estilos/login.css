@@ -1,0 +1,56 @@
+/*
+ * PÁGINA: Entrada (escolha de perfil e senha) e escolha da frente de Português.
+ */
+@layer paginas {
+  .login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .login:has(> .faixa-stage) { grid-template-rows: auto auto 1fr; }
+  .login > * { min-width: 0; }
+  .login-hero { padding: clamp(2rem, 6vw, 4.5rem) clamp(1.2rem, 5vw, 4rem) 1.5rem; max-width: 70rem; }
+  .login-hero .tema { font-family: var(--display); font-size: clamp(2.2rem, 6.5vw, 4.6rem); line-height: 1.02; font-variation-settings: 'opsz' 144, 'SOFT' 100; font-weight: 500; margin: 0 0 1rem; max-width: 16ch; text-wrap: balance; }
+  .perfis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 0.9rem; padding: 0 clamp(1.2rem, 5vw, 4rem) 3rem; max-width: 70rem; align-content: start; }
+  .perfil-card {
+    position: relative; display: grid; gap: 0.6rem; justify-items: start; text-align: left; color: var(--ink);
+    border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg); padding: 1rem; cursor: pointer; box-shadow: var(--shadow);
+    transition: border-color var(--dur-rapida), background-color var(--dur-rapida), box-shadow var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida);
+  }
+  .perfil-card strong { font-size: 1.05rem; }
+  .perfil-card:hover:not(:disabled) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), var(--shadow); }
+  .perfil-card[aria-pressed='true'] { outline: 3px solid var(--focus); border-color: var(--focus); background: color-mix(in srgb, var(--focus) 6%, var(--surface)); }
+  .senha-box { padding: 0 clamp(1.2rem, 5vw, 4rem) 3rem; max-width: 30rem; }
+  @media (max-width: 760px) {
+    .perfis {
+      display: flex; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+      scroll-padding-left: clamp(1.2rem, 5vw, 4rem); scrollbar-width: none; padding-top: 10px; padding-bottom: 1.5rem; max-width: none;
+    }
+    .perfis::-webkit-scrollbar { display: none; }
+    .perfis > * { flex: 0 0 9.5rem; scroll-snap-align: start; }
+    .perfis::after { content: ''; flex: 0 0 0.5rem; }
+    .perfil-card[aria-pressed='true'] { outline-offset: -3px; }
+  }
+
+  /* Escolar: o tema do projeto está escrito a giz num quadro negro;
+     os perfis são crachás presos por imã. */
+  [data-theme='escolar'] .login-hero.superficie-lousa {
+    margin: clamp(1rem, 4vw, 2.5rem) clamp(0.6rem, 4vw, 4rem) 1.6rem; max-width: 64rem; border-radius: 6px;
+    padding: clamp(1.4rem, 4vw, 2.8rem);
+    border: 14px solid transparent;
+    background:
+      var(--tx-po-giz) 0 0 / 180px 180px padding-box,
+      radial-gradient(ellipse 40% 22% at 30% 30%, rgba(255, 255, 255, 0.06), transparent 70%) padding-box,
+      linear-gradient(160deg, var(--lousa), var(--lousa-2)) padding-box,
+      var(--tx-madeira) 0 0 / 420px 140px border-box,
+      var(--madeira-clara) border-box;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 6px 18px -6px rgba(0, 0, 0, 0.6), 0 26px 50px -26px rgba(0, 0, 0, 0.6);
+  }
+  [data-theme='escolar'] .login-hero .tema { font-weight: 700; font-size: clamp(2.1rem, 6vw, 4.2rem); line-height: 1.08; -webkit-mask-image: var(--tx-mascara-giz); mask-image: var(--tx-mascara-giz); -webkit-mask-size: 160px; mask-size: 160px; }
+  [data-theme='escolar'] .login-hero h1 { color: var(--giz-amarelo); }
+  [data-theme='escolar'] .perfil-card { border: 0; border-radius: 6px; box-shadow: var(--sombra-2); padding-top: 1.2rem; }
+  [data-theme='escolar'] .perfil-card::before {
+    content: ''; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), transparent 40%), var(--c, var(--caneta-azul));
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme='escolar'] .perfil-card strong { font-family: var(--font-hand); font-size: 1.3rem; }
+  [data-theme='escolar'] .perfil-card:hover:not(:disabled) { transform: translateY(-3px) rotate(-0.8deg); box-shadow: var(--sombra-levantado); }
+  [data-theme='escolar'] .perfil-card[aria-pressed='true'] { outline: 3px solid var(--caneta-azul); outline-offset: 3px; transform: translateY(-2px); }
+}

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { DiscId, Momento } from '../data/tipos';
 import { caixinha } from '../data/caixinhas';
-import { Escolha } from './Escolha';
+import { Escolha } from '../design-system';
 import { AJUDA_METODOLOGIA } from '../data/ajudas';
 import { ESPACOS, METODOLOGIAS, RECURSOS, metodologia } from '../data/metodologias';
 import { SEMANAS, fmt } from '../data/calendario';
 import { disc } from '../data/base';
 import { aulaAtual, aulaChave, aulaPronta, caixinhasNaSemana, useStore } from '../store/store';
 import type { AulaEstado } from '../store/tipos';
-import { Barra, DiscTag, Fontes, Modal, SeloOrigem } from './ui';
+import { Barra, DiscTag, Fontes, Modal, SeloOrigem } from '../design-system';
 
 export function AulaEditor({ d, bim, sem, n, somenteLeitura, onFechar }: { d: DiscId; bim: number; sem: number; n: number; somenteLeitura?: boolean; onFechar: () => void }) {
   const s = useStore();

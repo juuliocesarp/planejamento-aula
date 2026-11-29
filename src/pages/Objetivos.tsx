@@ -2,7 +2,7 @@ import { useStore } from '../store/store';
 import { SUG_DISC, SUG_PROJETO } from '../data/sugestoes';
 import { disc } from '../data/base';
 import { Votacao } from '../components/Votacao';
-import { VerSugestao } from '../components/ui';
+import { VerSugestao } from '../design-system';
 
 export function Objetivos() {
   const s = useStore();

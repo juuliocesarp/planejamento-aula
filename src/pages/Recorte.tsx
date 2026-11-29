@@ -4,7 +4,7 @@ import { BIMESTRES, fmt } from '../data/calendario';
 import { placementsDoModo, useStore } from '../store/store';
 import type { Modo } from '../store/tipos';
 import type { Tela } from '../App';
-import { DiscTag } from '../components/ui';
+import { DiscTag } from '../design-system';
 
 const MODOS: { id: Modo; nome: string; resumo: string; acontece: string[]; voce: string; paraQuem: string }[] = [
   {
