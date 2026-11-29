@@ -11,14 +11,14 @@
     --ink: #2e3035;
     --ink-2: #6b6e76;
     --line: #dcdee2;
-    --c-fis: #c4612f;
+    --c-fis: #a95321; /* contraste AA como texto */
     --c-geo: #4d7a3c;
     --c-his: #96573c;
     --c-red: #3b64a8;
     --c-gl: #8b3f6c;
     --accent: #5b6170;
     --on-accent: #ffffff;
-    --ia: #6a6c86;
+    --ia: #63657f;
     --ia-bg: #f0f0f4;
     --ok: #3f7d58;
     --warn: #9a5a1e;

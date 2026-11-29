@@ -1,14 +1,26 @@
 import { P, STAGE } from './ambiente';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { PERFIS, PROJETO, disc, type PerfilId } from './data/base';
 import { useStore } from './store/store';
-import { Avatar, DiscTag, MODOS, TEMAS, useCamada, type ModoId, type TemaId } from './design-system';
+import { Avatar, DiscTag, MODOS, TEMAS, useCamada, usePreferenciasVisuais, type PreferenciasVisuais } from './design-system';
 import { Recorte } from './pages/Recorte';
 import { Objetivos } from './pages/Objetivos';
 import { Conteudos } from './pages/Conteudos';
 import { Avaliacao } from './pages/Avaliacao';
 import { Justificativa } from './pages/Justificativa';
-import { Documento, DocumentoImpressao, type PedidoDoc } from './pages/Documento';
+import { Documento } from './pages/Documento';
+import type { PedidoDoc } from './pages/pedido';
+
+// Carregados só quando usados: o documento para imprimir e a documentação do design system.
+const DocumentoImpressao = lazy(() => import('./pages/DocumentoImpressao'));
+const PaginaDS = lazy(() => import('./design-system/documentacao/PaginaDS'));
+const Carregando = ({ texto }: { texto: string }) => (
+  <p className="carregando" role="status">
+    {texto}
+  </p>
+);
+/** #ds e #ds/... abrem a documentação do design system. */
+const ehDocumentacao = (t: string) => t === 'ds' || t.startsWith('ds/');
 import { VisaoGeral } from './pages/VisaoGeral';
 
 export type Tela = 'recorte' | 'objetivos' | 'conteudos' | 'avaliacao' | 'justificativa' | 'documento' | 'visao';
@@ -22,37 +34,10 @@ const ETAPAS: { id: Tela; nome: string; curto: string }[] = [
   { id: 'documento', nome: 'Revisar e gerar documento', curto: 'Documento' },
 ];
 
-/**
- * Tema e modo escolhidos neste navegador.
- * O tema Escolar passou a ser o padrão. Antes dele, o padrão era Revista e ficava
- * salvo mesmo sem escolha; por isso só "Sóbrio" é tratado como escolha explícita.
- */
-function temaInicial(): TemaId {
-  const salvo = localStorage.getItem(P + 'tema-v2');
-  if (salvo && TEMAS.some((t) => t.id === salvo)) return salvo as TemaId;
-  return localStorage.getItem(P + 'revista-tema') === 'sobrio' ? 'sobrio' : 'escolar';
-}
-
-function usePreferenciasVisuais() {
-  const [tema, setTema] = useState<TemaId>(temaInicial);
-  const [modo, setModo] = useState<ModoId>(() => (localStorage.getItem(P + 'revista-modo') as ModoId) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  useEffect(() => {
-    document.documentElement.dataset.theme = tema;
-    document.documentElement.dataset.mode = modo;
-    try {
-      localStorage.setItem(P + 'tema-v2', tema);
-      localStorage.setItem(P + 'revista-modo', modo);
-    } catch {
-      /* sem armazenamento */
-    }
-  }, [tema, modo]);
-  return { tema, setTema, modo, setModo };
-}
-
 export default function App() {
-  const vis = usePreferenciasVisuais();
+  const vis = usePreferenciasVisuais(P);
   const s = useStore();
-  const [tela, setTela] = useState<Tela>(() => (location.hash.slice(1) as Tela) || 'conteudos');
+  const [tela, setTela] = useState<string>(() => location.hash.slice(1) || 'conteudos');
   const [doc, setDoc] = useState<PedidoDoc | null>(null);
 
   // A cor da disciplina de quem está usando vira a cor de destaque do tema Sóbrio.
@@ -60,7 +45,7 @@ export default function App() {
     document.documentElement.dataset.disc = s.minhaDisc ?? '';
   }, [s.minhaDisc]);
   useEffect(() => {
-    const f = () => setTela((location.hash.slice(1) as Tela) || 'conteudos');
+    const f = () => setTela(location.hash.slice(1) || 'conteudos');
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);
@@ -74,14 +59,26 @@ export default function App() {
     scrollTo({ top: 0 });
   };
 
+  // A documentação abre com ou sem login.
+  if (ehDocumentacao(tela))
+    return (
+      <Suspense fallback={<Carregando texto="Abrindo a documentação…" />}>
+        <PaginaDS rota={tela} vis={vis} logado={!!s.perfil && !!s.minhaDisc} />
+      </Suspense>
+    );
   if (!s.perfil) return <Login />;
-  if (s.carregando) return <p style={{ padding: '2rem' }}>Carregando o planejamento…</p>;
+  if (s.carregando) return <Carregando texto="Carregando o planejamento…" />;
   if (!s.minhaDisc) return <EscolhaFrente />;
-  if (doc) return <DocumentoImpressao pedido={doc} onVoltar={() => setDoc(null)} />;
+  if (doc)
+    return (
+      <Suspense fallback={<Carregando texto="Montando o documento…" />}>
+        <DocumentoImpressao pedido={doc} onVoltar={() => setDoc(null)} />
+      </Suspense>
+    );
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar vidro-atras">
         <div className="topbar-in">
           <div className="marca">
             Revista
@@ -201,6 +198,9 @@ function Login() {
             </div>
           </form>
         )}
+        <p className="login-rodape small">
+          <a href="#ds">Design system e documentação</a>
+        </p>
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ function EscolhaFrente() {
   );
 }
 
-function MenuPerfil({ tema, setTema, modo, setModo }: ReturnType<typeof usePreferenciasVisuais>) {
+function MenuPerfil({ tema, setTema, modo, setModo }: PreferenciasVisuais) {
   const s = useStore();
   const [aberto, setAberto] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -285,6 +285,9 @@ function MenuPerfil({ tema, setTema, modo, setModo }: ReturnType<typeof usePrefe
               ))}
             </div>
           </div>
+          <a className="btn sm ghost" href="#ds" onClick={() => setAberto(false)}>
+            Design system e documentação
+          </a>
           <button className="btn sm" onClick={() => s.sair()}>
             Sair e trocar de perfil
           </button>

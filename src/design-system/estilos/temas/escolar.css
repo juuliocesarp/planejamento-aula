@@ -93,7 +93,7 @@
     --ok: var(--caneta-verde);
     --warn: #7a4f00;
     --warn-bg: #fff3b8;
-    --c-fis: #d2601a;
+    --c-fis: #b4511a;              /* escurecido p/ contraste AA como texto (5,1:1 no branco) */
     --c-geo: #2f7d32;
     --c-his: #9c4527;
     --c-red: #1f4e9c;

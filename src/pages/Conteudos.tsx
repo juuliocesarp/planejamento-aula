@@ -209,7 +209,7 @@ export function Conteudos() {
         })}
       </div>
 
-      <div className="barra-ferramentas">
+      <div className="barra-ferramentas vidro-atras">
         <button className="btn sm esconde-mobile" onClick={() => (setRecolhida(!recolhida), gravarLocal('estante-recolhida', !recolhida))} disabled={!comEstante}>
           {recolhida ? 'Mostrar estante' : 'Recolher estante'}
         </button>
@@ -218,7 +218,7 @@ export function Conteudos() {
         </button>
         <details style={{ position: 'relative' }}>
           <summary className="btn sm">Ver outras disciplinas {sobrepor.length ? `(${sobrepor.length})` : ''}</summary>
-          <div className="menu-pop" style={{ left: 0, right: 'auto' }}>
+          <div className="menu-pop">
             <span className="small muted">Mostra, em cada semana, o que os colegas planejaram.</span>
             {outras.map((o) => (
               <label key={o.id} className="row">

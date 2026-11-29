@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python (testes de ponta a ponta)
+__pycache__/
+*.pyc

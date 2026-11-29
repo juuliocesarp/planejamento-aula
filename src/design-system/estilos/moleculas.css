@@ -5,6 +5,18 @@
  */
 @layer moleculas {
   /* ---------- Vidro: aparência comum dos elementos de sistema ---------- */
+  /* Vidro "por trás": o desfoque fica num pseudo-elemento.
+     Use em barras que contêm menus ou elementos fixos. Um backdrop-filter no próprio
+     elemento o tornaria a "raiz do fundo" (os menus de vidro dentro dele não
+     desfocariam a página, só a barra) e o bloco de contenção dos filhos fixos
+     (a barra de etapas do celular ficava presa dentro do topo). O elemento precisa
+     ter position (sticky, fixed, relative…). */
+  .vidro-atras { isolation: isolate; }
+  .vidro-atras::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  }
+
   .vidro, .menu-pop, .fonte-tip, .toast, .escolha-pop, .escolha-folha {
     background: var(--glass-bg);
     -webkit-backdrop-filter: var(--glass-blur);

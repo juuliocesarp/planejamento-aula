@@ -4,9 +4,9 @@
  */
 @layer organismos {
   /* ---------- Barra do topo ---------- */
+  /* Vidro pelo utilitário .vidro-atras (ver moleculas.css) */
   .topbar {
     position: sticky; top: 0; z-index: var(--z-topo);
-    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--glass-brd); box-shadow: inset 0 -1px 0 var(--glass-hl);
   }
   .topbar-in { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem var(--margem-pagina); max-width: var(--largura-max); margin: 0 auto; }
@@ -30,11 +30,9 @@
   [data-theme='escolar'] .etapa:hover:not([aria-current='step']) { background: color-mix(in srgb, var(--surface) 70%, transparent); }
 
   /* Celular: as etapas viram uma barra fixa de vidro na parte de baixo.
-     Atenção: um backdrop-filter na barra do topo prenderia essa barra fixa dentro
-     dela (o filtro cria um novo bloco de contenção). Por isso, no celular, a barra
-     do topo usa um fundo quase opaco sem desfoque. */
+     Ela é filha do topo; funciona porque o vidro do topo está num pseudo-elemento
+     (.vidro-atras), e não num backdrop-filter do próprio topo. */
   @media (max-width: 760px) {
-    .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--surface) 94%, transparent); }
     .etapa .curto { display: inline; }
     .etapas {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: var(--z-topo); margin: 0;

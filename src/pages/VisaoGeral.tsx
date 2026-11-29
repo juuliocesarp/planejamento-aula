@@ -13,7 +13,7 @@ import { Apresentacao, DiscTag, Modal, fmtN, type Slide } from '../design-system
 import { formaAvaliacao, metodologia } from '../data/metodologias';
 import { AulaEditor } from '../components/AulaEditor';
 import { ListaSemanas } from './Conteudos';
-import type { PedidoDoc } from './Documento';
+import type { PedidoDoc } from './pedido';
 import { itensDisciplina, itensProjeto, percentual } from '../store/progresso';
 
 type Vista = 'tabela' | 'semana';

@@ -33,8 +33,8 @@
   .barra-ferramentas {
     display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.8rem; padding: 0.45rem 0.55rem;
     position: sticky; top: 7.35rem; z-index: var(--z-barra); border-radius: var(--r-lg);
-    background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-brd); box-shadow: inset 0 1px 0 var(--glass-hl), var(--sombra-1);
+    /* vidro por .vidro-atras: o menu "Ver outras disciplinas" fica fixo na tela no celular */
   }
   .barra-ferramentas details .menu-pop { left: 0; right: auto; }
   @media (max-width: 760px) {

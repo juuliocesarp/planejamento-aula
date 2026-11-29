@@ -108,7 +108,6 @@ export function AulaEditor({ d, bim, sem, n, somenteLeitura, onFechar }: { d: Di
               valor={a.metodologia}
               opcoes={METODOLOGIAS.map((m) => ({ id: m.id, nome: m.nome, detalhe: m.matriz }))}
               ajudas={AJUDA_METODOLOGIA}
-              disc={d}
               onEscolher={(id) => (id === a.metodologia ? undefined : a.momentos.length ? setTrocar(id) : aplicarMetodologia(id))}
             />
           </div>

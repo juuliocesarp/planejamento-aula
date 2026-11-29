@@ -13,7 +13,8 @@
 
   /* Definição de uma forma de avaliação: a primeira linha à vista, prós e contras ao abrir. */
   .definicao { margin: 0; }
-  .definicao summary { cursor: pointer; list-style-position: outside; margin-left: 1rem; }
-  .definicao summary::marker { color: var(--ink-2); }
+  .definicao summary { cursor: pointer; padding-left: 1rem; position: relative; }
+  .definicao summary::before { content: '▸'; position: absolute; left: 0; color: var(--ink-2); transition: transform var(--dur-rapida); }
+  .definicao[open] summary::before { transform: rotate(90deg); }
   .definicao p { margin: 0.3rem 0 0 1rem; }
 }

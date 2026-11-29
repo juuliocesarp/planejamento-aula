@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { DiscId } from '../../data/tipos';
 import type { Ajuda } from '../../data/ajudas';
-import { LeitorRevista } from '../organismos/LeitorRevista';
+import { LeitorRevista } from '../organismos/sobDemanda';
 import type { EdicaoId } from '../../data/revistaPedagogica';
 import { useCamada } from '../comportamentos/camadas';
 
@@ -25,7 +24,6 @@ export function Escolha({
   onEscolher,
   placeholder = 'Escolha uma opção',
   disabled,
-
   revista,
 }: {
   rotulo: string;
@@ -35,7 +33,6 @@ export function Escolha({
   onEscolher: (id: string) => void;
   placeholder?: string;
   disabled?: boolean;
-  disc?: DiscId;
   /** Edição da revista aberta pelo botão "?" (metodologias ou avaliação). */
   revista: EdicaoId;
 }) {

@@ -15,9 +15,10 @@ export { Avatar, DiscTag, Ima } from './atomos/Identidade';
 export { Fontes, Fonte, SeloOrigem, AvisoIA, VerSugestao, Barra, fmtN } from './moleculas/Informacao';
 export { Escolha, type OpcaoEscolha } from './moleculas/Escolha';
 export { Quadro, Modal, type QuadroProps, type TamanhoQuadro } from './organismos/Quadro';
-export { LeitorRevista } from './organismos/LeitorRevista';
-export { Ilustracao } from './organismos/Ilustracao';
-export { Apresentacao, type Slide } from './organismos/Apresentacao';
+// Leitor em revista e apresentação são carregados sob demanda (ver organismos/sobDemanda.tsx).
+export { LeitorRevista, Apresentacao } from './organismos/sobDemanda';
+export type { Slide } from './organismos/Apresentacao';
 export { useCamada, movimentoReduzido } from './comportamentos/camadas';
 export { useFocoPreso } from './comportamentos/foco';
+export { usePreferenciasVisuais, type PreferenciasVisuais } from './comportamentos/preferencias';
 export { TEMAS, MODOS, type TemaId, type ModoId } from './temas';

@@ -15,9 +15,9 @@ import './design-system/estilos/index.css';
 import './pages/estilos/index.css';
 import App from './App';
 import { STAGE } from './ambiente';
+import { StoreProvider } from './store/store';
 
 if (STAGE) document.title = '[TESTE] ' + document.title;
-import { StoreProvider } from './store/store';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

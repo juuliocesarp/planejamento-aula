@@ -40,6 +40,9 @@
   .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
   /* minmax(0, 1fr): sem isso a coluna da grade cresce até a largura natural de um <select> longo */
+  /* Enquanto uma parte carregada sob demanda chega */
+  .carregando { padding: 2rem var(--margem-pagina); color: var(--ink-2); }
+  .abrindo-camada { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: var(--z-apresentacao); padding: 0.7rem 1.2rem; border-radius: 14px; animation: aparece var(--dur-media) var(--ease-saida) 120ms both; }
   .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .spacer { flex: 1; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,248 @@
+/*
+ * Página do design system (#ds).
+ *
+ * Estrutura: topo de vidro · índice lateral · folha de conteúdo · "nesta página".
+ *   ≥ 1280 px  três colunas
+ *   ≥ 1100 px  índice + conteúdo
+ *   < 1100 px  índice vira gaveta
+ *   ≤ 760 px   barra de navegação de vidro embaixo (anterior · índice · próxima)
+ *
+ * Este CSS só é baixado quando alguém abre a documentação.
+ */
+@layer paginas {
+  .ds { min-height: 100dvh; }
+  .ds-pular { position: fixed; left: 1rem; top: 0.5rem; z-index: 100; transform: translateY(-300%); padding: 0.5rem 0.9rem; background: var(--surface); border: 2px solid var(--focus); border-radius: var(--r-sm); }
+  .ds-pular:focus { transform: none; }
+
+  /* ---------- Topo ---------- */
+  .ds-topo {
+    position: sticky; top: 0; z-index: var(--z-topo);
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.55rem var(--margem-pagina);
+    border-bottom: 1px solid var(--glass-brd); box-shadow: inset 0 -1px 0 var(--glass-hl);
+  }
+  .ds-marca { font-family: var(--display); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .ds-marca span { font-family: var(--body); font-weight: 400; font-size: 0.85rem; color: var(--ink-2); margin-left: 0.3rem; }
+  .ds-botao-indice { display: none; }
+
+  /* ---------- Busca ---------- */
+  .ds-busca { position: relative; flex: 1; max-width: 28rem; margin-left: auto; }
+  .ds-busca .input { min-height: 2.4rem; padding-right: 2.2rem; }
+  .ds-busca__atalho {
+    position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%);
+    font: 0.75rem var(--mono); color: var(--ink-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.35rem; pointer-events: none;
+  }
+  .ds-busca:focus-within .ds-busca__atalho { display: none; }
+  .ds-busca__resultados {
+    position: absolute; top: calc(100% + 0.4rem); left: 0; right: 0; z-index: var(--z-gaveta);
+    max-height: min(70vh, 32rem); overflow: auto; padding: 0.35rem; border-radius: var(--r-lg); display: grid; gap: 0.1rem;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+  }
+  .ds-busca__resultados > p { margin: 0.5rem; }
+  .ds-resultado { display: grid; gap: 0.1rem; padding: 0.55rem 0.7rem; border-radius: var(--r-sm); cursor: pointer; }
+  .ds-resultado[aria-selected='true'] { background: color-mix(in srgb, var(--focus) 13%, transparent); }
+  .ds-resultado strong { font-weight: 600; }
+
+  /* ---------- Aparência ---------- */
+  .ds-aparencia { position: relative; }
+  .ds-aparencia__pop { position: absolute; right: 0; top: calc(100% + 0.5rem); width: min(20rem, 92vw); padding: 1rem; display: grid; gap: 0.9rem; border-radius: var(--r-lg); z-index: var(--z-gaveta); }
+
+  /* ---------- Corpo em colunas ---------- */
+  .ds-corpo {
+    max-width: var(--largura-max); margin: 0 auto; padding: 1.4rem var(--margem-pagina) 4rem;
+    display: grid; grid-template-columns: 16rem minmax(0, 1fr) 13rem; gap: 2rem; align-items: start;
+  }
+
+  /* ---------- Índice lateral ---------- */
+  .ds-lateral {
+    position: sticky; top: 4.6rem; max-height: calc(100dvh - 5.6rem); overflow: auto; overscroll-behavior: contain;
+    padding: 0.4rem 0.4rem 1rem; scrollbar-width: thin;
+  }
+  .ds-grupo { margin-top: 0.9rem; }
+  .ds-grupo:first-of-type { margin-top: 0; }
+  .ds-grupo__nome { margin: 0 0 0.25rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--ink-2); letter-spacing: 0.01em; }
+  .ds-lateral ul, .ds-nesta ul { list-style: none; margin: 0; padding: 0; }
+  .ds-lateral a {
+    display: block; padding: 0.38rem 0.6rem; border-radius: var(--r-sm); color: var(--ink-2); text-decoration: none; font-size: 0.94rem;
+    transition: background-color var(--dur-rapida), color var(--dur-rapida);
+  }
+  .ds-lateral a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .ds-lateral a[aria-current='page'] { color: var(--ink); font-weight: 700; background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  [data-theme='escolar'] .ds-lateral a[aria-current='page'] {
+    background: linear-gradient(transparent 52%, color-mix(in srgb, var(--marca-texto) 85%, transparent) 52%, color-mix(in srgb, var(--marca-texto) 85%, transparent) 90%, transparent 90%);
+  }
+  [data-theme='escolar'][data-mode='dark'] .ds-lateral a[aria-current='page'] { background: color-mix(in srgb, var(--focus) 18%, transparent); }
+  .ds-lateral__cab {
+    position: sticky; top: -1rem; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+    margin: -1rem -0.6rem 0.6rem; padding: 0.9rem 0.6rem 0.6rem 1.2rem; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .ds-veu { position: fixed; inset: 0; z-index: calc(var(--z-gaveta) - 1); background: rgba(10, 14, 20, 0.38); animation: aparece var(--dur-rapida) var(--ease-saida); }
+
+  /* ---------- Conteúdo ---------- */
+  .ds-conteudo { min-width: 0; }
+  .ds-trilha { margin: 0 0 0.6rem; font-size: 0.88rem; color: var(--ink-2); }
+  .ds-trilha a { color: inherit; }
+  .ds-folha {
+    background: var(--surface); border: var(--cartao-borda); border-radius: var(--cartao-raio); box-shadow: var(--cartao-sombra);
+    padding: clamp(1.1rem, 4vw, 2.6rem) clamp(1.1rem, 4.5vw, 3.2rem);
+    font-size: 1.02rem; line-height: 1.65;
+  }
+  /* Folha de caderno: linha da margem, como papel de escola */
+  [data-theme='escolar'] .ds-folha {
+    padding-left: clamp(1.6rem, 6vw, 4.4rem);
+    background:
+      linear-gradient(90deg, transparent clamp(1rem, 4.4vw, 3.3rem), color-mix(in srgb, var(--caneta-vermelha) 40%, transparent) 0, color-mix(in srgb, var(--caneta-vermelha) 40%, transparent) calc(clamp(1rem, 4.4vw, 3.3rem) + 1.5px), transparent 0),
+      var(--surface);
+  }
+  .ds-folha > * { max-width: 72ch; }
+  .ds-folha > .ds-exemplo, .ds-folha > .ds-tabela, .ds-folha > .ds-codigo, .ds-folha > .ds-par { max-width: none; }
+  .ds-folha :is(h1, h2, h3, h4) { scroll-margin-top: 5.2rem; }
+  .ds-h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; margin: 0 0 0.6rem; outline: none; }
+  .ds-titulo { position: relative; }
+  .ds-folha h2.ds-titulo { margin: 2.6rem 0 0.6rem; font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+  .ds-folha h3.ds-titulo { margin: 1.8rem 0 0.4rem; font-size: 1.2rem; }
+  .ds-folha h4.ds-titulo { margin: 1.4rem 0 0.3rem; font-size: 1.02rem; }
+  .ds-ancora { margin-left: 0.45rem; color: var(--ink-2); text-decoration: none; opacity: 0; font-family: var(--body); font-weight: 400; transition: opacity var(--dur-rapida); }
+  .ds-titulo:hover .ds-ancora, .ds-ancora:focus-visible { opacity: 1; }
+  @media (hover: none) { .ds-ancora { opacity: 0.45; } }
+  .ds-folha p, .ds-folha li { overflow-wrap: anywhere; }
+  .ds-folha ul, .ds-folha ol { padding-left: 1.3rem; }
+  .ds-folha li + li { margin-top: 0.25rem; }
+  .ds-folha ul:has(> .ds-tarefa) { list-style: none; padding-left: 0.2rem; }
+  .ds-tarefa__caixa { margin-right: 0.5rem; color: var(--ink-2); }
+  .ds-folha a { color: var(--focus); text-underline-offset: 0.18em; }
+  .ds-folha :not(pre) > code {
+    font: 0.86em var(--mono); background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 0.08em 0.36em; border-radius: 4px; overflow-wrap: anywhere;
+  }
+  .ds-folha hr { border: 0; border-top: 1px dashed var(--line); margin: 2rem 0; }
+
+  /* Tabelas */
+  .ds-tabela { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--line); border-radius: var(--r-sm); }
+  .ds-tabela table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.45; }
+  .ds-tabela th, .ds-tabela td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+  .ds-tabela th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+  .ds-tabela tr:last-child td { border-bottom: 0; }
+  .ds-tabela :is(th, td):first-child { min-width: 10rem; }
+  .ds-tabela td code { white-space: nowrap; }
+
+  /* Código: no tema Escolar, giz na lousa */
+  .ds-codigo, .ds-exemplo__codigo { margin: 1.2rem 0; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); color: var(--ink); }
+  [data-theme='escolar'] :is(.ds-codigo, .ds-exemplo__codigo) { background: var(--tx-po-giz), var(--lousa); color: var(--giz-branco); }
+  .ds-codigo__barra { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0.5rem 0.35rem 0.9rem; font: 0.78rem var(--mono); opacity: 0.85; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .ds-codigo__copiar { background: transparent; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 6px; padding: 0.2rem 0.6rem; cursor: pointer; min-height: 1.9rem; }
+  .ds-codigo__copiar:hover { border-color: currentColor; }
+  .ds-codigo pre, .ds-exemplo__codigo { margin: 0; padding: 0.9rem 1rem; overflow: auto; font: 0.86rem/1.55 var(--mono); tab-size: 2; }
+  .ds-exemplo__codigo { margin: 0.4rem 0 0; }
+
+  /* Avisos (Faça, Evite, Nota, Atenção) */
+  .ds-aviso { --tom: var(--focus); position: relative; margin: 1.2rem 0; padding: 0.75rem 1rem 0.75rem 3rem; border-left: 4px solid var(--tom); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: color-mix(in srgb, var(--tom) 8%, var(--surface)); }
+  .ds-aviso > div > :first-child { margin-top: 0; }
+  .ds-aviso > div > :last-child { margin-bottom: 0; }
+  .ds-aviso__icone { position: absolute; left: 0.8rem; top: 0.85rem; width: 1.45rem; height: 1.45rem; display: grid; place-items: center; border-radius: 50%; background: var(--tom); color: var(--surface); font: 700 0.85rem/1 var(--body); }
+  .ds-aviso--faca { --tom: var(--ok); }
+  .ds-aviso--evite { --tom: var(--hot); }
+  .ds-aviso--atencao { --tom: var(--warn); background: var(--warn-bg); }
+  .ds-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .ds-par .ds-aviso { margin: 0; }
+
+  /* ---------- Exemplos vivos ---------- */
+  .ds-exemplo { margin: 1.6rem 0; }
+  .ds-palco {
+    padding: clamp(1rem, 3vw, 1.6rem); border-radius: var(--r-lg); border: 1px solid var(--line); color: var(--ink);
+    background: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--paper);
+    font-size: 1rem; line-height: 1.55; overflow-x: auto;
+  }
+  [data-theme='escolar'] .ds-palco { background: radial-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--board); box-shadow: inset 0 0 0 4px var(--surface-2); }
+  .ds-exemplo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.45rem 0.2rem 0; font-size: 0.88rem; color: var(--ink-2); }
+
+  .ds-grade-amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.7rem; }
+  .ds-amostra { display: grid; gap: 0.15rem; align-content: start; padding: 0.55rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 0.86rem; }
+  .ds-amostra__cor { height: 2.8rem; border-radius: 6px; margin-bottom: 0.25rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+  .ds-amostra__valor, .ds-mono { font: 0.75rem var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+  .ds-lousa-mini { padding: 1rem; border-radius: 10px; background: var(--tx-po-giz), var(--lousa); border: 8px solid var(--madeira-escura); }
+  .ds-lousa-mini .ds-amostra { background: transparent; border-color: rgba(255, 255, 255, 0.22); color: var(--giz-branco); }
+  .ds-lousa-mini .ds-amostra :is(.muted, .ds-amostra__valor) { color: rgba(244, 241, 232, 0.75); }
+  .ds-token-linha { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .ds-token-linha > code { min-width: 8.5rem; font: 0.8rem var(--mono); color: var(--ink-2); }
+  .ds-escala { display: grid; gap: 0.5rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); }
+  .ds-barra-espaco { display: inline-block; height: 0.9rem; background: var(--focus); border-radius: 2px; }
+  .ds-grade-formas { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; }
+  .ds-forma { min-height: 6rem; display: grid; place-content: center; text-align: center; gap: 0.2rem; padding: 0.8rem; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 0.86rem; }
+  .ds-forma code { font: 0.78rem var(--mono); }
+  .ds-forma--papel { border: 0; border-radius: var(--r-sm); }
+  .ds-pegavel { cursor: grab; touch-action: none; transition: transform var(--dur-media) var(--ease-mola), box-shadow var(--dur-media) var(--ease-saida); }
+  .ds-pegavel.pegando { cursor: grabbing; transform: translateY(-6px) rotate(-3deg) scale(1.05); box-shadow: var(--sombra-levantado); }
+  .ds-textura { color: #1d1d1d; min-height: 5.5rem; }
+  .ds-textura :is(code, span) { background: rgba(255, 255, 255, 0.85); border-radius: 4px; padding: 0 0.3rem; justify-self: center; }
+  .ds-trilho { display: grid; grid-template-columns: minmax(6rem, 1fr) auto; column-gap: 1rem; align-items: center; }
+  .ds-trilho > .small { grid-column: 2; }
+  .ds-trilho > code { font: 0.8rem var(--mono); }
+  .ds-pista { grid-row: span 2; container-type: inline-size; height: 1.6rem; border-bottom: 2px dashed var(--line); position: relative; }
+  .ds-bola { position: absolute; left: 0; top: 0.2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--focus); }
+  .ds-bola.anda { animation-name: ds-anda; animation-fill-mode: forwards; }
+  @keyframes ds-anda { to { transform: translateX(calc(100cqw - 1.2rem)); } }
+  .ds-cartao-ima { position: relative; display: grid; gap: 0.1rem; padding: 0.9rem 1rem 0.7rem; background: var(--surface); box-shadow: var(--sombra-1); border-radius: 3px; }
+  .ds-etapas-demo { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.4rem; border-radius: 14px; }
+  .ds-arrastar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.8rem; }
+  .ds-alvo { min-height: 8.5rem; align-content: start; }
+
+  /* ---------- Nesta página ---------- */
+  .ds-nesta { position: sticky; top: 4.6rem; max-height: calc(100dvh - 5.6rem); overflow: auto; font-size: 0.88rem; padding-top: 2rem; }
+  .ds-nesta a { display: block; padding: 0.25rem 0 0.25rem 0.75rem; color: var(--ink-2); text-decoration: none; border-left: 2px solid var(--line); line-height: 1.35; }
+  .ds-nesta .sub a { padding-left: 1.4rem; }
+  .ds-nesta a:hover { color: var(--ink); }
+  .ds-nesta a[aria-current='location'] { color: var(--ink); font-weight: 700; border-left-color: var(--focus); }
+
+  /* ---------- Anterior / próxima ---------- */
+  .ds-vizinhas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.6rem; }
+  .ds-vizinha {
+    display: grid; gap: 0.15rem; padding: 0.9rem 1.1rem; border-radius: var(--r-lg); text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); transition: transform var(--dur-media) var(--ease-mola), box-shadow var(--dur-media);
+  }
+  .ds-vizinha small { color: var(--ink-2); }
+  .ds-vizinha--prox { text-align: right; grid-column: 2; }
+  @media (hover: hover) { .ds-vizinha:hover { transform: translateY(-2px); box-shadow: var(--sombra-2); border-color: var(--ink-2); } }
+  .ds-origem { margin-top: 1.2rem; }
+
+  .ds-barra-movel { display: none; }
+
+  /* ---------- Telas menores ---------- */
+  @media (max-width: 1279px) {
+    .ds-corpo { grid-template-columns: 15rem minmax(0, 1fr); }
+    .ds-nesta { display: none; }
+  }
+  @media (max-width: 1099px) {
+    .ds-corpo { grid-template-columns: minmax(0, 1fr); }
+    .ds-botao-indice { display: inline-flex; }
+    .ds-lateral {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-gaveta); width: min(86vw, 21rem); max-height: none;
+      padding: 1rem 0.6rem 2rem; border-radius: 0 18px 18px 0;
+      background: color-mix(in srgb, var(--surface) 86%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border-right: 1px solid var(--glass-brd); box-shadow: var(--glass-shadow);
+      transform: translateX(-105%); visibility: hidden; transition: transform var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-media);
+    }
+    .ds-lateral.aberta { transform: none; visibility: visible; transition: transform var(--dur-media) var(--ease-saida); }
+  }
+  @media (max-width: 760px) {
+    .ds-topo { flex-wrap: wrap; gap: 0.5rem; padding-block: 0.45rem; }
+    .ds-botao-indice { display: none; }
+    .ds-marca span { display: none; }
+    .ds-busca { order: 5; flex-basis: 100%; max-width: none; margin: 0; }
+    .ds-busca__atalho { display: none; }
+    .ds-aparencia { margin-left: auto; }
+    .ds-corpo { padding-bottom: 6.5rem; }
+    .ds-vizinhas { grid-template-columns: 1fr; }
+    .ds-vizinha--prox { grid-column: 1; }
+    .ds-barra-movel {
+      position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(0.6rem + env(safe-area-inset-bottom)); z-index: var(--z-topo);
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem; align-items: center; padding: 0.45rem; border-radius: 18px;
+    }
+    .ds-barra-movel > a:first-child { justify-self: start; }
+    .ds-barra-movel > :last-child { justify-self: end; }
+    .ds-barra-movel .btn { min-height: 2.75rem; }
+  }
+  @media print {
+    .ds-topo, .ds-lateral, .ds-nesta, .ds-barra-movel, .ds-vizinhas { display: none; }
+    .ds-corpo { display: block; }
+  }
+}

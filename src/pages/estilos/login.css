@@ -17,6 +17,8 @@
   .perfil-card:hover:not(:disabled) { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), var(--shadow); }
   .perfil-card[aria-pressed='true'] { outline: 3px solid var(--focus); border-color: var(--focus); background: color-mix(in srgb, var(--focus) 6%, var(--surface)); }
   .senha-box { padding: 0 clamp(1.2rem, 5vw, 4rem) 3rem; max-width: 30rem; }
+  .login-rodape { padding: 0 clamp(1.2rem, 5vw, 4rem) 2rem; margin: 0; }
+  .login-rodape a { color: var(--ink-2); }
   @media (max-width: 760px) {
     .perfis {
       display: flex; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;

@@ -126,17 +126,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Atualiza o que os colegas fizeram: ao voltar para a aba e a cada 45 s.
+  // Ao sair da aba (trocar de app no celular, fechar, minimizar), salva na hora o
+  // que estiver pendente: no celular o "beforeunload" muitas vezes não dispara.
   useEffect(() => {
     if (!st.perfil) return;
-    const f = () => document.visibilityState === 'visible' && recarregar().catch(() => {});
-    document.addEventListener('visibilitychange', f);
-    const i = window.setInterval(f, 45000);
+    const aoMudarVisibilidade = () => {
+      if (document.visibilityState === 'visible') recarregar().catch(() => {});
+      else flush();
+    };
+    const atualizar = () => document.visibilityState === 'visible' && recarregar().catch(() => {});
+    document.addEventListener('visibilitychange', aoMudarVisibilidade);
+    const i = window.setInterval(atualizar, 45000);
     const antes = () => flush();
     window.addEventListener('beforeunload', antes);
+    window.addEventListener('pagehide', antes);
     return () => {
-      document.removeEventListener('visibilitychange', f);
+      document.removeEventListener('visibilitychange', aoMudarVisibilidade);
       window.clearInterval(i);
       window.removeEventListener('beforeunload', antes);
+      window.removeEventListener('pagehide', antes);
     };
   }, [st.perfil, recarregar, flush]);
 
